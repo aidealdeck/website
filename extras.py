@@ -228,7 +228,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <p class="center" style="margin:0 0 28px"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
 <div class="cols2">
 <div class="tile"><h3>What you get from it</h3><ul class="ticks">{does}</ul></div>
-<details class="tile dl"><summary><h3>What is in the download</h3></summary><ul class="plain">{inside}</ul></details>
+<details class="tile dl" open><summary><h3>What is in the download</h3></summary><ul class="plain">{inside}</ul></details><script>(function(){{if(window.matchMedia&&matchMedia("(max-width:640px)").matches){{var d=document.querySelector("details.dl");if(d)d.removeAttribute("open");}}}})();</script>
 </div>
 <p class="lead center" style="margin-top:32px"><b>Who it is for.</b> {esc(c["who"])}</p>
 </div>
