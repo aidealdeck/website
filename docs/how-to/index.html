@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=f48c7863">
+<link rel="stylesheet" href="/assets/site.css?v=1cf8c48f">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -146,8 +146,8 @@ var l=e.target.closest('a[data-lead]');if(l){var k=l.getAttribute('data-lead');i
 <h3 id="pk-h">Pick a card. Win a prize.</h3>
 <p class="pk-sub" id="pk-sub">Every card wins. Type your email and we shuffle.</p>
 <div class="pk-row" id="pk-row"><button type="button" class="pk-card" aria-label="Card 1"><span class="pk-in"><span class="pk-back"><img src="/assets/brand/mark-gold.svg" alt="" width="54" height="54" loading="lazy" decoding="async"></span><span class="pk-front"></span></span></button><button type="button" class="pk-card" aria-label="Card 2"><span class="pk-in"><span class="pk-back"><img src="/assets/brand/mark-gold.svg" alt="" width="54" height="54" loading="lazy" decoding="async"></span><span class="pk-front"></span></span></button><button type="button" class="pk-card" aria-label="Card 3"><span class="pk-in"><span class="pk-back"><img src="/assets/brand/mark-gold.svg" alt="" width="54" height="54" loading="lazy" decoding="async"></span><span class="pk-front"></span></span></button><button type="button" class="pk-card" aria-label="Card 4"><span class="pk-in"><span class="pk-back"><img src="/assets/brand/mark-gold.svg" alt="" width="54" height="54" loading="lazy" decoding="async"></span><span class="pk-front"></span></span></button></div>
+<p class="pk-need" id="pick-msg" role="status" hidden></p>
 <form id="pick-form" novalidate><input type="email" name="email" inputmode="email" placeholder="Your email" autocomplete="email" aria-label="Your email"><button class="btn block" type="submit">Shuffle the deck</button></form>
-<p class="fine" id="pick-msg" role="status"></p>
 <p class="fine">Prizes: up to 20% off, or 2 free cards. One prize per email. We email it to you once.</p>
 </div>
 <div data-p="won" hidden>
@@ -180,15 +180,15 @@ var k=document.getElementById('pk-deck'),da=document.querySelector('a[data-buy="
 step('won');}
 var res=null,picked=null,row=document.getElementById('pk-row'),h=document.getElementById('pk-h'),f=document.getElementById('pick-form'),msg=document.getElementById('pick-msg');
 function reveal(){if(!res||!picked)return;picked.querySelector('.pk-front').textContent=(res.label||(res.pct>0?res.pct+'% off':'2 free cards')).toUpperCase();row.classList.add('done');picked.classList.add('flip');if(window.gtag)gtag('event','pick_won',{value:res.pct,content_id:location.pathname});setTimeout(function(){won(res);},1300);}
-var sub=document.getElementById('pk-sub');function need(t){msg.textContent=t;f.email.classList.remove('pk-shake');void f.email.offsetWidth;f.email.classList.add('pk-shake');try{f.email.focus();}catch(x){}}
-row.addEventListener('click',function(e){var c=e.target.closest('.pk-card');if(!c||picked)return;if(!res||!row.classList.contains('ready')){if(!res)need('Type your email first. Then we shuffle.');return;}picked=c;h.textContent='Good pick...';if(window.gtag)gtag('event','pick_tap',{content_id:location.pathname});reveal();});
+var sub=document.getElementById('pk-sub');function need(t){msg.textContent=t;msg.hidden=false;f.email.classList.remove('pk-shake');void f.email.offsetWidth;f.email.classList.add('pk-shake');f.email.classList.add('pk-hot');try{f.email.focus();}catch(x){}}f.email.addEventListener('input',function(){f.email.classList.remove('pk-hot');msg.hidden=true;});
+row.addEventListener('click',function(e){var c=e.target.closest('.pk-card');if(!c||picked)return;if(!res||!row.classList.contains('ready')){if(!res){[].forEach.call(row.querySelectorAll('.sel'),function(x){x.classList.remove('sel');});c.classList.add('sel');need('Almost there! Type your email here, then we shuffle.');}return;}picked=c;h.textContent='Good pick...';if(window.gtag)gtag('event','pick_tap',{content_id:location.pathname});reveal();});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim())){need(f.email.value.trim()?'That email address does not look right. Please check it.':'Type your email first. Then we shuffle.');return;}b.disabled=true;msg.textContent='';
 post({action:'pick',email:f.email.value,page:location.pathname}).then(function(j){b.disabled=false;
 if(j&&j.ok){res=j;set('pkTok',j.tok);if(!j.again)j.exp=Date.now()+1728e5;keep(j);if(window.gtag)gtag('event','generate_lead',{method:'pick_card',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Pick a card'});
-if(j.again){won(j);return;}f.hidden=true;sub.textContent='';h.textContent='Shuffling...';row.classList.remove('idle');row.classList.add('shuffle');setTimeout(function(){row.classList.remove('shuffle');row.classList.add('ready');h.textContent='Pick one';},2600);}
-else if(j&&j.error==='email'){msg.textContent='That email address does not look right. Please check it.';}
-else{msg.innerHTML='We could not shuffle just now. <a href="'+FREE+'">Get the 2 free cards here instead</a>.';}
-}).catch(function(){b.disabled=false;msg.innerHTML='We could not shuffle just now. <a href="'+FREE+'">Get the 2 free cards here instead</a>.';});});
+if(j.again){won(j);return;}f.hidden=true;msg.hidden=true;sub.textContent='';h.textContent='Shuffling...';[].forEach.call(row.querySelectorAll('.sel'),function(x){x.classList.remove('sel');});row.classList.remove('idle');row.classList.add('shuffle');setTimeout(function(){row.classList.remove('shuffle');row.classList.add('ready');h.textContent='Pick one';},2600);}
+else if(j&&j.error==='email'){msg.hidden=false;msg.textContent='That email address does not look right. Please check it.';}
+else{msg.hidden=false;msg.innerHTML='We could not shuffle just now. <a href="'+FREE+'">Get the 2 free cards here instead</a>.';}
+}).catch(function(){b.disabled=false;msg.hidden=false;msg.innerHTML='We could not shuffle just now. <a href="'+FREE+'">Get the 2 free cards here instead</a>.';});});
 d.addEventListener('click',function(e){if(e.target.id==='pk-no'){d.close();if(window.ADD_offerFrom)window.ADD_offerFrom(2);return;}if(e.target.closest('.px')||(e.target.id==='pk-go'&&e.target.getAttribute('href')==='#')){e.preventDefault();d.close();}});
 var m=/[?&]prize=([0-9a-f]{20})/.exec(location.search),tok=m?m[1]:get('pkTok');
 var saved=null;try{saved=JSON.parse(get('pkPrize')||'null');}catch(e){}
