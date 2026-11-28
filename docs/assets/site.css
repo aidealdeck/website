@@ -590,3 +590,4 @@ h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,sum
 @media (max-width:1100px){.pcgrid.five{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center}.pcgrid.five .pc{width:100%}}
 @media (max-width:760px){.pcgrid.five{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.pcgrid.five .pc:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.deckband{flex-direction:column;padding:24px 18px;text-align:center}.db-l{text-align:center;align-items:center}.db-l>b{font-size:26px}}
 .db-plus{margin-top:12px;font-size:14px!important;font-weight:800!important;letter-spacing:.06em;text-transform:uppercase}.db-bonus{margin-top:8px}
+.db-t{display:flex;align-items:center;gap:12px}.db-t img{flex:none}@media (max-width:760px){.db-t{flex-direction:column;gap:6px}}
