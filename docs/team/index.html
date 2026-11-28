@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=e1f3db36">
+<link rel="stylesheet" href="/assets/site.css?v=7b745dbf">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -252,7 +252,8 @@ window.ADD_offerFrom=function(n){i=n;show();if(!d.open)d.showModal();if(window.g
 document.addEventListener('click',function(e){
 var a=e.target.closest('a[data-buy="Free bonus cards"],a[href="/free/"]');
 if(a&&!d.open){e.preventDefault();fallback=a.href;i=0;show();msg.textContent='';d.showModal();f.email.focus();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_free',content_id:location.pathname});return;}
-var sc=e.target.closest('a.single,.pcgrid.five .pc a.btn');
+var sc=e.target.closest('a.single,.pcgrid.five .pc a.btn,a.btn[data-value="19"]');
+if(sc&&sc.closest('dialog'))sc=null;
 if(sc&&!d.open){e.preventDefault();single=sc.href;deckMode(true);i=1;show();d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'before_single',content_id:location.pathname});return;}
 if(e.target.closest('#offer [data-next]')){if(single){var u=single;single=null;d.close();location.href=u;return;}i++;if(i>=steps.length)d.close();else show();}});
 var single=null,DK=d.querySelector('[data-step="deck"]'),dkE=DK.querySelector('.eyebrow'),dkH=DK.querySelector('h2'),dkL=DK.querySelector('.lead'),dkN=DK.querySelector('[data-next]'),dk0=[dkE.innerHTML,dkH.innerHTML,dkL.innerHTML,dkN.innerHTML];

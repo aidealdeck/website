@@ -671,3 +671,5 @@ body .presets,body .fbscale{justify-content:center}
 .cmp-r.time b{font-size:20px}.cmp.us .cmp-r.time b{color:#E6C877}.cmp.us .cmp-r.time{background:rgba(212,175,90,.12);border:1px solid rgba(212,175,90,.55);border-radius:10px;padding:10px 12px;margin:0 -8px}.cmp-r.time{background:#faf6ea;border-radius:10px;padding:10px 12px;margin:0 -8px;border-top:0}
 
 @media (min-width:641px){details.dl summary{cursor:default;pointer-events:none}details.dl summary::after{display:none}details.dl[open] summary{margin-bottom:0}}
+
+.db-free{display:block;margin-top:10px;font-size:14px!important;font-weight:600!important;color:#13203F}.db-free a{color:#13203F;font-weight:800}

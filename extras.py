@@ -359,7 +359,8 @@ window.ADD_offerFrom=function(n){i=n;show();if(!d.open)d.showModal();if(window.g
 document.addEventListener('click',function(e){
 var a=e.target.closest('a[data-buy="Free bonus cards"],a[href="/free/"]');
 if(a&&!d.open){e.preventDefault();fallback=a.href;i=0;show();msg.textContent='';d.showModal();f.email.focus();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_free',content_id:location.pathname});return;}
-var sc=e.target.closest('a.single,.pcgrid.five .pc a.btn');
+var sc=e.target.closest('a.single,.pcgrid.five .pc a.btn,a.btn[data-value="19"]');
+if(sc&&sc.closest('dialog'))sc=null;
 if(sc&&!d.open){e.preventDefault();single=sc.href;deckMode(true);i=1;show();d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'before_single',content_id:location.pathname});return;}
 if(e.target.closest('#offer [data-next]')){if(single){var u=single;single=null;d.close();location.href=u;return;}i++;if(i>=steps.length)d.close();else show();}});
 var single=null,DK=d.querySelector('[data-step="deck"]'),dkE=DK.querySelector('.eyebrow'),dkH=DK.querySelector('h2'),dkL=DK.querySelector('.lead'),dkN=DK.querySelector('[data-next]'),dk0=[dkE.innerHTML,dkH.innerHTML,dkL.innerHTML,dkN.innerHTML];
