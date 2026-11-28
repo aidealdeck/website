@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Builds the static AiDealDeck site from src/ into public/."""
 import json, os, re, shutil
@@ -149,7 +150,13 @@ d.addEventListener('close',function(){i=0;});})();
 '''
 
 def stack_html():
-    cells = "".join('<i class="on"></i>' if i < 7 else "<i></i>" for i in range(52))
+    import re as _re
+    _src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "index.html")).read()
+    _bots = _re.findall(r'<svg class="bot".*?</svg>', _src, _re.S)[:7]
+    def _inv(b):
+        b = b.replace('class="bot" ', '').replace(' width="88" height="88"', '')
+        return b.replace("#D4AF5A", "@G").replace("#13203F", "#D4AF5A").replace("#1B2A55", "#D4AF5A").replace("@G", "#13203F")
+    cells = "".join('<i class="on">' + (_inv(_bots[i]) if i < len(_bots) else "") + '</i>' if i < 7 else "<i></i>" for i in range(52))
     return f'''<section class="darker">
 <div class="wrap stack">
 <div class="copy">
