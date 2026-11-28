@@ -156,7 +156,7 @@ def stack_html():
     def _inv(b):
         b = b.replace('class="bot" ', '').replace(' width="88" height="88"', '')
         return b.replace("#D4AF5A", "@G").replace("#13203F", "#D4AF5A").replace("#1B2A55", "#D4AF5A").replace("@G", "#13203F")
-    cells = "".join('<i class="on">' + (_inv(_bots[i]) if i < len(_bots) else "") + '</i>' if i < 7 else "<i></i>" for i in range(52))
+    cells = "".join('<i class="on"><span class="gp">' + str(i + 1) + '<em>&#9670;</em></span>' + (_inv(_bots[i]) if i < len(_bots) else "") + '<span class="gp b">' + str(i + 1) + '<em>&#9670;</em></span></i>' if i < 7 else "<i></i>" for i in range(52))
     return f'''<section class="darker">
 <div class="wrap stack">
 <div class="copy">

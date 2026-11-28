@@ -635,3 +635,9 @@ h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,sum
 .tiplock:hover{background:#D4AF5A}
 
 .grid52 i.on{display:flex;align-items:center;justify-content:center}.grid52 i.on svg{width:86%;height:auto;display:block}
+
+.grid52 i.on{position:relative;font-style:normal;container-type:inline-size}
+.grid52 i.on svg{width:66%}
+.gp{position:absolute;top:6%;left:9%;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:24cqw;line-height:1;color:#13203F}
+.gp em{font-style:normal;font-size:.6em;margin-top:1px}
+.gp.b{top:auto;left:auto;bottom:6%;right:9%;transform:rotate(180deg)}
