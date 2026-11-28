@@ -158,7 +158,7 @@ def leadband(free_url):
 <b>Have a question first?</b>
 <p>Call <a href="tel:{PHONE_TEL}" data-lead="call">{PHONE_DISPLAY}</a>. Sarah answers around the clock.</p>
 <p>Or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a>.</p>
-<p>Just want news about new cards and sales? <a href="{SUBSCRIBE}" data-lead="subscribe">Leave your email here</a>.</p>
+<p>Not ready yet? <a href="/how-to/" data-daily="1">Get a free Ai prompt by email every day</a>.</p>
 </div>
 </div>
 </section>'''
@@ -354,9 +354,10 @@ __CARDS__
 <script>
 (function(){var d=document.getElementById('offer');if(!d||!d.showModal)return;var i=0,steps=['email','deck','card'],fallback='',f=document.getElementById('offer-form'),msg=document.getElementById('offer-msg');
 function show(){d.querySelectorAll('[data-step]').forEach(function(s){s.hidden=s.getAttribute('data-step')!==steps[i];});}
+if(location.hash==='#get'){setTimeout(function(){if(!document.querySelector('dialog[open]')){fallback='__FREEURL__';i=0;show();d.showModal();try{f.email.focus();}catch(x){}}},400);}
 window.ADD_offerFrom=function(n){i=n;show();if(!d.open)d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_pick',content_id:location.pathname});};
 document.addEventListener('click',function(e){
-var a=e.target.closest('a[data-buy="Free bonus cards"]');
+var a=e.target.closest('a[data-buy="Free bonus cards"],a[href="/free/"]');
 if(a&&!d.open){e.preventDefault();fallback=a.href;i=0;show();msg.textContent='';d.showModal();f.email.focus();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_free',content_id:location.pathname});return;}
 if(e.target.closest('#offer [data-next]')){i++;if(i>=steps.length)d.close();else show();}});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;msg.textContent='Sending...';
@@ -368,7 +369,7 @@ else{msg.innerHTML='We could not send it just now. <a href="'+fallback+'">Get th
 }).catch(function(){done();b.disabled=false;msg.innerHTML='We could not send it just now. <a href="'+fallback+'">Get the free cards here instead</a>.';});});
 })();
 </script>"""
-    return html.replace("__DECK__", urls["DECK"]).replace("__CARDS__", cards).replace("__CHAT_URL__", CHAT_URL)
+    return html.replace("__DECK__", urls["DECK"]).replace("__CARDS__", cards).replace("__CHAT_URL__", CHAT_URL).replace("__FREEURL__", urls["FREE"])
 
 
 def chat():

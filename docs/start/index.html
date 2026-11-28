@@ -168,9 +168,10 @@ var l=e.target.closest('a[data-lead]');if(l){var k=l.getAttribute('data-lead');i
 <script>
 (function(){var d=document.getElementById('offer');if(!d||!d.showModal)return;var i=0,steps=['email','deck','card'],fallback='',f=document.getElementById('offer-form'),msg=document.getElementById('offer-msg');
 function show(){d.querySelectorAll('[data-step]').forEach(function(s){s.hidden=s.getAttribute('data-step')!==steps[i];});}
+if(location.hash==='#get'){setTimeout(function(){if(!document.querySelector('dialog[open]')){fallback='https://shop.aidealdeck.com/l/free-ai-agent-deck-bonuses?wanted=true';i=0;show();d.showModal();try{f.email.focus();}catch(x){}}},400);}
 window.ADD_offerFrom=function(n){i=n;show();if(!d.open)d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_pick',content_id:location.pathname});};
 document.addEventListener('click',function(e){
-var a=e.target.closest('a[data-buy="Free bonus cards"]');
+var a=e.target.closest('a[data-buy="Free bonus cards"],a[href="/free/"]');
 if(a&&!d.open){e.preventDefault();fallback=a.href;i=0;show();msg.textContent='';d.showModal();f.email.focus();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_free',content_id:location.pathname});return;}
 if(e.target.closest('#offer [data-next]')){i++;if(i>=steps.length)d.close();else show();}});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;msg.textContent='Sending...';
