@@ -467,3 +467,16 @@ dialog#pick input.pk-hot{border-color:var(--gold);border-width:3px;animation:pkS
 
 footer nav .fbreak{flex-basis:100%;height:0;margin:-4px 0}
 @media (min-width:1000px) and (max-width:1259px){.topnav .navcall{display:none!important}.topnav{gap:14px;font-size:14px}}
+
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.lcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #e6dfcd;border-radius:16px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 2px 10px rgba(14,23,48,.05);transition:transform .15s,box-shadow .15s}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(14,23,48,.12)}
+.lcard .ltag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7a5f1e;background:#f6edd3;border-radius:999px;padding:4px 10px}
+.lcard b{font-size:19px;line-height:1.25;color:var(--ink)}
+.lcard small{font-size:15px;line-height:1.45;color:#5a6686;flex:1}
+.lcard i{font-style:normal;font-weight:700;color:#9a7b2f;display:inline-flex;align-items:center;gap:6px}
+.lcard i svg{width:16px;height:16px}
+.lvid video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid rgba(212,175,90,.55);background:#0E1730}
+.lvid a{display:block;margin-top:8px;text-align:center;color:var(--ink)}
+@media (max-width:1100px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.lgrid{grid-template-columns:1fr}}
