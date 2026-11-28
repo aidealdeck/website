@@ -219,6 +219,19 @@ def render(body):
         body = body.replace("{{" + k + "}}", v)
     return body
 
+def ai_case(page):
+    """Kyle, Nov 28: write Ai, not AI, in everything a visitor reads. Leaves tags, scripts, styles and tracking labels alone."""
+    import re as _r
+    parts = _r.split(r'(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<[^>]+>)', page)
+    for i, part in enumerate(parts):
+        if i % 2 == 0:
+            parts[i] = _r.sub(r'\bAI\b', 'Ai', part)
+        elif part.startswith('<meta') and ('name="description"' in part or 'property="og:' in part or 'name="twitter:' in part):
+            parts[i] = _r.sub(r'\bAI\b', 'Ai', part)
+        elif part.startswith(('<img', '<video', '<input', '<a ', '<button')):
+            parts[i] = _r.sub(r'((?:alt|aria-label|placeholder|title)="[^"]*")', lambda m: _r.sub(r'\bAI\b', 'Ai', m.group(1)), part)
+    return ''.join(parts)
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -291,7 +304,7 @@ def main():
         dest = os.path.join(OUT, name)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         if name in ("feedback/index.html", "start/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html"): page = page.replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"', 'content="noindex,follow"')
-        open(dest, "w").write(page)
+        open(dest, "w").write(ai_case(page))
         if name not in ("feedback/index.html", "start/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html"): sitemap.append(meta["path"])
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     open(os.path.join(OUT, "CNAME"), "w").write("aidealdeck.com\n")
