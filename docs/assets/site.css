@@ -486,3 +486,4 @@ footer nav .fbreak{flex-basis:100%;height:0;margin:-4px 0}
 .lcard{counter-increment:lstep;position:relative;padding-top:22px}
 .lcard::before{content:counter(lstep);position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#D4AF5A;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
 .lcard .ltag{margin-right:44px}
+h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,summary,dd,label,td{text-wrap:pretty}
