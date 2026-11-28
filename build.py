@@ -87,7 +87,7 @@ VIDEO = '''<section id="how" class="sand">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 40 seconds</div><h2 class="h2">How does AiDealDeck work?</h2></div>
 <video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=1" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=1" type="video/mp4"></video>
-<p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Get the Deck: <s class="strike sm">$199</s> $49</a></p>
+<p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 <p class="center" style="margin-top:18px;color:var(--muted)">More cards, more decks and the Jokers are coming. <a href="/waitlist/" data-lead="waitlist"><b>Put me on the waitlist</b></a> and we will tell you first.</p>
 </div>
 </section>'''
@@ -96,7 +96,7 @@ VIDEO2 = '''<section class="dark" id="magic">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 28 seconds</div><h2 class="h2">Watch your cards come to life</h2></div>
 <video controls playsinline preload="none" poster="/assets/video/cards-go-to-work.jpg" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/cards-go-to-work.mp4" type="video/mp4"></video>
-<p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Get the Deck: <s class="strike sm">$199</s> $49</a></p>
+<p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 </div>
 </section>'''
 
@@ -104,7 +104,7 @@ def cardgrid_html():
     cards = "".join(card(_M("|".join([n, tag, name, body, URLS[key], tilt]))) for n, tag, name, body, key, tilt in CARD_DEFS)
     deck = ('<div class="pcard deck">' + SNIP["DECKICON"] +
             '<h3>The full deck: all five cards, two bonus cards and a free daily prompt.</h3>'
-            f'<a class="btn block" href="{URLS["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Get the Deck: <s class="strike sm">$199</s> $49</a></div>')
+            f'<a class="btn block" href="{URLS["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></div>')
     fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Black Friday launch price</span> through Nov 30. '
             'From Dec 1: $49 a card, $199 for the Deck.</p>')
     allin = ('<label class="allin"><input type="checkbox" data-allin> <span><b>Make it the full Deck: all 5 cards + 2 bonus cards for $49</b>'
@@ -164,7 +164,7 @@ def stack_html():
 <h2 class="h2">Start with seven cards. Add more later.</h2>
 <p class="lead" style="margin-left:0">The Deck gives you seven cards today. When we make new cards, each one works with the cards you already have.</p>
 <p class="lead" style="margin-left:0">Get all seven now at the $49 Black Friday launch price.</p>
-<a class="btn" style="margin-top:28px" href="{URLS["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Get the Deck: <s class="strike sm">$199</s> $49</a>
+<a class="btn" style="margin-top:28px" href="{URLS["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a>
 <p style="margin-top:18px;color:#fff">Want to know when a new card comes out? <a href="/waitlist/" data-lead="waitlist" style="color:var(--gold);font-weight:700">Put me on the waitlist</a>.</p>
 <p class="fine" style="margin-top:14px">Future cards are separate products, sold separately when released. No release dates are promised.</p>
 </div>
