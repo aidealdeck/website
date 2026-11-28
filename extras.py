@@ -91,7 +91,7 @@ def offer(price, url):
 def deck_ld(url):
     return {"@type": "Product", "@id": SITE + "/#deck", "name": "The AI Agent Deck", "brand": {"@type": "Brand", "name": "AiDealDeck"},
             "category": "Real estate agent software toolkit", "image": SITE + "/assets/og.png",
-            "description": "Five do-it-yourself AI toolkits for real estate pros (KPI Tracker, Listing Exposure Playbook, Lead-for-Life System, "
+            "description": "Five copy-and-paste AI cards for real estate pros (KPI Tracker, Listing Exposure Playbook, Lead-for-Life System, "
                            "Commission & GCI Ledger, VA Playbook & Scorecard) plus two bonus cards (Listing Watchdog and Morning Brief). "
                            "Claude helps you set them up. Requires the Claude desktop app and a paid Claude plan.",
             "offers": offer(49, url)}
@@ -213,7 +213,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a>
 {demo}
 <ol class="howbuy" aria-label="How to buy"><li><b>1.</b> Click.</li><li><b>2.</b> Pay.</li><li><b>3.</b> Card lands in your email.</li></ol>
-<div class="meta"><span data-sale>Black Friday launch price</span> through Nov 30.<br>Regular price $49 from Dec 1. Emailed instantly.</div>
+<div class="meta"><span data-sale>Black Friday launch price</span> through Nov 30.<br>Goes to $49 on Dec 1. Emailed instantly.</div>
 </div>
 <p class="alt-buy">Want all five cards plus two bonus cards? <a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Get the full Deck for <s>$199</s> $49</a></p>
 </div>
@@ -260,13 +260,13 @@ def card_page(c, urls, snip, faq_html, shop_html):
 
 def llms_txt(cards, faq):
     lines = ["# AiDealDeck", "",
-             "> AiDealDeck sells do-it-yourself AI toolkits, called cards, for real estate pros. Each card is a spreadsheet, a playbook and a copy-and-paste prompt. "
+             "> AiDealDeck puts AI to work in your business with copy-and-paste prompts for Claude. You set it up yourself, at a fraction of what it costs to hire someone to do it for you. A done-for-you service is coming for those who want it. Today it is built for real estate pros. Each product is called a card: a spreadsheet, a playbook and a copy-and-paste prompt that sets up a Claude agent on a schedule. "
              "The buyer pastes the prompt into Claude (Anthropic's AI assistant) and Claude helps them set the tool up, with the option of a live dashboard built inside Claude.", "",
              "AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is independent and is not made or endorsed by Anthropic.", "",
              "## Products", "",
-             f"- [The AI Agent Deck]({SITE}/): all five cards plus two bonus cards. Black Friday launch price $49 through November 30, 2026; regular price $199 from December 1, 2026."]
+             f"- [The AI Agent Deck]({SITE}/): all five cards plus two bonus cards. Black Friday launch price $49 through November 30, 2026; $199 from December 1, 2026."]
     for c in cards:
-        lines.append(f"- [{c['name']}]({SITE}/cards/{c['slug']}/): {c['short']} Black Friday launch price $19 through November 30, 2026; regular price $49.")
+        lines.append(f"- [{c['name']}]({SITE}/cards/{c['slug']}/): {c['short']} Black Friday launch price $19 through November 30, 2026; $49 from December 1, 2026.")
     lines += [f"- [Free cards: Listing Watchdog and Morning Brief]({SITE}/free/): free download. Listing Watchdog tells an agent when a past client or lead they are watching lists with another agent. Morning Brief is one short summary from Claude each morning.",
               f"- [Live demo]({SITE}/demo/): a playable sample of the KPI dashboard, with sample data.", "",
               "## What buyers need", "",
@@ -340,7 +340,7 @@ def after_free(urls):
 <p class="lead" style="font-size:16px">The Deck has five more cards: your numbers, listings, new leads, money and assistant. Your two free cards are included.</p>
 <a class="btn block" style="margin-top:20px" href="__DECK__" data-buy="The AI Agent Deck" data-value="49">Yes, get the Deck: $49</a>
 <button type="button" class="no" data-next>No thanks</button>
-<p class="fine" style="margin-top:10px">Black Friday launch price through Nov 30. $199 is the regular price, starting Dec 1.</p>
+<p class="fine" style="margin-top:10px">Black Friday launch price through Nov 30. The price goes to $199 on Dec 1.</p>
 </div>
 <div data-step="card" hidden>
 <div class="eyebrow">One more idea</div>
@@ -348,7 +348,7 @@ def after_free(urls):
 <p class="lead" style="font-size:16px">Pick the one that helps you most.</p>
 __CARDS__
 <button type="button" class="no" data-next style="margin-top:18px;border-style:dashed">No thanks, I am all set</button>
-<p class="fine" style="margin-top:10px">$19 is the Black Friday launch price through Nov 30. $49 is the regular price, starting Dec 1.</p>
+<p class="fine" style="margin-top:10px">$19 is the Black Friday launch price through Nov 30. The price goes to $49 on Dec 1.</p>
 </div>
 </dialog>
 <script>

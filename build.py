@@ -130,7 +130,7 @@ UPSELL = '''
 <p class="lead" style="font-size:16px">All five cards plus the Listing Watchdog and Morning Brief bonus cards. One card alone is $19, so the Deck is five cards for the price of about two and a half.</p>
 <a class="btn block" style="margin-top:20px" href="__DECK__" data-buy="The AI Agent Deck" data-value="49">Yes, get the full Deck: $49</a>
 <button type="button" class="no" data-next>No thanks</button>
-<p class="fine" style="margin-top:10px"><span data-sale>Black Friday launch price</span> through Nov 30. $199 is the regular price, starting Dec 1.</p>
+<p class="fine" style="margin-top:10px"><span data-sale>Black Friday launch price</span> through Nov 30. The price goes to $199 on Dec 1.</p>
 </div>
 <div data-step="card" hidden>
 <div class="eyebrow">One more option</div>

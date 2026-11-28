@@ -641,3 +641,5 @@ h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,sum
 .gp{position:absolute;top:6%;left:9%;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:24cqw;line-height:1;color:#13203F}
 .gp em{font-style:normal;font-size:.6em;margin-top:1px}
 .gp.b{top:auto;left:auto;bottom:6%;right:9%;transform:rotate(180deg)}
+
+@media (max-width:640px){.legal table{table-layout:fixed;font-size:14px}.legal th,.legal td{overflow-wrap:anywhere;padding:8px}.legal b,.legal strong{overflow-wrap:anywhere}}
