@@ -350,7 +350,12 @@ window.ADD_offerFrom=function(n){i=n;show();if(!d.open)d.showModal();if(window.g
 document.addEventListener('click',function(e){
 var a=e.target.closest('a[data-buy="Free bonus cards"],a[href="/free/"]');
 if(a&&!d.open){e.preventDefault();fallback=a.href;i=0;show();msg.textContent='';d.showModal();f.email.focus();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_free',content_id:location.pathname});return;}
-if(e.target.closest('#offer [data-next]')){i++;if(i>=steps.length)d.close();else show();}});
+var sc=e.target.closest('a.single,.pcgrid.five .pc a.btn');
+if(sc&&!d.open){e.preventDefault();single=sc.href;deckMode(true);i=1;show();d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'before_single',content_id:location.pathname});return;}
+if(e.target.closest('#offer [data-next]')){if(single){var u=single;single=null;d.close();location.href=u;return;}i++;if(i>=steps.length)d.close();else show();}});
+var single=null,DK=d.querySelector('[data-step="deck"]'),dkE=DK.querySelector('.eyebrow'),dkH=DK.querySelector('h2'),dkL=DK.querySelector('.lead'),dkN=DK.querySelector('[data-next]'),dk0=[dkE.innerHTML,dkH.innerHTML,dkL.innerHTML,dkN.innerHTML];
+function deckMode(on){if(on){dkE.textContent='Before you check out';dkH.innerHTML='Want all five cards for <s class="strike sm">$199</s> $49?';dkL.textContent='The Deck has this card and four more, plus two bonus cards.';dkN.textContent='No thanks, just this card';}else{dkE.innerHTML=dk0[0];dkH.innerHTML=dk0[1];dkL.innerHTML=dk0[2];dkN.innerHTML=dk0[3];}}
+d.addEventListener('close',function(){single=null;deckMode(false);});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;msg.textContent='Sending...';
 var ac=window.AbortController?new AbortController():null,slow=setTimeout(function(){msg.textContent='Still sending. One moment.';},5000),kill=setTimeout(function(){if(ac)ac.abort();},22000);function done(){clearTimeout(slow);clearTimeout(kill);}
 fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',credentials:'omit',signal:ac?ac.signal:undefined,body:JSON.stringify({action:'free',email:f.email.value,website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){done();b.disabled=false;
