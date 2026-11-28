@@ -698,3 +698,9 @@ body .presets,body .fbscale{justify-content:center}
 .inbox-h{margin:22px 0 0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D4AF5A}
 .checks.inbox{margin-top:8px}.checks.inbox b{color:#fff}
 .inbox-more{margin:10px 0 0;font-size:14px}.inbox-more a{color:#E6C877;font-weight:700}
+
+/* hero: what it does for you */
+.wins{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.wins li{display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:rgba(212,175,90,.14);border:1px solid rgba(212,175,90,.55);color:#F1DDA4;font-weight:700;font-size:15px;line-height:1.25}
+.wins svg{flex:none;color:#E6C877}
+@media (max-width:640px){.wins li{font-size:14px;border-radius:14px}}
