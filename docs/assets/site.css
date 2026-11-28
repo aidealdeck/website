@@ -704,3 +704,8 @@ body .presets,body .fbscale{justify-content:center}
 .wins li{display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:rgba(212,175,90,.14);border:1px solid rgba(212,175,90,.55);color:#F1DDA4;font-weight:700;font-size:15px;line-height:1.25}
 .wins svg{flex:none;color:#E6C877}
 @media (max-width:640px){.wins li{font-size:14px;border-radius:14px}}
+/* stack -> buy: one smooth dark band, no hard edge */
+.nophone:has(+ #buy) > section.darker{background:linear-gradient(180deg,var(--ink) 0%,var(--ink) 40%,var(--navy) 100%);padding-bottom:44px}
+.nophone:has(> section.darker) + #buy{padding-top:28px}
+.nophone:has(> section.darker) + #buy::before{content:"";display:block;width:64px;height:3px;border-radius:3px;background:var(--gold);margin:0 auto 44px;opacity:.9}
+@media (max-width:640px){.nophone:has(> section.darker) + #buy{padding-top:56px}.nophone:has(> section.darker) + #buy::before{display:none}}
