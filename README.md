@@ -29,3 +29,5 @@ The sale wording changed on Nov 28. Whoever runs the Dec 1 switch must search fo
 | Email script (Setup.gs): prices and the sale line switch by date on their own; check `deckBtn_` and the SELL block after midnight. |
 
 Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regular price", no "was/regularly", no setup time, nothing cut off, short last rows centered. The Christmas and New Year's sale (Dec 20 to Jan 31) puts $49 / $19 back.
+
+- Dec 1: `assets/video/start-to-finish-poster.jpg` (home hero video thumbnail) shows "$199 $49" and "Black Friday price through Nov 30". Re-render from /home/claude/video/poster/poster.html with the new price.

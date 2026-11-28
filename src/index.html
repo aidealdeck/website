@@ -7,6 +7,7 @@
 <h1><em>Put AI to work</em> in your <span style="white-space:nowrap">real estate</span> business.</h1>
 <p class="sub">AI workers that run on a schedule. Claude helps you set them up.</p>
 <ul class="wins"><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Saves you hours every week</span></li><li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Adds AI to your business with one copy and paste</span></li></ul>
+<div class="hvphone"><video class="hv" playsinline preload="none" poster="/assets/video/start-to-finish-poster.jpg?v=1"><source src="/assets/video/start-to-finish.mp4?v=1" type="video/mp4"></video></div>
 <div class="cta-row">
 <a class="btn" href="{{DECK}}" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49 {{ARROW}}</a>
 <div class="meta"><span data-sale>Black Friday price</span> through Nov 30. Then $199.</div>
@@ -21,12 +22,11 @@
 </ul>
 <p class="inbox-more"><a href="#workers">See every card</a></p>
 </div>
-<div class="art">{{FAN}}</div>
+<div class="art hvart"><video class="hv" playsinline preload="none" poster="/assets/video/start-to-finish-poster.jpg?v=1"><source src="/assets/video/start-to-finish.mp4?v=1" type="video/mp4"></video></div>
 </div>
 </section>
 
 
-{{VIDEO}}
 <section class="white" id="workers" style="padding-top:56px"><div class="wrap">
 <div class="center"><div class="eyebrow">Your deck</div><h2 class="h2">Seven AI workers. Each has one job.</h2>
 <p class="lead" style="max-width:640px;margin:10px auto 0">Each card sets up a Claude agent that works on a schedule. You approve anything before it is sent.</p></div>
@@ -87,3 +87,5 @@
 </div>
 </section>
 <script>(function(){var c=document.querySelectorAll('.pcgrid.five .pc');for(var i=0;i<c.length;i++)(function(el){el.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var a=el.querySelector('.pc-more');if(a)location.href=a.getAttribute('href');});})(c[i]);})();</script>
+
+<script>document.querySelectorAll("video.hv").forEach(function(v){v.addEventListener("click",function(e){if(!v.controls){e.preventDefault();v.controls=true;v.play();if(window.gtag)gtag("event","hero_video_play");}});});</script>
