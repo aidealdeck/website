@@ -744,3 +744,11 @@ body .presets,body .fbscale{justify-content:center}
 .hvphone{display:none}
 @media (max-width:900px){.hero .art.hvart{display:none}.hvphone{display:block;margin:20px 0 4px}}
 .hv{cursor:pointer}.hero .art.hvart{align-self:flex-start;margin-top:74px}
+
+/* hero: balance the two columns */
+.hero .art.hvart{flex:0 1 520px;max-width:520px;display:block;align-self:center;margin-top:0;text-align:left}
+.inbox-r{margin-top:6px}.inbox-r .inbox-h{margin-top:22px}
+@media (min-width:901px){.inbox-l{display:none}}
+/* hero: bigger video */
+@media (min-width:901px){.hero .wrap{max-width:1340px}.hero .copy{flex:1 1 500px;max-width:610px}.hero .art.hvart{flex:1 1 560px;max-width:700px}}
+@media (min-width:901px){.hero h1{font-size:clamp(40px,4vw,54px)}}
