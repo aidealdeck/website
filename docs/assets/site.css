@@ -685,3 +685,11 @@ body .presets,body .fbscale{justify-content:center}
 
 /* time row sub-line */
 .cmp-r.time .cmp-sub{display:block;font-size:14px;font-weight:500;opacity:.85;margin-top:2px;line-height:1.3}
+/* time row: smaller, one-line headline */
+.cmp-r.time.big{padding:11px 14px;margin:0 -8px 4px}
+.cmp-r.time.big svg{width:30px;height:30px}
+.cmp-r.time.big small{font-size:11px}
+.cmp-r.time.big b{font-size:20px;line-height:1.2;white-space:nowrap}
+.cmp-r.time .cmp-sub{font-size:13px;margin-top:1px}
+@media (max-width:700px){.cmp-r.time.big b{font-size:18px}}
+@media (max-width:380px){.cmp-r.time.big b{white-space:normal}}
