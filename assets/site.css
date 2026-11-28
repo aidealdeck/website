@@ -628,3 +628,8 @@ h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,sum
 .tod-p{align-items:center;text-align:center;border-left:0;border:1px solid rgba(212,175,90,.55);padding:18px}
 .todform label{text-align:center}.todform div{margin:0 auto}.todform .fine{text-align:center}
 .todsell{margin:26px auto 0;font-size:17px;color:#13203F}
+
+.tod-k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#D4AF5A;font-weight:800;margin-bottom:8px}
+.todbox .todform{border-top:1px solid rgba(255,255,255,.14)}
+.tiplock{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-weight:700;font-size:15px;color:#13203F;background:#F3E6C0;border:1px solid #D4AF5A;border-radius:10px;padding:9px 14px;text-decoration:none}
+.tiplock:hover{background:#D4AF5A}
