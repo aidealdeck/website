@@ -33,6 +33,7 @@ FAQ_LONG = [
         ("What are the pros of doing it myself?", "It costs a fraction of hiring it out. You learn AI hands-on. You can change your setup yourself later. And you can use what you learn in the rest of your business and life.", "pros benefits advantages diy"),
         ("What are the cons of doing it myself?", "It takes more of your time. You set it up, with Claude helping you one step at a time.", "cons downsides disadvantages time diy"),
         ("What are the pros and cons of hiring someone?", "Pro: it saves you time. Cons: it costs much more, you do not learn AI hands-on, and you may need to call them when you want a change.", "pros cons hire consultant agency"),
+        ("Can I just build this myself in Claude from scratch?", "Yes, you can. It is free, but you start with a blank page, write every prompt yourself, and do a lot of guessing. With the Deck the prompts are already written for real estate. You copy, paste, and Claude builds it. <a href=\"/how-to/#scratch\">See the two side by side</a>.", "scratch blank page own prompts free build myself why pay"),
         ("Can you set it up for me?", "Not yet. A done-for-you service is coming for those who want it. <a href=\"/waitlist/\">Join the waitlist</a> and we will tell you first.", "done for me setup service jokers install"),
     ]),
     ("Price and buying", [
