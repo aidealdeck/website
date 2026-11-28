@@ -572,3 +572,21 @@ h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,sum
 .pc.deck .pc-big{color:#13203F}.pc.deck .pc-big s{color:#5b4a1c}
 .pc.deck .btn{background:#13203F;color:#fff}
 .cq{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.cq button{background:#fff;border:2px solid #D4AF5A;color:#13203F;font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:8px 14px;cursor:pointer}.cq button:hover{background:#F3E6C0}
+
+.pcgrid.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:16px}
+.pcgrid.five .pc{padding:30px 10px 34px}.pcgrid.five .pc b{font-size:18px}.pcgrid.five .pc small{font-size:14px}.pcgrid.five .pc .bot{width:80px;height:80px}.pcgrid.five .pc .btn.sm{font-size:14px;padding:10px 12px}
+.deckband{display:flex;gap:28px;align-items:center;justify-content:space-between;max-width:1000px;margin:16px auto 0;padding:28px 34px;border-radius:22px;background:linear-gradient(160deg,#E6C877 0%,#D4AF5A 55%,#C99A3E 100%);box-shadow:0 0 0 4px #fff,0 0 0 7px #D4AF5A,0 18px 40px rgba(201,154,62,.35);color:#13203F}
+.db-l{display:flex;flex-direction:column;gap:6px;text-align:left;flex:1}
+.db-l>b{font-size:30px;line-height:1.1}.db-l>span{font-size:18px;font-weight:600}
+.db-bonus{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+.db-bonus>div{display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:14px;padding:10px 16px 10px 10px;flex:1 1 240px}
+.db-bonus svg{width:56px;height:56px;flex:none}
+.db-bonus p{margin:0;display:flex;flex-direction:column;text-align:left}
+.db-bonus p b{color:#fff;font-size:16px}.db-bonus p small{color:#c9d3ee;font-size:13px}
+.db-r{display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
+.db-r .pc-big{color:#13203F;font-size:46px}.db-r .pc-big s{color:#5b4a1c;font-size:22px}
+.db-r .btn{background:#13203F;color:#fff;font-size:19px;padding:16px 30px}
+.db-r .pc-more{color:#13203F}
+@media (max-width:1100px){.pcgrid.five{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center}.pcgrid.five .pc{width:100%}}
+@media (max-width:760px){.pcgrid.five{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.pcgrid.five .pc:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.deckband{flex-direction:column;padding:24px 18px;text-align:center}.db-l{text-align:center;align-items:center}.db-l>b{font-size:26px}}
+.db-plus{margin-top:12px;font-size:14px!important;font-weight:800!important;letter-spacing:.06em;text-transform:uppercase}.db-bonus{margin-top:8px}
