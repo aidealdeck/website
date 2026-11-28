@@ -643,3 +643,16 @@ h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,sum
 .gp.b{top:auto;left:auto;bottom:6%;right:9%;transform:rotate(180deg)}
 
 @media (max-width:640px){.legal table{table-layout:fixed;font-size:14px}.legal th,.legal td{overflow-wrap:anywhere;padding:8px}.legal b,.legal strong{overflow-wrap:anywhere}}
+
+/* audit Nov 28 */
+a.single{display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap}
+.pcgrid.five .pc .btn.sm{white-space:nowrap}
+@media (max-width:760px){.pcgrid.five .pc .btn.sm{padding:8px 10px;font-size:14px;gap:6px}}
+details.dl summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.dl summary::-webkit-details-marker{display:none}
+details.dl summary h3{margin:0}
+details.dl summary::after{content:"+";font-size:26px;font-weight:700;color:#C99A3E;line-height:1}
+details.dl[open] summary::after{content:"\2212"}
+details.dl[open] summary{margin-bottom:12px}
+@media (max-width:640px){.hero .art{flex-basis:auto;margin:-10px 0 -30px;transform:scale(.8)}}
+@media (max-width:640px){.hero .art{transform:none;zoom:.72;margin:-40px 0 -70px}}

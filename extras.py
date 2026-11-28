@@ -228,7 +228,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <p class="center" style="margin:0 0 28px"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
 <div class="cols2">
 <div class="tile"><h3>What you get from it</h3><ul class="ticks">{does}</ul></div>
-<div class="tile"><h3>What is in the download</h3><ul class="plain">{inside}</ul></div>
+<details class="tile dl"><summary><h3>What is in the download</h3></summary><ul class="plain">{inside}</ul></details>
 </div>
 <p class="lead center" style="margin-top:32px"><b>Who it is for.</b> {esc(c["who"])}</p>
 </div>
@@ -244,7 +244,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="step"><div class="n">3</div><div><b>Pick your view</b><span>A live dashboard inside Claude that Claude helps you build, or the spreadsheet on its own. You choose.</span></div></div>
 </div>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
-<p class="center fine" style="margin-top:16px">Do-it-yourself. Needs the Claude desktop app and a paid Claude plan (Claude Pro is currently $20/month), sold separately by Anthropic; heavier use may need a higher plan. <a href="/demo/">Try a live sample dashboard</a>.</p>
+<p class="center fine" style="margin-top:16px">Needs the Claude app and a paid Claude plan, sold by Anthropic. <a href="/demo/">Try the live demo</a>.</p>
 </div>
 </section>
 
