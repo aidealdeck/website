@@ -325,14 +325,14 @@ def after_free(urls):
     html = """<dialog id="offer" aria-labelledby="offer-h">
 <form method="dialog"><button class="x" aria-label="Close">×</button></form>
 <div data-step="email">
-<div class="eyebrow">2 free cards</div>
+<div class="eyebrow">2 free cards + a free daily prompt</div>
 <h2 id="offer-h" class="h2" style="font-size:28px">Where should we send your free cards?</h2>
-<p class="lead" style="font-size:16px">Listing Watchdog + Morning Brief. We email them to you right away. No payment card.</p>
+<p class="lead" style="font-size:16px">Listing Watchdog + Morning Brief, right away. Plus one free Ai prompt by email every day. No payment card.</p>
 <form id="offer-form" style="margin-top:16px"><input type="email" name="email" required maxlength="120" placeholder="Your email address" autocomplete="email" aria-label="Your email address" style="width:100%;box-sizing:border-box;padding:15px 14px;font:inherit;font-size:17px;border:2px solid var(--navy);border-radius:10px">
 <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button class="btn block" type="submit" style="margin-top:12px">Email me my free cards</button></form>
 <p class="fine" id="offer-msg" aria-live="polite" style="margin-top:10px"></p>
-<p class="fine" style="margin-top:6px">By sending, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy</a>. We email your cards, then a few tips and offers. Unsubscribe in one click.</p>
+<p class="fine" style="margin-top:6px">By sending, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy</a>. We email your cards, then one free prompt a day, plus a few tips and offers. Unsubscribe in one click.</p>
 </div>
 <div data-step="deck" hidden>
 <div class="eyebrow">Sent. Check your email in a minute.</div>
@@ -364,7 +364,7 @@ if(sc&&sc.closest('dialog'))sc=null;
 if(sc&&!d.open){e.preventDefault();single=sc.href;deckMode(true);i=1;show();d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'before_single',content_id:location.pathname});return;}
 if(e.target.closest('#offer [data-next]')){if(single){var u=single;single=null;d.close();location.href=u;return;}i++;if(i>=steps.length)d.close();else show();}});
 var single=null,DK=d.querySelector('[data-step="deck"]'),dkE=DK.querySelector('.eyebrow'),dkH=DK.querySelector('h2'),dkL=DK.querySelector('.lead'),dkN=DK.querySelector('[data-next]'),dk0=[dkE.innerHTML,dkH.innerHTML,dkL.innerHTML,dkN.innerHTML];
-function deckMode(on){if(on){dkE.textContent='Before you check out';dkH.innerHTML='Want all five cards for <s class="strike sm">$199</s> $49?';dkL.textContent='The Deck has this card and four more, plus two bonus cards.';dkN.textContent='No thanks, just this card';}else{dkE.innerHTML=dk0[0];dkH.innerHTML=dk0[1];dkL.innerHTML=dk0[2];dkN.innerHTML=dk0[3];}}
+function deckMode(on){if(on){dkE.textContent='Before you check out';dkH.innerHTML='Want all five cards for <s class="strike sm">$199</s> $49?';dkL.textContent='The Deck has this card and four more, plus two bonus cards and a free daily prompt.';dkN.textContent='No thanks, just this card';}else{dkE.innerHTML=dk0[0];dkH.innerHTML=dk0[1];dkL.innerHTML=dk0[2];dkN.innerHTML=dk0[3];}}
 d.addEventListener('close',function(){single=null;deckMode(false);});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;msg.textContent='Sending...';
 var ac=window.AbortController?new AbortController():null,slow=setTimeout(function(){msg.textContent='Still sending. One moment.';},5000),kill=setTimeout(function(){if(ac)ac.abort();},22000);function done(){clearTimeout(slow);clearTimeout(kill);}

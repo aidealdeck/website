@@ -103,7 +103,7 @@ VIDEO2 = '''<section class="dark" id="magic">
 def cardgrid_html():
     cards = "".join(card(_M("|".join([n, tag, name, body, URLS[key], tilt]))) for n, tag, name, body, key, tilt in CARD_DEFS)
     deck = ('<div class="pcard deck">' + SNIP["DECKICON"] +
-            '<h3>The full deck: all five cards, plus two bonus cards.</h3>'
+            '<h3>The full deck: all five cards, two bonus cards and a free daily prompt.</h3>'
             f'<a class="btn block" href="{URLS["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Get the Deck: <s class="strike sm">$199</s> $49</a></div>')
     fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Black Friday launch price</span> through Nov 30. '
             'From Dec 1: $49 a card, $199 for the Deck.</p>')
@@ -127,7 +127,7 @@ UPSELL = '''
 <div data-step="deck">
 <div class="eyebrow">Before you check out</div>
 <h2 id="offer-h" class="h2" style="font-size:28px">Get the whole deck for <s class="strike sm">$199</s> $49?</h2>
-<p class="lead" style="font-size:16px">All five cards plus the Listing Watchdog and Morning Brief bonus cards. One card alone is $19, so the Deck is five cards for the price of about two and a half.</p>
+<p class="lead" style="font-size:16px">All five cards plus the Listing Watchdog and Morning Brief bonus cards, and a free Ai prompt by email every day. One card alone is $19, so the Deck is five cards for the price of about two and a half.</p>
 <a class="btn block" style="margin-top:20px" href="__DECK__" data-buy="The AI Agent Deck" data-value="49">Yes, get the full Deck: $49</a>
 <button type="button" class="no" data-next>No thanks</button>
 <p class="fine" style="margin-top:10px"><span data-sale>Black Friday launch price</span> through Nov 30. The price goes to $199 on Dec 1.</p>
