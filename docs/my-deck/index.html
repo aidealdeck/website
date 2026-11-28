@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=6ed9bd30">
+<link rel="stylesheet" href="/assets/site.css?v=9da3bd5f">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -361,7 +361,7 @@ fetch(URL_,{method:'POST',credentials:'omit',body:JSON.stringify({action:'chat',
 <nav aria-label="Footer">
 <a href="https://www.facebook.com/aidealdeck" target="_blank" rel="noopener" class="fblink"><span class="fbi" aria-hidden="true">f</span>Follow us on Facebook</a>
 <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faidealdeck.com%2F" target="_blank" rel="noopener">Share with a friend</a>
-<a href="/how-to/">Learn</a><a href="/tips/">Ai tips</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+<a href="/how-to/">Learn</a><a href="/team/">Your Ai team</a><a href="/tips/">Ai tips</a><a href="/about/">About</a><a href="/contact/">Contact</a>
 <span class="fbreak"></span>
 <a href="tel:+14149466479" data-lead="call">(414) 946-6479</a>
 <a href="mailto:support@aidealdeck.com">support@aidealdeck.com</a>
@@ -396,7 +396,7 @@ if(j&&j.ok){m.textContent='';try{localStorage.setItem('dpDone','1');}catch(x){}i
 else m.textContent=(j&&j.error==='busy')?'We are full for today. Please try again tomorrow.':'That did not work. Please try again.';}).catch(function(){b.disabled=false;m.textContent='That did not work. Please try again.';});});})();</script>
 <script>/* Kyle, Nov 28: never cut a sentence in two when it can sit on its own line. Each short sentence is kept whole. */
 (function(){function one(el){if(el.children.length||el.getAttribute('data-sb'))return;var t=(el.textContent||'').replace(/\u00a0/g,' ').trim();if(t.length<30||t.length>240)return;var p=t.split(/([.!?]+\s+)/),o=[];for(var i=0;i<p.length;i+=2){var x=(p[i]||'')+((p[i+1]||'').trim());if(x)o.push(x);}if(o.length<2)return;el.setAttribute('data-sb','1');el.setAttribute('data-nw','1');el.textContent='';o.forEach(function(x,i){var s=document.createElement('span');s.style.display='inline-block';s.style.maxWidth='100%';s.style.textWrap='balance';s.textContent=x;el.appendChild(s);if(i<o.length-1)el.appendChild(document.createTextNode(' '));});}
-window.ADD_sb=function(root){(root||document).querySelectorAll('.sub,.lead,.fine,.lcard small,.start3 small,.lvid small,#tod-d,.hero p,dialog p,.dnote,.hint').forEach(one);};window.ADD_sb();})();</script>
+window.ADD_sb=function(root){(root||document).querySelectorAll('.sub,.lead,.fine,.wk small,.oc-ceo small,.lcard small,.start3 small,.lvid small,#tod-d,.hero p,dialog p,.dnote,.hint').forEach(one);};window.ADD_sb();})();</script>
 <div id="ckbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;color:#13203F;border-top:3px solid #D4AE5C;padding:14px 16px;box-shadow:0 -8px 30px rgba(14,23,48,.3);text-align:center;font-size:15px"><span id="ckmsg">We use cookies for analytics, page recordings and ads. Accept to allow them, or Decline to keep them off.</span> <button type="button" data-ck="yes" id="ckyes" style="margin-left:10px;background:#D4AE5C;color:#13203F;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">Accept</button> <button type="button" data-ck="no" style="margin-left:6px;background:#fff;color:#13203F;border:1px solid #13203F;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">Decline</button> <a href="/privacy/" style="margin-left:8px;color:#5b6477">Privacy</a></div>
 <script>(function(){var b=document.getElementById('ckbar'),l=document.getElementById('cklink'),was=null;try{was=localStorage.getItem('ck');}catch(x){}if(l)l.addEventListener('click',function(e){e.preventDefault();b.hidden=false;});if(!window.ADD_EU){var m=document.getElementById('ckmsg'),y=document.getElementById('ckyes');if(m)m.textContent='We use cookies for analytics, page recordings and ads. Click Decline to turn them off.';if(y)y.textContent='OK';b.style.padding='6px 10px';b.style.fontSize='12px';b.style.lineHeight='1.3';b.style.borderTopWidth='2px';[].forEach.call(b.querySelectorAll('button'),function(x){x.style.padding='5px 12px';x.style.fontSize='12px';});}if(window.ADD_NEEDS_CONSENT)b.hidden=false;b.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-ck');if(!v)return;try{localStorage.setItem('ck',v);}catch(x){}b.hidden=true;if(!!window.ADD_TRACK!==(v==='yes'))location.reload();});})();</script>
 

@@ -515,3 +515,21 @@ h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,sum
 @media (max-width:700px){.wkgrid.five .wk{flex:0 1 calc(50% - 8px)}}
 @media (max-width:380px){.wkgrid.five .wk{flex:0 1 100%}}
 .wk i{white-space:nowrap}@media (max-width:700px){.wk i{font-size:12px;padding:5px 9px}.wk{padding:20px 10px 16px}}
+
+.oc{max-width:1120px;margin:0 auto;text-align:center}
+.oc-row{display:flex;justify-content:center}
+.oc-ceo{background:#D4AF5A;color:#13203F;border-radius:18px;padding:18px 34px;display:flex;flex-direction:column;gap:4px;min-width:260px;box-shadow:0 10px 26px rgba(14,23,48,.18)}
+.oc-ceo span{font-size:12px;font-weight:800;letter-spacing:.14em}
+.oc-ceo b{font-size:30px;line-height:1.1}
+.oc-ceo small{font-size:15px}
+.oc-line{width:3px;height:22px;background:#C99A3E;margin:0 auto}
+.oc-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7a5f1e;padding:6px 0}
+.oc-m{max-width:320px;cursor:default}
+.oc-tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#D4AF5A}
+.oc-bar{height:3px;background:#C99A3E;width:84%;margin:0 auto 16px;border-radius:2px}
+.oc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.oc-w{cursor:default;padding:18px 10px 16px}
+.oc-w b{font-size:16px}.oc-w small{font-size:14px}
+.oc-w:hover,.oc-m:hover{transform:none;box-shadow:none}
+@media (max-width:1100px){.oc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.oc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.oc-bar{width:60%}}
