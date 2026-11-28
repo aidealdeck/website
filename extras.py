@@ -150,15 +150,15 @@ def leadband(free_url):
 <div class="wrap">
 <div class="lb-main">
 <div class="eyebrow gold">Not ready?</div>
-<h2 class="h2">Take the 2 free cards.</h2>
-<p class="lead" style="margin-left:0">Listing Watchdog and Morning Brief. No payment card needed. Enter your email at checkout and the download is sent to you right away.</p>
-<a class="btn" style="margin-top:22px" href="{free_url}" data-buy="Free bonus cards" data-value="0">Send me the free cards</a>
+<h2 class="h2">Get a free Ai prompt every day.</h2>
+<p class="lead" style="margin-left:0">One new prompt by email each day. Copy it. Paste it into Claude. Watch it work. No payment card needed.</p>
+<a class="btn" style="margin-top:22px" href="/how-to/" data-daily="1">Send me the daily prompt</a>
 </div>
 <div class="lb-side">
 <b>Have a question first?</b>
 <p>Call <a href="tel:{PHONE_TEL}" data-lead="call">{PHONE_DISPLAY}</a>. Sarah answers around the clock.</p>
 <p>Or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a>.</p>
-<p>Not ready yet? <a href="/how-to/" data-daily="1">Get a free Ai prompt by email every day</a>.</p>
+<p>Want to test a full card? <a href="{free_url}" data-buy="Free bonus cards" data-value="0">Get 2 cards free</a>.</p>
 </div>
 </div>
 </section>'''
