@@ -86,9 +86,6 @@ VIDEO = '''<section id="how" class="sand">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 27 seconds</div><h2 class="h2">How does AiDealDeck work?</h2></div>
 <video controls playsinline preload="none" poster="/assets/video/how-it-works.jpg?v=6" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/how-it-works.mp4?v=6" type="video/mp4"></video>
-<div class="center" style="margin-top:44px"><div class="eyebrow">Screen recording &middot; 36 seconds</div><h2 class="h2">See the dashboard work.</h2></div>
-<video controls playsinline preload="none" poster="/assets/video/dashboard-demo.jpg" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/dashboard-demo.mp4" type="video/mp4"></video>
-<p class="center fine" style="margin:8px 0 0">Sample data shown. <a href="/demo/"><b>Try it yourself</b></a></p>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Get the Deck: <s class="strike sm">$199</s> $49</a></p>
 <p class="center" style="margin-top:18px;color:var(--muted)">More cards, more decks and the Jokers are coming. <a href="/waitlist/" data-lead="waitlist"><b>Put me on the waitlist</b></a> and we will tell you first.</p>
 </div>
@@ -199,10 +196,10 @@ def shots_section():
     figs = "".join(shot_fig(k) for k in SHOT_CAPTIONS)
     if not figs:
         return ""  # no placeholders on the live site
-    vid = '<video controls playsinline preload="none" poster="/assets/video/kpi-tracker.jpg" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/kpi-tracker.mp4" type="video/mp4"></video><p class="center btnrow" style="margin:18px 0 0"><a class="btn" href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19">Get the KPI Tracker: <s class="strike sm">$49</s> $19 ' + SNIP.get("ARROW", "") + '</a> <a class="btn" href="/demo/" style="background:transparent;color:var(--navy);border:2px solid var(--gold)">Try the live demo</a></p>'
+    vid = '<video controls playsinline preload="none" poster="/assets/video/dashboard-demo.jpg" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/dashboard-demo.mp4" type="video/mp4"></video><p class="center btnrow" style="margin:18px 0 0"><a class="btn" href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19">Get the KPI Tracker: <s class="strike sm">$49</s> $19 ' + SNIP.get("ARROW", "") + '</a> <a class="btn" href="/demo/" style="background:transparent;color:var(--navy);border:2px solid var(--gold)">Try the live demo</a></p>'
     stills = "".join(shot_fig(k) for k in SHOT_CAPTIONS if k != "live")
     stills = re.sub(r"(<figcaption>[^<]*?) \(sample data\)", r"\1", stills).replace("KPI Tracker spreadsheet dashboard</figcaption>", "KPI Tracker spreadsheet</figcaption>")
-    return ('<section class="white"><div class="wrap"><div class="center"><div class="eyebrow" style="color:var(--gold-dark)">Watch &middot; 29 seconds</div><h2 class="h2">See it before you buy</h2></div>'
+    return ('<section class="white"><div class="wrap"><div class="center"><div class="eyebrow" style="color:var(--gold-dark)">Screen recording &middot; 36 seconds</div><h2 class="h2">See it before you buy</h2></div>'
             + vid +
             '</div></section>')
 
