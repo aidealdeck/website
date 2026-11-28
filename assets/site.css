@@ -667,3 +667,5 @@ body .cards>*{flex:0 1 calc((100% - 52px)/3);min-width:280px;box-sizing:border-b
 body .steps,body .minis,body .dkp,body .dg,body .dctl{display:flex;flex-wrap:wrap}
 body .steps>*{flex:1 1 240px}body .minis>*{flex:1 1 200px}body .dkp>*{flex:1 1 190px}body .dg>*{flex:1 1 320px;min-width:0}body .dctl>*{flex:1 1 260px}
 body .presets,body .fbscale{justify-content:center}
+
+.cmp-r.time b{font-size:20px}.cmp.us .cmp-r.time b{color:#E6C877}.cmp.us .cmp-r.time{background:rgba(212,175,90,.12);border:1px solid rgba(212,175,90,.55);border-radius:10px;padding:10px 12px;margin:0 -8px}.cmp-r.time{background:#faf6ea;border-radius:10px;padding:10px 12px;margin:0 -8px;border-top:0}

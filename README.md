@@ -24,7 +24,7 @@ The sale wording changed on Nov 28. Whoever runs the Dec 1 switch must search fo
 | topnote `<span data-sale>Black Friday</span>: $49. <b data-left>Ends Nov 30.</b>` (index, build.py x2) | 3 | empty |
 | `data-sale` script in `_head.html` (Cyber Monday on Nov 30) and `data-left` countdown in `_foot.html` | 2 | harmless after Dec 1; may be removed |
 | FAQ "How much does it cost?" (faq_data.py) | 1 | "The AI Agent Deck is $199 and each single card is $49." |
-| Comparison buttons: `Do it yourself:`, `Skip the blank page:`, `Get the head start` with struck prices (index, howto-index) | 3 | plain `$199` |
+| Comparison buttons: `Do it yourself:`, `Save the time:` with struck prices (index, howto-index) | 3 | plain `$199` |
 | `Get it: <s class="strike sm">$49</s> $19` on the five worker cards (index) and `$49→$19` on /prompt/ | 6 | `$49` |
 | Email script (Setup.gs): prices and the sale line switch by date on their own; check `deckBtn_` and the SELL block after midnight. |
 
