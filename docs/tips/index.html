@@ -168,6 +168,8 @@ var b=document.getElementById('tod-copy');b.addEventListener('click',function(){
 <p style="margin-top:14px"><a href="/demo/"><b>Try the live demo</b></a> &middot; <a href="https://shop.aidealdeck.com/l/free-ai-agent-deck-bonuses?wanted=true" data-buy="Free bonus cards" data-value="0"><b>Start with 2 free cards</b></a></p>
 </div>
 </div></section>
+<script>(function(){var tips=document.querySelectorAll('.tip');tips.forEach(function(t){var sp=t.querySelector('.tp');if(!sp)return;var b=document.createElement('button');b.type='button';b.className='btn sm tipcopy';b.textContent='Copy the prompt';b.style.cssText='margin-top:12px;font-size:14px;padding:9px 16px';b.addEventListener('click',function(){var x=sp.textContent;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy the prompt'},1600);}try{navigator.clipboard.writeText(x).then(ok,function(){sel();});}catch(e){sel();}function sel(){var r=document.createRange();r.selectNodeContents(sp);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy');ok();}catch(e){}}if(window.gtag)gtag('event','tip_copy',{tip:t.id});});t.appendChild(b);});
+function hl(){var h=location.hash;if(!/^#tip-\d+$/.test(h))return;var t=document.querySelector(h);if(!t)return;t.style.borderColor='#C99A3E';t.style.boxShadow='0 0 0 4px rgba(212,175,90,.35)';setTimeout(function(){t.scrollIntoView({block:'center'});},250);}hl();addEventListener('hashchange',hl);})();</script>
 <section class="leadband" id="start-free">
 <div class="wrap">
 <div class="lb-main">
