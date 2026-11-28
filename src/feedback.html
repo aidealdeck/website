@@ -13,9 +13,16 @@
 <input name="heardother" maxlength="120"></label>
 <label>2. How likely are you to tell another real estate pro about AiDealDeck? <span class="fine">0 = not at all, 10 = definitely</span>
 <div class="fbscale" id="fbscale"></div></label>
-<label>3. Your feedback <span class="fine">What other cards or products do you want to see? What should we improve on the site, at checkout or in setup?</span>
+<label>3. About how many hours a week does it save you? <span class="fine">Your best guess is fine.</span>
+<select name="hours"><option value="">Choose one</option><option>Not set up yet</option><option>Less than 1 hour</option><option>1 to 2 hours</option><option>3 to 5 hours</option><option>6 to 10 hours</option><option>More than 10 hours</option></select></label>
+<label>4. Has it saved you money or helped you make more? <span class="fine">Your best guess is fine.</span>
+<select name="money"><option value="">Choose one</option><option>Not yet</option><option>Too early to tell</option><option>Yes, it saved me money</option><option>Yes, it helped me make more</option><option>Yes, both</option></select></label>
+<label>About how much? <span class="fine">Optional. Example: "$200 a month on software" or "one extra closing".</span>
+<input name="moneyhow" maxlength="120"></label>
+<p class="fine" style="margin:-6px 0 0">We may share totals and averages from these answers. Never your name without your yes.</p>
+<label>5. Your feedback <span class="fine">What other cards or products do you want to see? What should we improve on the site, at checkout or in setup?</span>
 <textarea name="stopped" maxlength="800" rows="3"></textarea></label>
-<p class="fbhead">4. Leave a review <span class="fine">Optional. It takes 20 seconds.</span></p>
+<p class="fbhead">6. Leave a review <span class="fine">Optional. It takes 20 seconds.</span></p>
 <label>How many stars? <span class="fine">Tap one. 1 = poor, 5 = great.</span>
 <div class="fbscale fbstars" id="fbstars"></div></label>
 <label>Your review <span class="fine">One or two sentences. Example: "I finally see my numbers every Monday."</span>
@@ -23,7 +30,7 @@
 <div class="fbrow"><label>Your first name<input name="rname" maxlength="30" autocomplete="given-name"></label>
 <label>Your job title <span class="fine">Example: Team Leader</span><input name="rwho" maxlength="40"></label></div>
 <label class="fbcheck"><input type="checkbox" name="rshow"> <span>Yes, show my review, first name and job title on aidealdeck.com</span></label>
-<p class="fbhead">5. Want a free card? <span class="fine">Optional.</span></p>
+<p class="fbhead">7. Want a free card? <span class="fine">Optional.</span></p>
 <p style="margin:0">Send a friend your own link. When they buy, <b>you each get a free card</b>.</p>
 <label>Your email <span class="fine">The one you bought with. Your link shows up when you send this.</span><input type="email" name="myemail" maxlength="120" autocomplete="email"></label>
 <button class="btn" type="submit">Send and show my 10% code</button>
@@ -51,7 +58,7 @@ var qs=new URLSearchParams(location.search),act=qs.get('approve')?'approve':qs.g
 f.heardsel.addEventListener('change',function(){var o=/Other|friend|broker|coach|creator|podcast/.test(f.heardsel.value);ow.hidden=!o;if(!o)f.heardother.value='';});
 f.addEventListener('submit',function(e){e.preventDefault();if(!f.heardsel.value){msg.textContent='Please pick how you heard about us.';return;}if(score===null){msg.textContent='Please tap a number from 0 to 10.';return;}
 var heard=f.heardsel.value+(f.heardother.value?': '+f.heardother.value:'');
-var d={action:'feedback',score:score,site:'',stopped:f.stopped.value,setup:'',heard:heard,email:f.myemail.value.trim(),stars:stars||0,review:f.review.value,name:f.rname.value,who:f.rwho.value,show:f.rshow.checked?'yes':'no'};
+var d={action:'feedback',score:score,site:(f.money.value?'Money: '+f.money.value+(f.moneyhow.value?' ('+f.moneyhow.value+')':''):''),stopped:f.stopped.value,setup:(f.hours.value?'Hours saved a week: '+f.hours.value:''),hours:f.hours.value,money:f.money.value,moneyhow:f.moneyhow.value,heard:heard,email:f.myemail.value.trim(),stars:stars||0,review:f.review.value,name:f.rname.value,who:f.rwho.value,show:f.rshow.checked?'yes':'no'};
 function done(j){f.hidden=true;document.getElementById('fbcode').hidden=false;var rb=document.getElementById('fbref');if(rb&&j&&j.ref&&/^REF[A-Z0-9]{5}$/.test(j.ref)){var u='https://aidealdeck.com/?ref='+j.ref;document.getElementById('fbreflink').textContent=u;document.getElementById('fbrefcode').textContent=j.ref;document.getElementById('fbrefcopy').onclick=function(){var t=this;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){t.textContent='Copied';},function(){t.textContent='Press and hold the link to copy';});};rb.hidden=false;}else if(rb&&f.myemail.value.trim()){document.getElementById('fbrefnone').hidden=false;}if(window.gtag)gtag('event','feedback_sent',{content_type:'feedback',content_id:f.heardsel.value,value:score});}
 fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {};});}).then(done).catch(function(){msg.textContent='That did not send. Please try again, or email support@aidealdeck.com.';});});
 })();
