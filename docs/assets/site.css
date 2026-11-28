@@ -488,3 +488,13 @@ footer nav .fbreak{flex-basis:100%;height:0;margin:-4px 0}
 .lcard .ltag{margin-right:44px}
 h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,summary,dd,label,td{text-wrap:pretty}
 @media (max-width:1799px){.topright .note{display:none}}@media (min-width:1800px){.topright .note{white-space:nowrap}}
+
+.wkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.wk{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--ink);color:#fff;border:1px solid rgba(212,175,90,.5);border-radius:16px;padding:20px 18px 18px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.wk:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(14,23,48,.25)}
+.wk .wn{width:34px;height:34px;border-radius:50%;background:#D4AF5A;color:#13203F;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.wk b{font-size:19px;line-height:1.2;color:#fff}
+.wk small{font-size:15px;line-height:1.4;color:#c9d3ee;flex:1}
+.wk i{font-style:normal;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#13203F;background:#D4AF5A;border-radius:999px;padding:5px 11px}
+@media (max-width:1100px){.wkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.wkgrid{grid-template-columns:1fr}}
