@@ -288,7 +288,7 @@ def main():
         tail = extras.nudge(URLS["FREE"], bar=False) + extras.after_free(URLS) + extras.chat()
         if SALES(name):
             _kpi = name in ("cards/kpi-tracker/index.html", "demo/index.html")
-            _band = "" if name == "free/index.html" else (extras.kpiband(URLS["KPI"], URLS["DECK"]) if _kpi else extras.leadband(URLS["FREE"]))
+            _band = "" if name == "free/index.html" else (extras.kpiband(URLS["KPI"], URLS["DECK"]) if _kpi else extras.leadband(URLS["FREE"], cards=(name == "how-to/index.html")))
             _nudge = extras.nudge(URLS["FREE"]).replace("__DECK__", URLS["DECK"])
             if _kpi:
                 _nudge = re.sub(r'<a href="[^"]*" data-buy="Free bonus cards" data-value="0" class="mfree">2 free cards</a>', '<a href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19" class="mfree">KPI Tracker: $19</a>', _nudge)

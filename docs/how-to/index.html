@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=71a556e1">
+<link rel="stylesheet" href="/assets/site.css?v=6bd00a5b">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -156,15 +156,15 @@ window.addEventListener('pagehide',flush);
 <div class="wrap">
 <div class="lb-main">
 <div class="eyebrow gold">Not ready?</div>
-<h2 class="h2">Get a free Ai prompt every day.</h2>
-<p class="lead" style="margin-left:0">One new prompt by email each day. Copy it. Paste it into Claude. Watch it work. No payment card needed.</p>
-<a class="btn" style="margin-top:22px" href="/how-to/" data-daily="1">Send me the daily prompt</a>
+<h2 class="h2">Test it free with 2 cards.</h2>
+<p class="lead" style="margin-left:0">Listing Watchdog and Morning Brief. Type your email and they land in your inbox right away. No payment card needed.</p>
+<a class="btn" style="margin-top:22px" href="https://shop.aidealdeck.com/l/free-ai-agent-deck-bonuses?wanted=true" data-buy="Free bonus cards" data-value="0">Send me the 2 free cards</a>
 </div>
 <div class="lb-side">
 <b>Have a question first?</b>
 <p>Call <a href="tel:+14149466479" data-lead="call">(414) 946-6479</a>. Sarah answers around the clock.</p>
 <p>Or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a>.</p>
-<p>Want to test a full card? <a href="https://shop.aidealdeck.com/l/free-ai-agent-deck-bonuses?wanted=true" data-buy="Free bonus cards" data-value="0">Get 2 cards free</a>.</p>
+
 </div>
 </div>
 </section><aside class="nudge" id="nudge" hidden aria-label="Free cards offer">
@@ -356,6 +356,7 @@ var wait=add('s','...',true);
 var done=false,slow=setTimeout(function(){if(!done)wait.textContent='One moment, still thinking...';},5000),t=setTimeout(function(){if(!done){done=true;clearTimeout(slow);fallback(q,wait);}},14000);
 fetch(URL_,{method:'POST',credentials:'omit',body:JSON.stringify({action:'chat',q:q,history:hist.slice(-7,-1),page:location.pathname})}).then(function(r){return r.json();}).then(function(j){if(done)return;done=true;clearTimeout(t);clearTimeout(slow);if(j&&j.ok&&j.answer){wait.textContent=j.answer;hist.push({role:'assistant',content:j.answer});ev('chat_message',{content_type:'chat',content_id:'ai'});busy=false;}else{fallback(q,wait);}}).catch(function(){if(done)return;done=true;clearTimeout(t);clearTimeout(slow);fallback(q,wait);});});
 })();
+</script><script>(function(){document.querySelectorAll('form.sgform').forEach(function(f){var m=f.parentNode.querySelector('.sgmsg');f.addEventListener('submit',function(ev){ev.preventDefault();var idea=f.idea.value.trim();if(idea.length<4){m.textContent='Type your idea first.';f.idea.focus();return;}var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',credentials:'omit',body:JSON.stringify({action:'suggest',idea:idea,email:f.email.value.trim(),website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;if(j&&j.ok){m.textContent='Got it. Thank you.';f.idea.value='';if(window.gtag)gtag('event','card_idea',{page:location.pathname});}else{m.textContent='That did not send. Email support@aidealdeck.com.';}}).catch(function(){b.disabled=false;m.textContent='That did not send. Email support@aidealdeck.com.';});});});})();
 </script></main>
 <footer>
 <div class="wrap">

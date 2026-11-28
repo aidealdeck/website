@@ -145,7 +145,9 @@ def kpiband(kpi_url, deck_url):
 </div>
 </section>'''
 
-def leadband(free_url):
+def leadband(free_url, cards=False):
+    if cards:
+        return leadband(free_url).replace('Get a free Ai prompt every day.','Test it free with 2 cards.').replace('One new prompt by email each day. Copy it. Paste it into Claude. Watch it work. No payment card needed.','Listing Watchdog and Morning Brief. Type your email and they land in your inbox right away. No payment card needed.').replace('<a class="btn" style="margin-top:22px" href="/how-to/" data-daily="1">Send me the daily prompt</a>','<a class="btn" style="margin-top:22px" href="'+free_url+'" data-buy="Free bonus cards" data-value="0">Send me the 2 free cards</a>').replace('<p>Want to test a full card? <a href="'+free_url+'" data-buy="Free bonus cards" data-value="0">Get 2 cards free</a>.</p>','')
     return f'''<section class="leadband" id="start-free">
 <div class="wrap">
 <div class="lb-main">
@@ -438,6 +440,7 @@ var wait=add('s','...',true);
 var done=false,slow=setTimeout(function(){if(!done)wait.textContent='One moment, still thinking...';},5000),t=setTimeout(function(){if(!done){done=true;clearTimeout(slow);fallback(q,wait);}},14000);
 fetch(URL_,{method:'POST',credentials:'omit',body:JSON.stringify({action:'chat',q:q,history:hist.slice(-7,-1),page:location.pathname})}).then(function(r){return r.json();}).then(function(j){if(done)return;done=true;clearTimeout(t);clearTimeout(slow);if(j&&j.ok&&j.answer){wait.textContent=j.answer;hist.push({role:'assistant',content:j.answer});ev('chat_message',{content_type:'chat',content_id:'ai'});busy=false;}else{fallback(q,wait);}}).catch(function(){if(done)return;done=true;clearTimeout(t);clearTimeout(slow);fallback(q,wait);});});
 })();
+</script><script>(function(){document.querySelectorAll('form.sgform').forEach(function(f){var m=f.parentNode.querySelector('.sgmsg');f.addEventListener('submit',function(ev){ev.preventDefault();var idea=f.idea.value.trim();if(idea.length<4){m.textContent='Type your idea first.';f.idea.focus();return;}var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';fetch('__CHAT_URL__',{method:'POST',credentials:'omit',body:JSON.stringify({action:'suggest',idea:idea,email:f.email.value.trim(),website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;if(j&&j.ok){m.textContent='Got it. Thank you.';f.idea.value='';if(window.gtag)gtag('event','card_idea',{page:location.pathname});}else{m.textContent='That did not send. Email support@aidealdeck.com.';}}).catch(function(){b.disabled=false;m.textContent='That did not send. Email support@aidealdeck.com.';});});});})();
 </script>"""
     return html.replace("__CHAT_URL__", CHAT_URL)
 
