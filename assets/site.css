@@ -693,3 +693,8 @@ body .presets,body .fbscale{justify-content:center}
 .cmp-r.time .cmp-sub{font-size:13px;margin-top:1px}
 @media (max-width:700px){.cmp-r.time.big b{font-size:18px}}
 @media (max-width:380px){.cmp-r.time.big b{white-space:normal}}
+
+/* hero: what is in the Deck */
+.inbox-h{margin:22px 0 0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D4AF5A}
+.checks.inbox{margin-top:8px}.checks.inbox b{color:#fff}
+.inbox-more{margin:10px 0 0;font-size:14px}.inbox-more a{color:#E6C877;font-weight:700}
