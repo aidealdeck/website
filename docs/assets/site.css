@@ -623,3 +623,8 @@ h1,h2,h3,h4,.sub,.lead,.eyebrow,.btn{text-wrap:balance}p,li,small,figcaption,sum
 .todform label{font-size:17px;color:#fff}.todform div{max-width:480px}
 .pcgrid.five .pc .btn.sm{min-height:0;padding:7px 16px;line-height:1.2;border-radius:999px}
 .pcgrid.five .pc .btn.sm{border-radius:10px;padding:8px 18px;font-size:15px}
+
+.todbox{text-align:center;padding:30px 28px 26px;max-width:680px}
+.tod-p{align-items:center;text-align:center;border-left:0;border:1px solid rgba(212,175,90,.55);padding:18px}
+.todform label{text-align:center}.todform div{margin:0 auto}.todform .fine{text-align:center}
+.todsell{margin:26px auto 0;font-size:17px;color:#13203F}
