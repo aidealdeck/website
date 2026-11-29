@@ -840,3 +840,8 @@ a.oc-w,a.oc-m{cursor:pointer}a.oc-w:hover,a.oc-m:hover{transform:translateY(-4px
 @media (max-width:900px){.grow3.day4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}}
 @media (max-width:420px){.grow3.day4{grid-template-columns:minmax(0,1fr);max-width:320px}}
 .ox.w p{font-size:12.5px;overflow-wrap:anywhere}
+
+/* In the download: plain centered bubbles again */
+.fchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:16px auto 0}
+span.fchip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--rule);font-size:15px;font-weight:600;color:var(--navy);cursor:default}
+span.fchip svg{flex:none}

@@ -222,7 +222,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
     def _pv(x):
         k = _pk(x); f = c["slug"] + "-" + k + ".jpg"
         return ("/assets/shots/prev/" + f) if (k and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "shots", "prev", f))) else ""
-    files = "".join('<button type="button" class="fchip" data-note="' + esc(_file_note(x)) + '" data-img="' + _pv(x) + '">' + _fi + '<span>' + esc(re.sub(r"\s*\(.*?\)", "", x)) + '</span></button>' for x in c["inside"])
+    files = "".join('<span class="fchip">' + _fi + '<span>' + esc(re.sub(r"\s*\(.*?\)", "", x)) + '</span></span>' for x in c["inside"])
     _t = {"KPI": "KPI<br>Tracker", "LISTING": "Listing Exposure<br>Playbook", "LEAD": "Lead-for-Life<br>System", "GCI": "Commission &amp;<br>GCI Ledger", "VA": "VA Playbook<br>&amp; Scorecard"}[c["key"]]
     fan = (snip["FAN"].replace('aria-label="The AI Agent Deck: 5 cards plus 2 bonus cards"', 'aria-label="' + name + '"')
            .replace('<div class="t">The AI<br>Agent Deck</div>', '<div class="t" style="font-size:24px">' + _t + '</div>')
@@ -264,10 +264,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <p class="center" style="margin:30px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
 <p class="center deck-mini"><a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Or get all 7 cards in the Deck: <s>$199</s> $49</a></p>
 <div class="center" style="margin-top:44px"><div class="eyebrow">In the download</div></div>
-<p class="center fine" style="margin:8px 0 0">Tap a file to see what it is.</p>
 <div class="fchips">{files}</div>
-<dialog class="fprev" id="fprev" aria-labelledby="fprev-h"><form method="dialog"><button class="x" aria-label="Close">×</button></form><h3 id="fprev-h"></h3><p></p><div class="fpimg" role="img" aria-label="Preview"><span></span></div></dialog>
-<script>(function(){{var d=document.getElementById("fprev");if(!d||!d.showModal)return;var pic=d.querySelector(".fpimg");document.querySelectorAll("button.fchip").forEach(function(b){{b.addEventListener("click",function(){{d.querySelector("h3").textContent=b.textContent;d.querySelector("p").textContent=b.getAttribute("data-note");var src=b.getAttribute("data-img");if(src){{pic.style.backgroundImage="url("+src+")";pic.hidden=false;}}else{{pic.hidden=true;}}d.showModal();if(window.gtag)gtag("event","file_preview",{{file:b.textContent}});}});}});d.addEventListener("click",function(ev){{if(ev.target===d)d.close();}});["contextmenu","dragstart","copy"].forEach(function(n){{d.addEventListener(n,function(ev){{ev.preventDefault();}});}});}})();</script>
 <p class="lead center" style="margin-top:32px"><b>Who it is for.</b> {esc(c["who"])}</p>
 </div>
 </section>
