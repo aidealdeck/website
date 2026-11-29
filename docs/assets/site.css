@@ -881,3 +881,11 @@ span.fchip svg{flex:none}
 .grow3.day4{grid-template-columns:minmax(0,1fr)!important;max-width:360px!important}.day4 .g3{display:grid;grid-template-columns:38px 1fr;column-gap:12px;text-align:left;align-items:center;padding:12px 14px!important}.day4 .g3 span{grid-row:1/3}.day4 .g3 b{margin:0;font-size:17px}.day4 .g3 p{margin:0}
 .gts{gap:10px}.gts>*{flex:1 1 calc(50% - 10px);max-width:calc(50% - 5px);padding:14px 10px!important}
 }
+
+/* time vs money chart */
+.tmchart{max-width:560px;margin:26px auto 0;background:#fff;border:1px solid #e6dfcd;border-radius:18px;padding:18px 14px 12px}
+.tmchart svg{display:block;width:100%;height:auto;font-family:inherit}
+.tmchart figcaption{text-align:center;font-size:13px;color:var(--muted);margin-top:4px}
+.tm-axis{font-size:16px;font-weight:700;fill:#13203F}.tm-zone{font-size:12px;font-weight:800;letter-spacing:.12em;fill:#7a5f1e}
+.tm-name{font-size:20px;font-weight:800;fill:#5a6072}.tm-sub{font-size:16px;font-weight:600;fill:#7b8194}
+.tm-name.tm-us{fill:#13203F;font-size:23px}.tm-sub.tm-us{fill:#13203F}
