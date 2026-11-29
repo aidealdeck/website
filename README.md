@@ -31,3 +31,5 @@ The sale wording changed on Nov 28. Whoever runs the Dec 1 switch must search fo
 Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regular price", no "was/regularly", no setup time, nothing cut off, short last rows centered. The Christmas and New Year's sale (Dec 20 to Jan 31) puts $49 / $19 back.
 
 - Dec 1: `assets/video/start-to-finish-poster.jpg` (home hero video thumbnail) shows "$199 $49" and "Black Friday price through Nov 30". Re-render from /home/claude/video/poster/poster.html with the new price.
+
+- Dec 1: every video thumbnail in `assets/video/*.jpg` is a designed poster with the price on it ("Get this card: $49 $19", "Build your Deck: $199 $49", "Black Friday price through Nov 30"). Sources: /home/claude/video/poster/p_<name>.html. Re-render all with the new prices and bump ?v= on the poster links.

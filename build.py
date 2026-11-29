@@ -86,7 +86,7 @@ class _M:
 VIDEO = '''<section id="how" class="sand">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 40 seconds</div><h2 class="h2">How does AiDealDeck work?</h2></div>
-<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=1" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=9" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=2" type="video/mp4"></video>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 <p class="center" style="margin-top:18px;color:var(--muted)">More cards, more decks and the Jokers are coming. <a href="/waitlist/" data-lead="waitlist"><b>Put me on the waitlist</b></a> and we will tell you first.</p>
 </div>
@@ -95,7 +95,7 @@ VIDEO = '''<section id="how" class="sand">
 VIDEO2 = '''<section class="dark" id="magic">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 34 seconds</div><h2 class="h2">Watch your cards come to life</h2></div>
-<video controls playsinline preload="none" poster="/assets/video/cards-go-to-work.jpg?v=2" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/cards-go-to-work.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="/assets/video/cards-go-to-work.jpg?v=9" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/cards-go-to-work.mp4?v=2" type="video/mp4"></video>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 </div>
 </section>'''
@@ -213,7 +213,7 @@ def shots_section():
     figs = "".join(shot_fig(k) for k in SHOT_CAPTIONS)
     if not figs:
         return ""  # no placeholders on the live site
-    vid = '<video controls playsinline preload="none" poster="/assets/video/dashboard-demo.jpg" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/dashboard-demo.mp4" type="video/mp4"></video><p class="center btnrow" style="margin:18px 0 0"><a class="btn" href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19">Get the KPI Tracker: <s class="strike sm">$49</s> $19 ' + SNIP.get("ARROW", "") + '</a> <a class="btn" href="/demo/" style="background:transparent;color:var(--navy);border:2px solid var(--gold)">Try the live demo</a></p>' + '<p class="center" style="margin:14px 0 0"><a href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49"><b>Or get all five cards in the Deck: <s class="strike sm">$199</s> $49</b></a></p>'
+    vid = '<video controls playsinline preload="none" poster="/assets/video/dashboard-demo.jpg?v=9" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/dashboard-demo.mp4" type="video/mp4"></video><p class="center btnrow" style="margin:18px 0 0"><a class="btn" href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19">Get the KPI Tracker: <s class="strike sm">$49</s> $19 ' + SNIP.get("ARROW", "") + '</a> <a class="btn" href="/demo/" style="background:transparent;color:var(--navy);border:2px solid var(--gold)">Try the live demo</a></p>' + '<p class="center" style="margin:14px 0 0"><a href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49"><b>Or get all five cards in the Deck: <s class="strike sm">$199</s> $49</b></a></p>'
     stills = "".join(shot_fig(k) for k in SHOT_CAPTIONS if k != "live")
     stills = re.sub(r"(<figcaption>[^<]*?) \(sample data\)", r"\1", stills).replace("KPI Tracker spreadsheet dashboard</figcaption>", "KPI Tracker spreadsheet</figcaption>")
     return ('<section class="white"><div class="wrap"><div class="center"><div class="eyebrow" style="color:var(--gold-dark)">Screen recording &middot; 36 seconds</div><h2 class="h2">See it in action</h2></div>'
