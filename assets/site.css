@@ -981,3 +981,6 @@ section>.narrow{font-size:18px;line-height:1.65}
 #buy:has(> .suggest)::before{display:none!important}
 #buy .suggest.dark{margin:0 auto 40px}.goldline{width:64px;height:3px;border-radius:3px;background:var(--gold);margin:0 auto 44px;opacity:.9}
 @media (max-width:640px){.goldline{display:none}}
+.nophone:has(+ #buy) > section.darker{padding-top:64px;padding-bottom:40px}
+.nophone:has(> section.darker) + #buy:has(> .suggest){padding-top:0}
+#buy .suggest.dark{margin:0 auto 36px}.goldline{margin:0 auto 36px}
