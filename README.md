@@ -58,3 +58,11 @@ Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regul
 - On Dec 1 each of those needs $199 (cards $49) and no Black Friday or Nov 30 wording. Edit the running ads; do not rebuild them.
 - Google picture ad pictures: the Dec 1 versions ($199, no crossed-out price) are ready in `_gads/dec1-landscape.jpg`, `dec1-square.jpg`, `dec1-portrait.jpg`. Upload them and untick the three "-ai.jpg" ones.
 - Meta ads end Dec 1 12:00 AM and the Google campaigns end Nov 30, so each also needs a new end date, with Kyle's yes, before it can run at the new price.
+
+## Dec 1 price switch: late notes (Nov 28, 11:45 PM). These win over anything above.
+- Thumbnail version numbers are now mixed (`?v=1`, `?v=2`, `?v=9`, `?v=10`, `?v=11`). On Dec 1, after copying `assets/video/dec1/*` over `assets/video/`, set EVERY number that follows `.jpg?v=` in `src/`, `extras.py` and `build.py` to `20`. `start-to-finish-phone.jpg` has no price in it and has no Dec 1 copy: leave the picture, the new number is harmless.
+- `src/_foot.html` now also holds helper scripts that must STAY: the sentence keeper (`ADD_sb`), the last-line glue (`__nowidow`), the "Ai in capitals" fixer (`ADD_aik`), the date and phrase glue (`ADD_glue`) and the phone-poster swap. Only the two countdown scripts (the `data-left` one and the one that builds `#dealbar` / `.mcd`) and the "saleover" banner go.
+- Dates in `src/` and in the built pages are plain text ("Nov 30", "Dec 1"). Keep it that way: never write a date with `&nbsp;`.
+- The how-to guides' buy buttons now read "Get this card: $49 struck, $19" and become "Get this card: $49".
+- `src/start.html`, `src/feedback.html` and `src/unsubscribe.html` carry no price: do not touch them.
+- Ads are not part of the site switch. See "For the ads chat: what Dec 1 needs" above.
