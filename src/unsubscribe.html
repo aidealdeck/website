@@ -3,11 +3,23 @@
 <section class="hero" style="padding-bottom:60px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
 <h1 id="uh">One moment...</h1>
 <p class="sub" id="um" style="margin-left:auto;margin-right:auto;text-wrap:balance;max-width:560px"></p>
+<div id="uw" hidden style="margin:26px auto 0;max-width:560px">
+<p id="uq" style="color:#fff;font-weight:700;font-size:18px;margin:0 0 14px">One tap: why are you leaving?</p>
+<div id="ub" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+<button type="button" class="btn sm" data-r="too_many">Too many emails</button>
+<button type="button" class="btn sm" data-r="not_agent">I am not in real estate</button>
+<button type="button" class="btn sm" data-r="not_interested">Not interested in Ai tools</button>
+<button type="button" class="btn sm" data-r="price">The price</button>
+<button type="button" class="btn sm" data-r="bought">I already bought</button>
+<button type="button" class="btn sm" data-r="other">Something else</button>
+</div>
+<p style="color:#c9cfe6;font-size:14px;margin:14px auto 0;max-width:230px">You are already off the list. This is optional.</p>
+</div>
 </div></div></section>
 <script>
 (function(){var h=document.getElementById('uh'),m=document.getElementById('um'),t=(location.search.match(/[?&]t=([a-f0-9]{8,40})/)||[])[1];
 function bad(){h.textContent='That did not work.';m.innerHTML='Email <a href="mailto:support@aidealdeck.com?subject=Unsubscribe" style="color:#fff;white-space:nowrap">support@aidealdeck.com</a><br>and we will take you off right away.';}
 if(!t){bad();return;}
-fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',credentials:'omit',body:JSON.stringify({action:'unsub',t:t})}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok){h.textContent='You are unsubscribed.';m.textContent='You will not get check-in or reminder emails from us. Emails about an order you place still arrive.';}else bad();}).catch(bad);
+var U='https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec';fetch(U,{method:'POST',credentials:'omit',body:JSON.stringify({action:'unsub',t:t})}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok){h.textContent='You are unsubscribed.';m.textContent='You will not get check\u2011in or reminder emails from us. Emails about an order you place still arrive.';var w=document.getElementById('uw');w.hidden=false;w.addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(!b)return;fetch(U,{method:'POST',credentials:'omit',body:JSON.stringify({action:'unsubwhy',t:t,r:b.getAttribute('data-r')})}).catch(function(){});document.getElementById('ub').style.display='none';document.getElementById('uq').textContent='Thank you. That helps.';w.lastElementChild.style.display='none';});}else bad();}).catch(bad);
 })();
 </script>
