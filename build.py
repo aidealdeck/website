@@ -88,7 +88,7 @@ class _M:
 VIDEO = '''<section id="how" class="sand">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 40 seconds</div><h2 class="h2">How does AiDealDeck work?</h2></div>
-<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=9" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=11" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=2" type="video/mp4"></video>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 <p class="center" style="margin-top:18px;color:var(--muted)">More cards, more decks and the Jokers are coming. <a href="/waitlist/" data-lead="waitlist"><b>Put me on the waitlist</b></a> and we will tell you first.</p>
 </div>
@@ -151,7 +151,7 @@ UPSELL = '''
 <div data-step="deck">
 <div class="eyebrow">Before you check out</div>
 <h2 id="offer-h" class="h2" style="font-size:28px">Get the whole deck for <s class="strike sm">$199</s> $49?</h2>
-<p class="lead" style="font-size:16px">All five cards plus the Listing Watchdog and Morning Brief bonus cards, and a free Ai prompt by email every day. One card alone is $19, so the Deck is five cards for the price of about two and a half.</p>
+<p class="lead" style="font-size:16px">All 5 worker cards plus the Listing Watchdog and Morning Brief bonus cards, and a free Ai prompt by email every day. One card alone is $19, so the Deck is five cards for the price of about two and a half.</p>
 <a class="btn block" style="margin-top:20px" href="__DECK__" data-buy="The AI Agent Deck" data-value="49">Yes, get the full Deck: $49</a>
 <button type="button" class="no" data-next>No thanks</button>
 <p class="fine" style="margin-top:10px"><span data-sale>Black Friday launch price</span> through Nov 30. The price goes to $199 on Dec 1.</p>
@@ -254,7 +254,8 @@ def ai_case(page):
     parts = _r.split(r'(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<[^>]+>)', page)
     for i, part in enumerate(parts):
         if i % 2 == 0:
-            parts[i] = _r.sub(r'\bAI\b', 'Ai', part)
+            parts[i] = _r.sub(r'\b(Nov|Dec|Jan|Feb) (\d{1,2})\b', '\\1\u00a0\\2', _r.sub(r'\bAI\b', 'Ai', part))
+            parts[i] = _r.sub(r'\b(word-for-word|Lead-for-Life|done-for-you|done-for-me|copy-and-paste|Step-by-step|step-by-step|no-pressure|plain-words|plain-English|first-time|ready-made|Ready-made)\b', lambda m: m.group(1).replace('-', '\u2011'), parts[i])
         elif part.startswith('<meta') and ('name="description"' in part or 'property="og:' in part or 'name="twitter:' in part):
             parts[i] = _r.sub(r'\bAI\b', 'Ai', part)
         elif part.startswith(('<img', '<video', '<input', '<a ', '<button')):

@@ -141,7 +141,7 @@ def kpiband(kpi_url, deck_url):
 <div class="lb-side">
 <b>Have a question first?</b>
 <p>Call <a href="tel:{PHONE_TEL}" data-lead="call">{PHONE_DISPLAY}</a>. Sarah answers around the clock.</p>
-<p>Or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a>.</p>
+<p><span style="white-space:nowrap">Or email</span> <a href="mailto:support@aidealdeck.com" data-lead="email" style="white-space:nowrap">support@aidealdeck.com</a>.</p>
 </div>
 </div>
 </section>'''
@@ -160,7 +160,7 @@ def leadband(free_url, cards=False):
 <div class="lb-side">
 <b>Have a question first?</b>
 <p>Call <a href="tel:{PHONE_TEL}" data-lead="call">{PHONE_DISPLAY}</a>. Sarah answers around the clock.</p>
-<p>Or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a>.</p>
+<p><span style="white-space:nowrap">Or email</span> <a href="mailto:support@aidealdeck.com" data-lead="email" style="white-space:nowrap">support@aidealdeck.com</a>.</p>
 <p>Want to test a full card? <a href="{free_url}" data-buy="Free bonus cards" data-value="0">Get 2 cards free</a>.</p>
 </div>
 </div>
@@ -231,7 +231,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
     assert "$199" not in fan and "Agent Deck</div>" not in fan
     _v = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'video', c['slug'] + '.mp4'))
     vid = (f'<video controls playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg?v=10" style=\"display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730\"><source src="/assets/video/{c["slug"]}.mp4?v=3" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Sample data shown.</p>') if _v else ''
-    howvid = ('<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=9" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=2" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch how it works. 40 seconds.</p>') if c["key"] == "KPI" else ""
+    howvid = ('<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=11" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=2" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch how it works. 40 seconds.</p>') if c["key"] == "KPI" else ""
     _hv = (f'<video class="hv" playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg?v=10"><source src="/assets/video/{c["slug"]}.mp4?v=3" type="video/mp4"></video>') if _v else ''
     heroart = ('<div class="art hvart">' + _hv + '<p class="fine" style="margin:8px 0 0;color:#aab4d0;text-align:center">Press play. Sample data shown.</p></div>') if _v else ('<div class="art">' + fan + '</div>')
     herophone = ('<div class="hvphone">' + _hv + '</div>') if _v else ''

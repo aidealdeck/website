@@ -44,3 +44,11 @@ Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regul
 - **Deck buttons now read** `Build your Deck: <s class="strike sm">$199</s> $49` (or just `Build your Deck` next to a big price). On Dec 1 they become `Build your Deck: $199`.
 - **"7 cards"** is the count everywhere (5 worker cards + 2 bonus cards). Keep it.
 - Do not bring back: "Click. Pay. Card lands in your email", any setup time, "closings booked", the file-preview pop-up.
+
+## Nov 28 night: full-site pass (for whoever edits next)
+- Phone home hero: order is headline, sub, Build your Deck button, video, two chips. The phone video picture is `assets/video/start-to-finish-phone.jpg` (source `_src/posters/poster-phone.html`). It has NO price on it, so Dec 1 needs no change there.
+- Desktop hero picture `start-to-finish-poster.jpg` and `start-to-finish.jpg` now say "Build your Deck" (source `_src/posters/poster.html`); the Dec 1 copies in `assets/video/dec1/` were re-made to match ($199, no strike).
+- build.py `ai_case` also glues dates ("Nov 30", "Dec 1") and set phrases (word-for-word, Lead-for-Life, ...) so they never split across lines.
+- `_foot.html` has three text scripts: sentence keeper (ADD_sb), last-line glue (__nowidow, now also short lines and headings), and the "Ai inside capitals" fixer (ADD_aik). `.start3>div>span` is the number circle: do not go back to `.start3 span`.
+- Rating rows on /feedback/ are `<div class="fblbl">`, not `<label>`: a label made the first button react to every hover and tap.
+- /tmp scan scripts were used for this pass: overflow, one-word last lines, wrapped buttons, hero balance, banned words at 360 to 1920 px.
