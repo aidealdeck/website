@@ -766,3 +766,10 @@ a.ox.w{text-decoration:none}.ox-more{display:block;margin-top:6px;font-size:12px
 .fchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:16px auto 0}
 .fchip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--rule);font-size:15px;font-weight:600;color:var(--navy)}
 @media (max-width:640px){.gt{flex:0 1 46%;padding:16px 10px}.gt b{font-size:16px}}
+
+.gt span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--muted)}
+.gt{flex:0 1 250px}
+button.fchip{cursor:pointer;font-family:inherit}button.fchip:hover,button.fchip.on{border-color:var(--gold);background:#fffaf0}
+.fnote{max-width:640px;margin:16px auto 0;padding:16px 18px;border-radius:14px;background:#fff;border:2px solid var(--gold);text-align:left}
+.fnote b{font:700 17px "Space Grotesk",sans-serif;color:var(--navy)}.fnote p{margin:6px 0 0;color:var(--muted)}
+.fnote img{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--rule)}

@@ -191,8 +191,20 @@ var l=e.target.closest('a[data-lead]');if(l){{var k=l.getAttribute('data-lead');
 </script>'''
 
 
-DOES_SHORT = {'kpi-tracker': ['Counts every step', 'One number to hit each week', 'Your best lead sources', 'Starts with sample numbers'], 'listing-exposure-playbook': ['A task for each day', 'Fill-in templates', 'Seller reports on day 7 and 14', 'Nothing gets skipped'], 'lead-for-life-system': ['A plan for every lead', 'A call list each day', 'See how fast you call', 'Texting rules checklist'], 'commission-gci-ledger': ['Every closing in one place', 'What you earned and kept', 'Team numbers kept apart', 'Check any statement'], 'va-playbook-scorecard': ['Three clear jobs', 'A daily routine', 'A score each week', 'Hand-off templates']}
-_DICONS = ['<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>', '<path d="M5 12l5 5 9-10"/>']
+DOES_SHORT = {'kpi-tracker': [('Counts every step', 'Lead, appointment, signed, closed. See where they drop off.'), ('One number to hit each week', "Type your goal. It tells you this week's number."), ('Your best lead sources', 'See which ones turn into closings, and what each closing costs.'), ('Make it your own', 'Tell Claude what to change: colors, numbers, layout.')], 'listing-exposure-playbook': [('A task for each day', '14 days. You always know what is next.'), ('Fill-in templates', 'Posts, emails and mailers. No blank page.'), ('Seller reports', 'A report for your seller on day 7 and day 14.'), ('Make it your own', 'Tell Claude what to add, cut or reword.')], 'lead-for-life-system': [('A plan for every lead', 'Follow-up steps until they book.'), ('A call list each day', 'You know who to call first.'), ('See how fast you call', 'Tracks how quickly new leads hear from you.'), ('Make it your own', 'Tell Claude your steps and your wording.')], 'commission-gci-ledger': [('Every closing in one place', 'Commission, fees and splits on one line.'), ('Earned and kept', 'See both, deal by deal and for the year.'), ('Team numbers kept apart', 'Your income stays separate.'), ('Make it your own', 'Tell Claude your splits, fees and columns.')], 'va-playbook-scorecard': [('Three clear jobs', 'Your assistant knows what matters.'), ('A daily routine', 'Plus a short report each night.'), ('A score each week', 'See what got done at a glance.'), ('Make it your own', 'Tell Claude your tasks and how to score them.')]}
+_DICONS = ['<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>', '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>']
+
+def _file_note(x):
+    t = x.lower()
+    if 'start here' in t: return 'A short PDF. It walks you through each step in order.'
+    if 'example' in t: return 'The same workbook filled with sample data, so you can see how yours will look.'
+    if 'workbook' in t: return 'Your own blank copy, ready to fill. Works in Excel or Google Sheets.'
+    if 'prompt' in t: return 'One block of text. Paste it into Claude. Claude asks you plain questions and builds it with you.'
+    if 'setup pack' in t: return 'Files Claude reads for you during setup. You do not need to open them.'
+    if 'playbook' in t: return 'The full plan in plain words, as a PDF.'
+    if 'templates' in t: return 'Fill-in wording you can reuse, as a PDF.'
+    if 'terms' in t: return 'The license and the fine print.'
+    return ''
 
 def card_page(c, urls, snip, faq_html, shop_html):
     buy = urls[c["key"]]
@@ -200,9 +212,10 @@ def card_page(c, urls, snip, faq_html, shop_html):
     inside = "".join(f"<li>{esc(x)}</li>" for x in c["inside"])
     name = esc(c["name"])
     _ds = DOES_SHORT.get(c["slug"], [])
-    gets = "".join('<div class="gt"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#C99A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + _DICONS[k % 4] + '</svg><b>' + esc(t) + '</b></div>' for k, t in enumerate(_ds))
+    gets = "".join('<div class="gt"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#C99A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + _DICONS[k % 4] + '</svg><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>' for k, t in enumerate(_ds))
     _fi = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C99A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>'
-    files = "".join('<span class="fchip">' + _fi + esc(re.sub(r"\s*\(.*?\)", "", x)) + '</span>' for x in c["inside"])
+    _shot = {"kpi-tracker": "kpi", "commission-gci-ledger": "gci"}.get(c["slug"], "")
+    files = "".join('<button type="button" class="fchip" data-note="' + esc(_file_note(x)) + '"' + (' data-img="/assets/shots/' + _shot + '.png"' if (_shot and "example" in x.lower()) else '') + '>' + _fi + esc(re.sub(r"\s*\(.*?\)", "", x)) + '</button>' for x in c["inside"])
     _t = {"KPI": "KPI<br>Tracker", "LISTING": "Listing Exposure<br>Playbook", "LEAD": "Lead-for-Life<br>System", "GCI": "Commission &amp;<br>GCI Ledger", "VA": "VA Playbook<br>&amp; Scorecard"}[c["key"]]
     fan = (snip["FAN"].replace('aria-label="The AI Agent Deck: 5 cards plus 2 bonus cards"', 'aria-label="' + name + '"')
            .replace('<div class="t">The AI<br>Agent Deck</div>', '<div class="t" style="font-size:24px">' + _t + '</div>')
@@ -243,7 +256,10 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="gts">{gets}</div>
 <p class="center" style="margin:30px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
 <div class="center" style="margin-top:44px"><div class="eyebrow">In the download</div></div>
+<p class="center fine" style="margin:8px 0 0">Tap a file to see what it is.</p>
 <div class="fchips">{files}</div>
+<div class="fnote" id="fnote" hidden><b></b><p></p><img alt="" hidden></div>
+<script>(function(){{var box=document.getElementById("fnote");if(!box)return;var cur=null;document.querySelectorAll("button.fchip").forEach(function(b){{b.addEventListener("click",function(){{if(cur===b){{box.hidden=true;b.classList.remove("on");cur=null;return;}}if(cur)cur.classList.remove("on");cur=b;b.classList.add("on");box.querySelector("b").textContent=b.textContent;box.querySelector("p").textContent=b.getAttribute("data-note");var im=box.querySelector("img"),src=b.getAttribute("data-img");if(src){{im.src=src;im.alt="Example: "+b.textContent;im.hidden=false;}}else{{im.hidden=true;}}box.hidden=false;}});}});}})();</script>
 <p class="lead center" style="margin-top:32px"><b>Who it is for.</b> {esc(c["who"])}</p>
 </div>
 </section>
