@@ -254,8 +254,7 @@ def ai_case(page):
     parts = _r.split(r'(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<[^>]+>)', page)
     for i, part in enumerate(parts):
         if i % 2 == 0:
-            parts[i] = _r.sub(r'\b(Nov|Dec|Jan|Feb) (\d{1,2})\b', '\\1\u00a0\\2', _r.sub(r'\bAI\b', 'Ai', part))
-            parts[i] = _r.sub(r'\b(word-for-word|Lead-for-Life|done-for-you|done-for-me|copy-and-paste|Step-by-step|step-by-step|no-pressure|plain-words|plain-English|first-time|ready-made|Ready-made)\b', lambda m: m.group(1).replace('-', '\u2011'), parts[i])
+            parts[i] = _r.sub(r'\bAI\b', 'Ai', part)
         elif part.startswith('<meta') and ('name="description"' in part or 'property="og:' in part or 'name="twitter:' in part):
             parts[i] = _r.sub(r'\bAI\b', 'Ai', part)
         elif part.startswith(('<img', '<video', '<input', '<a ', '<button')):

@@ -48,7 +48,13 @@ Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regul
 ## Nov 28 night: full-site pass (for whoever edits next)
 - Phone home hero: order is headline, sub, Build your Deck button, video, two chips. The phone video picture is `assets/video/start-to-finish-phone.jpg` (source `_src/posters/poster-phone.html`). It has NO price on it, so Dec 1 needs no change there.
 - Desktop hero picture `start-to-finish-poster.jpg` and `start-to-finish.jpg` now say "Build your Deck" (source `_src/posters/poster.html`); the Dec 1 copies in `assets/video/dec1/` were re-made to match ($199, no strike).
-- build.py `ai_case` also glues dates ("Nov 30", "Dec 1") and set phrases (word-for-word, Lead-for-Life, ...) so they never split across lines.
+- Dates ("Nov 30", "Dec 1") and set phrases (word-for-word, Lead-for-Life, ...) are kept on one line by a small script in `_foot.html` (ADD_glue) that runs in the browser. The built pages in docs/ keep PLAIN text, so every price-switch search for "Nov 30", "Dec 1" or "Jan 31" still works. Do not move this into build.py.
 - `_foot.html` has three text scripts: sentence keeper (ADD_sb), last-line glue (__nowidow, now also short lines and headings), and the "Ai inside capitals" fixer (ADD_aik). `.start3>div>span` is the number circle: do not go back to `.start3 span`.
 - Rating rows on /feedback/ are `<div class="fblbl">`, not `<label>`: a label made the first button react to every hover and tap.
 - /tmp scan scripts were used for this pass: overflow, one-word last lines, wrapped buttons, hero balance, banned words at 360 to 1920 px.
+
+## For the ads chat: what Dec 1 needs (the price-switch tasks never touch ads)
+- Ad text was rewritten Nov 28 at 11 PM. Meta (3 running Deck ads): "Put Ai to work in your real estate business. 7 ready-made cards for $49. Black Friday price ends Nov 30. ..." with headline "7 Ai cards for real estate pros: $49 through Nov 30". Google search ad: headlines "The Ai Agent Deck: $49" and "Black Friday: $49 Thru Nov 30", description "Black Friday launch price: $49 through Nov 30. It goes to $199 on Dec 1.", callout "$49 Through Nov 30". Google picture ad: description ends "$49 through Nov 30."
+- On Dec 1 each of those needs $199 (cards $49) and no Black Friday or Nov 30 wording. Edit the running ads; do not rebuild them.
+- Google picture ad pictures: the Dec 1 versions ($199, no crossed-out price) are ready in `_gads/dec1-landscape.jpg`, `dec1-square.jpg`, `dec1-portrait.jpg`. Upload them and untick the three "-ai.jpg" ones.
+- Meta ads end Dec 1 12:00 AM and the Google campaigns end Nov 30, so each also needs a new end date, with Kyle's yes, before it can run at the new price.
