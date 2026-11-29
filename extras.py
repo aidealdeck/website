@@ -237,7 +237,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
     herophone = ('<div class="hvphone">' + _hv + '</div>') if _v else ''
     if _v: vid = ''
     _sv = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'video', c['slug'] + '-setup.mp4'))
-    if _sv: vid = (f'<video controls playsinline preload="none" poster="/assets/video/{c["slug"]}-setup.jpg?v=21" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/{c["slug"]}-setup.mp4?v=1" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch a real setup in Claude. Sample data shown.</p>')
+    if _sv: vid = (f'<video controls playsinline preload="none" poster="/assets/video/{c["slug"]}-setup.jpg?v=21" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/{c["slug"]}-setup.mp4?v=2" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch a real setup in Claude. Sample data shown.</p>')
     demo = '<a class="btn" href="/demo/" style="background:transparent;color:#fff;border:2px solid var(--gold)">Try the live demo first</a>' if c["key"] == "KPI" else ""
     return f'''<section class="hero">
 <div class="wrap">
