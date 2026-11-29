@@ -45,7 +45,7 @@ gtag('js',new Date());gtag('config','G-GG42FBV7Z8');
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2646978299095912');
 fbq('track','PageView');
-(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script','zj9l2a03km');
+(function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function go(){var t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}if(l.readyState==='complete')setTimeout(go,800);else c.addEventListener('load',function(){setTimeout(go,800);});})(window,document,'clarity','script','zj9l2a03km');
 fbq('track','ViewContent',{content_name:'KPI demo',value:19,currency:'USD'});
 }
 /* Path tracking: tag every buy link with the page, the button position and the ad campaign that brought the visitor. */
