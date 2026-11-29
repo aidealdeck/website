@@ -219,7 +219,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="cta-row">
 <a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a>
 {demo}
-<ol class="howbuy" aria-label="How to buy"><li><b>1.</b> Click.</li><li><b>2.</b> Pay.</li><li><b>3.</b> Card lands in your email.</li></ol>
+<p class="howbuy-line">A digital download, sent to your email. Claude helps you set it up.</p>
 <div class="meta"><span data-sale>Black Friday launch price</span> through Nov 30.<br>Goes to $49 on Dec 1. Emailed instantly.</div>
 </div>
 <p class="alt-buy">Want all five cards plus two bonus cards? <a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Get the full Deck for <s>$199</s> $49</a></p>

@@ -757,3 +757,4 @@ body .presets,body .fbscale{justify-content:center}
 .sgform input[type=email]{flex:1 1 240px}
 a.ox.w{text-decoration:none}.ox-more{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#E6C877;text-decoration:underline}
 .sg-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 0}.sg-call{background:#fff;border:2px solid var(--navy);color:var(--navy)}.suggest.dark .sg-call{background:transparent;border-color:#E6C877;color:#E6C877}
+.howbuy-line{margin:18px 0 0;font-size:15px;color:#dfe4f2}
