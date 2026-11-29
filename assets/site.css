@@ -984,3 +984,6 @@ section>.narrow{font-size:18px;line-height:1.65}
 .nophone:has(+ #buy) > section.darker{padding-top:64px;padding-bottom:40px}
 .nophone:has(> section.darker) + #buy:has(> .suggest){padding-top:0}
 #buy .suggest.dark{margin:0 auto 36px}.goldline{margin:0 auto 36px}
+/* never leave one word alone on a line */
+p,li,dd,td,small,summary,label,figcaption,blockquote,.hint,.dnote,.dstep span,.ox p,.g3 p,.pc small,.lv p,.ba p{text-wrap:pretty}
+.dwhat,.dwhat *,.dins b,.dins span,.dlb-how p,.dlb-t,#demo .hint,#demo .dnote,#demo .sub,.dstep,.cmp-r b,.cmp-sub,.fchip span,.oc-seat small,.tm-sub,#dealbar span,.mcd,.bridge span,.suggest b,.suggest span,.tipgrid .tip h3,.tipgrid .tip p{text-wrap:balance}
