@@ -54,6 +54,12 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 <div class="dt"><div class="l">Cost per closing</div><div class="v" id="k-cpc"></div><div class="n" id="k-spend"></div></div>
 </div>
 
+<div class="dins-h">What these numbers are telling you</div>
+<div class="dins" aria-live="polite">
+<div><small>Your best source</small><b id="n-best"></b><span id="n-best2"></span></div>
+<div><small>Your biggest leak</small><b id="n-leak"></b><span id="n-leak2"></span></div>
+<div><small>Check this spend</small><b id="n-waste"></b><span id="n-waste2"></span></div>
+</div>
 <div class="dg">
 <div class="dp"><h3>Closed GCI by lead source</h3><div class="hint">Click a source to switch it off and see what you would lose.</div><div id="d-src"></div></div>
 <div class="dp"><h3>Your funnel this year</h3><div class="hint">Where deals drop out, lead to closed.</div><div id="d-fun"></div></div>
@@ -75,7 +81,7 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 var S=[["Zillow",10800,45,21,16,9,5,65510],["Sign calls",0,15,7,6,4,3,34580],["Website",1800,20,7,4,3,3,33960],["Sphere & referrals",0,25,13,9,4,3,33350],["Realtor.com",4800,30,6,4,1,1,11000],["Open houses",600,15,4,3,0,0,0]];
 var on=S.map(function(){return true}); var $=function(i){return document.getElementById(i)};
 var usd=function(n){return (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US')};
-var src=$('d-src'); S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='drow';b.setAttribute('aria-pressed','true');b.innerHTML='<span></span><i></i><b></b>';b.firstChild.textContent=s[0];b.addEventListener('click',function(){on[i]=!on[i];b.classList.toggle('off',!on[i]);b.setAttribute('aria-pressed',on[i]?'true':'false');draw();});src.appendChild(b);});
+var src=$('d-src'); S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='drow';b.setAttribute('aria-pressed','true');b.innerHTML='<span></span><i></i><b></b>';b.firstChild.textContent=s[0];b.addEventListener('click',function(){var tr=document.getElementById('dtry');if(tr)tr.remove();on[i]=!on[i];b.classList.toggle('off',!on[i]);b.setAttribute('aria-pressed',on[i]?'true':'false');draw();});src.appendChild(b);});(function(){var h=src.parentNode.querySelector('h3');if(h){var t=document.createElement('span');t.id='dtry';t.className='dtry';t.textContent='Try it: tap one';h.appendChild(t);}})();
 var F=["Leads","Appointments set","Appointments held","Signed","Closed"]; var fun=$('d-fun'); F.forEach(function(n){var d=document.createElement('div');d.className='drow';d.innerHTML='<span></span><i></i><b></b>';d.firstChild.textContent=n;fun.appendChild(d);});
 function draw(){
   var goal=+$('i-goal').value, avg=+$('i-avg').value, wk=+$('i-wk').value;
@@ -89,7 +95,13 @@ function draw(){
   $('k-cpc').textContent=closed?usd(t[0]/closed):'—'; $('k-spend').textContent=usd(t[0])+' spent on leads';
   var mx=Math.max.apply(null,S.map(function(s){return s[7]}));
   [].forEach.call(src.children,function(b,i){b.children[1].style.width=(S[i][7]/mx*100)+'%';b.children[2].textContent=usd(S[i][7]);});
-  var fv=[t[1],t[2],t[3],t[4],t[5]]; [].forEach.call(fun.children,function(d,i){d.children[1].style.width=(fv[0]?fv[i]/fv[0]*100:0)+'%';d.children[2].textContent=fv[i];});
+  var fv=[t[1],t[2],t[3],t[4],t[5]];
+  var act=S.filter(function(s,i){return on[i]});var best=act.slice().sort(function(x,y){return y[7]-x[7]})[0];
+  $('n-best').textContent=best?best[0]:'None switched on';$('n-best2').textContent=best?usd(best[7])+' closed'+(best[1]?' on '+usd(best[1])+' spent':', no ad spend'):'';
+  var li=0,lr=-1;for(var q=0;q<4;q++){var dr=fv[q]?1-fv[q+1]/fv[q]:0;if(dr>lr){lr=dr;li=q;}}
+  $('n-leak').textContent=fv[0]?F[li]+' \u2192 '+F[li+1]:'\u2014';$('n-leak2').textContent=fv[0]?Math.round(lr*100)+'% drop out at this step':'';
+  var paid=act.filter(function(s){return s[1]>0}).sort(function(x,y){return x[7]/x[1]-y[7]/y[1]})[0];
+  $('n-waste').textContent=paid?paid[0]:'No paid sources on';$('n-waste2').textContent=paid?usd(paid[1])+' spent, '+usd(paid[7])+' closed':''; [].forEach.call(fun.children,function(d,i){d.children[1].style.width=(fv[0]?fv[i]/fv[0]*100:0)+'%';d.children[2].textContent=fv[i];});
 }
 var LB=[['Jordan Lee',38,3,2,0,0],['Alex Rivera',27,2,1,1,0],['Sam Patel',22,1,1,0,0]];function lb(){var tg=+$('i-pt').value;$('o-pt').textContent=tg;var tb=$('d-lb');tb.innerHTML='';LB.forEach(function(r){var p=r[1]+r[2]*5+r[3]*10+r[4]*25+r[5]*50;var tr=document.createElement('tr');[r[0],r[1],r[2],r[3],p,tg,p>=tg?'Yes':'Behind'].forEach(function(v,k){var td=document.createElement('td');td.textContent=v;td.style.padding='6px 4px';if(k>0&&k<6)td.style.textAlign='right';if(k===6)td.style.fontWeight='700';tr.appendChild(td);});tb.appendChild(tr);});}$('i-pt').addEventListener('input',lb);lb();['i-goal','i-avg','i-wk'].forEach(function(i){$(i).addEventListener('input',draw)});document.querySelectorAll('[data-goal]').forEach(function(b){b.addEventListener('click',function(){$('i-goal').value=b.getAttribute('data-goal');draw();if(window.gtag)gtag('event','demo_goal',{content_type:'demo',content_id:b.textContent});})}); draw();
 })();

@@ -170,7 +170,7 @@ def leadband(free_url, cards=False):
 def nudge(free_url, bar=True):
     """Small slide-in offer of the free cards, shown once per visit to people who have not clicked a buy or free button."""
     solo = '' if bar else ' solo'
-    mbar = '<div class="mbar" id="mbar"><a href="/how-to/" data-daily="1" class="mfree">Free daily prompt</a><a href="__DECK__" data-buy="The AI Agent Deck" data-value="49" class="mbuy">Get the Deck: $49</a></div>' if bar else ''
+    mbar = '<div class="mbar" id="mbar"><a href="/how-to/" data-daily="1" class="mfree">Free daily prompt</a><a href="__DECK__" data-buy="The AI Agent Deck" data-value="49" class="mbuy">Build your Deck: $49</a></div>' if bar else ''
     return f'''<aside class="nudge" id="nudge" hidden aria-label="Free cards offer">
 <button type="button" class="nx" aria-label="Close">×</button>
 <b>Free daily prompt</b>
@@ -267,10 +267,11 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="fchips">{files}</div>
 <p class="lead center" style="margin-top:32px">{esc(c["short"])}</p>
 <p class="lead center" style="margin-top:14px"><b>Who it is for.</b> {esc(c["who"])}</p>
+<p class="center bridge"><a href="#setup"><span>Next: how setup works</span><i aria-hidden="true">&#8595;</i></a></p>
 </div>
 </section>
 
-<section class="sand">
+<section class="sand" id="setup">
 <div class="wrap">
 <div class="center"><div class="eyebrow" style="color:var(--gold-dark)">How setup works</div><h2 class="h2">Claude helps you set it up</h2></div>
 {howvid}

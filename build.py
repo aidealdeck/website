@@ -232,6 +232,7 @@ def shots_section():
     stills = re.sub(r"(<figcaption>[^<]*?) \(sample data\)", r"\1", stills).replace("KPI Tracker spreadsheet dashboard</figcaption>", "KPI Tracker spreadsheet</figcaption>")
     return ('<section class="sand" id="action" style="padding-top:52px;padding-bottom:56px"><div class="wrap"><div class="center"><div class="eyebrow" style="color:var(--gold-dark)">Proof &middot; a real card at work</div><h2 class="h2">Do not take our word for it. Watch one run.</h2><p class="lead">This is the KPI Tracker card, one of the 7. A short screen recording.</p></div>'
             + vid +
+            '<p class="center bridge"><a href="#buy"><span>Next: the price, and what you get</span><i aria-hidden="true">&#8595;</i></a></p>'
             '</div></section>')
 
 def render(body):
@@ -302,7 +303,7 @@ def main():
                              "description": "Two free AiDealDeck cards for real estate pros. Listing Watchdog tells you when someone you are watching lists with another agent. Morning Brief is one short summary from Claude each morning.",
                              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": extras.SITE + "/free/", **extras.OFFER_EXTRA}}],
     }
-    SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "unsubscribe/index.html")
+    SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html")
     sitemap = []
     for meta, body in pages:
         name = meta["out"]
@@ -331,9 +332,9 @@ def main():
         assert not leftover, f"{name}: unreplaced {leftover[:3]}"
         dest = os.path.join(OUT, name)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        if name in ("feedback/index.html", "start/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html"): page = page.replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"', 'content="noindex,follow"')
+        if name in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html"): page = page.replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"', 'content="noindex,follow"')
         open(dest, "w").write(ai_case(page))
-        if name not in ("feedback/index.html", "start/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html"): sitemap.append(meta["path"])
+        if name not in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html"): sitemap.append(meta["path"])
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     open(os.path.join(OUT, "CNAME"), "w").write("aidealdeck.com\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
