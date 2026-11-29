@@ -750,8 +750,8 @@ body .presets,body .fbscale{justify-content:center}
 .inbox-r{margin-top:6px}.inbox-r .inbox-h{margin-top:22px}
 @media (min-width:901px){.inbox-l{display:none}}
 /* hero: bigger video */
-@media (min-width:901px){.hero .wrap{max-width:1340px}.hero .copy{flex:1 1 500px;max-width:610px}.hero .art.hvart{flex:1 1 560px;max-width:700px}}
-@media (min-width:901px){.hero h1{font-size:clamp(40px,4vw,54px)}}
+@media (min-width:901px){.hero:has(.hvart) .wrap{max-width:1340px}.hero:has(.hvart) .copy{flex:1 1 500px;max-width:610px}.hero .art.hvart{flex:1 1 560px;max-width:700px}}
+@media (min-width:901px){.hero:has(.hvart) h1{font-size:clamp(40px,4vw,54px)}}
 
 .sgform textarea{flex:1 1 100%;min-width:0;padding:12px 13px;font:inherit;border:2px solid var(--navy);border-radius:10px;background:#fff;resize:none;overflow:hidden;min-height:48px;line-height:1.4}
 .sgform input[type=email]{flex:1 1 240px}
