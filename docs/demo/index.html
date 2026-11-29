@@ -118,7 +118,7 @@ window.addEventListener('pagehide',flush);
 .dp{background:#13203F;border:1px solid #26366a;border-radius:14px;padding:16px 20px;min-width:0}
 .dp h3{margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:18px;color:#fff}
 .dp .hint{font-size:13px;color:#8fa0c8;margin-bottom:10px}
-.dwhat{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b1226;border:1px dashed #3a4a78;text-align:center;font-size:15px;color:#c6d0ea}.dwhat small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8fa0c8}.dwhat b{display:block;font:700 18px/1.3 "Space Grotesk",sans-serif;color:#fff}.dwhat>b:only-of-type,.dwhat b:first-child{display:inline}.dwhat span{display:block;margin-top:4px;font-weight:700}.dwhat.good{border:2px solid #2e9e62}.dwhat.good span{color:#6fd39b}.dwhat.bad{border:2px solid #D4AF5A}.dwhat.bad span{color:#E6C877}
+.dp{display:flex;flex-direction:column}#d-src,#d-fun{margin-bottom:14px}.dlb{margin-bottom:20px}.dp>.dwhat,.dp>.dlb-t{margin-top:auto}.dp>.dwhat{margin-top:auto}.dwhat{padding:12px 14px;border-radius:12px;background:#0b1226;border:1px dashed #3a4a78;text-align:center;font-size:15px;color:#c6d0ea}.dwhat small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8fa0c8}.dwhat b{display:block;font:700 18px/1.3 "Space Grotesk",sans-serif;color:#fff}.dwhat>b:only-of-type,.dwhat b:first-child{display:inline}.dwhat span{display:block;margin-top:4px;font-weight:700}.dwhat.good{border:2px solid #2e9e62}.dwhat.good span{color:#6fd39b}.dwhat.bad{border:2px solid #D4AF5A}.dwhat.bad span{color:#E6C877}
 .dlb{margin-top:14px;display:flex;flex-direction:column;gap:14px}.dlb-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.dlb-top b{font-size:17px;color:#fff}.dlb-top em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#3a2f12;color:#E6C877}.dlb-r.ok .dlb-top em{background:#133a27;color:#6fd39b}.dlb-bar{height:10px;border-radius:99px;background:#0b1226;margin-top:7px;overflow:hidden}.dlb-bar i{display:block;height:100%;border-radius:99px;background:#D4AF5A;transition:width .3s}.dlb-r.ok .dlb-bar i{background:#2e9e62}.dlb-r small{display:block;margin-top:5px;font-size:13.5px;color:#8fa0c8}
 .dlb-t{display:block;margin-top:20px;padding-top:16px;border-top:1px solid #26366a;text-align:center;font-size:15px;color:#c6d0ea}.dlb-t b{color:#D4AF5A;font-size:18px}.dlb-t input{display:block;width:100%;margin-top:8px;accent-color:#D4AF5A}
 .dlb-how{margin-top:12px;text-align:center;font-size:14px;color:#8fa0c8}.dlb-how summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.dlb-how p{margin:8px 0 0;line-height:1.5}
@@ -160,8 +160,8 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 </div>
 <div class="dstep"><i>4</i><b>Dig into the detail</b><span>Tap a lead source to see what happens without it.</span></div>
 <div class="dg">
-<div class="dp"><h3>What if you dropped a lead source?</h3><div class="hint">Tap one to drop it. Tap again to bring it back.</div><div id="d-src"></div><div id="d-what" class="dwhat" aria-live="polite"></div></div>
-<div class="dp"><h3>Your funnel this year</h3><div class="hint">Where deals drop out, lead to closed.</div><div id="d-fun"></div></div>
+<div class="dp"><h3>Drop a lead source</h3><div class="hint">Tap one to see what happens without it.</div><div id="d-src"></div><div id="d-what" class="dwhat" aria-live="polite"></div></div>
+<div class="dp"><h3>Your funnel this year</h3><div class="hint">Where deals drop out, lead to closed.</div><div id="d-fun"></div><div id="d-leak" class="dwhat bad" aria-live="polite"></div></div>
 <div class="dp"><h3>Team leaderboard this week</h3><div class="hint">Who is on pace? Drag the target to see. Sample names.</div>
 <div id="d-lb" class="dlb"></div>
 <label class="dlb-t">Weekly target: <b id="o-pt"></b> points<input id="i-pt" type="range" min="20" max="150" step="2" value="56" aria-label="Weekly points target"></label>
@@ -180,7 +180,7 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 var S=[["Zillow",10800,45,21,16,9,5,65510],["Sign calls",0,15,7,6,4,3,34580],["Website",1800,20,7,4,3,3,33960],["Sphere & referrals",0,25,13,9,4,3,33350],["Realtor.com",4800,30,6,4,1,1,11000],["Open houses",600,15,4,3,0,0,0]];
 var on=S.map(function(){return true}); var $=function(i){return document.getElementById(i)};
 var usd=function(n){return (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US')};
-var src=$('d-src'); S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='drow';b.setAttribute('aria-pressed','true');b.innerHTML='<span></span><i></i><b></b>';b.firstChild.textContent=s[0];b.addEventListener('click',function(){var tr=document.getElementById('dtry');if(tr)tr.remove();on[i]=!on[i];b.classList.toggle('off',!on[i]);b.setAttribute('aria-pressed',on[i]?'true':'false');draw();});src.appendChild(b);});(function(){var h=src.parentNode.querySelector('h3');if(h){var t=document.createElement('span');t.id='dtry';t.className='dtry';t.textContent='Tap one';h.appendChild(t);}})();
+var src=$('d-src'); S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='drow';b.setAttribute('aria-pressed','true');b.innerHTML='<span></span><i></i><b></b>';b.firstChild.textContent=s[0];b.addEventListener('click',function(){var tr=document.getElementById('dtry');if(tr)tr.remove();on[i]=!on[i];b.classList.toggle('off',!on[i]);b.setAttribute('aria-pressed',on[i]?'true':'false');draw();});src.appendChild(b);});
 var F=["Leads","Appointments set","Appointments held","Signed","Closed"]; var fun=$('d-fun'); F.forEach(function(n){var d=document.createElement('div');d.className='drow';d.innerHTML='<span></span><i></i><b></b>';d.firstChild.textContent=n;fun.appendChild(d);});
 function draw(){
   var goal=+$('i-goal').value, avg=+$('i-avg').value, wk=+$('i-wk').value;
@@ -195,12 +195,13 @@ function draw(){
   var mx=Math.max.apply(null,S.map(function(s){return s[7]}));
   [].forEach.call(src.children,function(b,i){b.children[1].style.width=(S[i][7]/mx*100)+'%';b.children[2].textContent=usd(S[i][7]);});
   var offs=S.filter(function(s,i){return !on[i]}),ws=0,wg=0,wc=0;offs.forEach(function(s){ws+=s[1];wg+=s[7];wc+=s[6];});
-  var W=$('d-what');if(!offs.length){W.className='dwhat';W.innerHTML='Nothing dropped yet. <b>Try Open houses.</b>';}
+  var W=$('d-what');if(!offs.length){W.className='dwhat';W.innerHTML='<small>Nothing dropped yet</small><b>Try Open houses.</b>';}
   else{var nm=offs.length===1?offs[0][0]:offs.length+' sources';var good=wg<=ws;W.className='dwhat '+(good?'good':'bad');W.innerHTML='<small>Without '+nm+'</small><b>'+(ws?'You save '+usd(ws)+' in spend':'You save $0 in spend')+'</b><b>You lose '+usd(wg)+' in closed GCI</b><span>'+(wg===0?'Nothing lost. Worth a hard look.':good?'It cost more than it closed.':wc+' fewer closings. Probably keep it.')+'</span>';}
   var fv=[t[1],t[2],t[3],t[4],t[5]];
   var act=S.filter(function(s,i){return on[i]});var best=act.slice().sort(function(x,y){return y[7]-x[7]})[0];
   $('n-best').textContent=best?best[0]:'None switched on';$('n-best2').textContent=best?usd(best[7])+' closed'+(best[1]?' on '+usd(best[1])+' spent':', no ad spend'):'';
   var li=0,lr=-1;for(var q=0;q<4;q++){var dr=fv[q]?1-fv[q+1]/fv[q]:0;if(dr>lr){lr=dr;li=q;}}
+  $('d-leak').innerHTML=fv[0]?'<small>Biggest drop</small><b>'+F[li]+' \u2192 '+F[li+1]+'</b><span>'+Math.round(lr*100)+'% drop out here. Fix this step first.</span>':'<b>Switch a source back on.</b>';
   $('n-leak').textContent=fv[0]?F[li]+' \u2192 '+F[li+1]:'\u2014';$('n-leak2').textContent=fv[0]?Math.round(lr*100)+'% drop out at this step':'';
   var paid=act.filter(function(s){return s[1]>0}).sort(function(x,y){return x[7]/x[1]-y[7]/y[1]})[0];
   $('n-waste').textContent=paid?paid[0]:'No paid sources on';$('n-waste2').textContent=paid?usd(paid[1])+' spent, '+usd(paid[7])+' closed':''; [].forEach.call(fun.children,function(d,i){d.children[1].style.width=(fv[0]?fv[i]/fv[0]*100:0)+'%';d.children[2].textContent=fv[i];});
