@@ -88,7 +88,7 @@ class _M:
 VIDEO = '''<section id="how" class="sand">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 40 seconds</div><h2 class="h2">How does AiDealDeck work?</h2></div>
-<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=21" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=3" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=21" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=4" type="video/mp4"></video>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 <p class="center" style="margin-top:18px;color:var(--muted)">More cards, more decks and the Jokers are coming. <a href="/waitlist/" data-lead="waitlist"><b>Put me on the waitlist</b></a> and we will tell you first.</p>
 </div>
@@ -294,7 +294,7 @@ def main():
                    "pixel": "", "ld": [extras.faq_ld(long_plain)]}, extras.faq_page(faq_data.FAQ_LONG)))
     LD = {
         "index.html": [extras.deck_ld(extras.SITE + "/"), extras.faq_ld(plain_faq),
-                       extras.video_ld("How does AiDealDeck work?", "A 40-second look at how the AiDealDeck cards become AI workers that run on a schedule in a real estate business.", "start-to-finish", 40),
+                       extras.video_ld("How does AiDealDeck work?", "A 40-second look at how the AiDealDeck cards become AI workers that run on a schedule in a real estate business.", "start-to-finish", 39),
                        extras.video_ld("The KPI Tracker card", "A 24-second look at the KPI Tracker card and an example board with sample numbers.", "kpi-tracker", 24),
                        extras.video_ld("Watch the cards go to work", "A 28-second look at the five AiDealDeck cards.", "cards-go-to-work", 28)],
         "numbers/index.html": [extras.card_ld(extras.CARDS[0], extras.SITE + "/numbers/"), extras.faq_ld(plain_faq)],
