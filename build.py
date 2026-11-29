@@ -53,10 +53,12 @@ FAQ = [
     ("Is this made by Anthropic?", "No. AiDealDeck is an independent product built to work with Claude. It is not made or endorsed by Anthropic."),
 ]
 
+FAQ6 = [FAQ[i] for i in (0, 2, 4, 7, 9, 10)]  # the six buying questions shown on pages; the rest live on /faq/
+
 SLUGS = {c["n"]: c["slug"] for c in extras.CARDS}
 
 def faq_html():
-    items = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
+    items = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ6)
     return f'<div class="faq">{items}</div><p class="center" style="margin-top:22px"><a href="/faq/"><b>See all questions and answers</b></a></p>'
 
 def card(m):
@@ -261,7 +263,7 @@ def main():
         raw = open(os.path.join(SRC, name)).read()
         meta_m = re.match(r"<!--META (.*?) -->\n", raw, re.S)
         pages.append((json.loads(meta_m.group(1)), raw[meta_m.end():]))
-    plain_faq = [(q, re.sub(r"<[^>]+>", "", a)) for q, a in FAQ]
+    plain_faq = [(q, re.sub(r"<[^>]+>", "", a)) for q, a in FAQ6]
     for c in extras.CARDS:
         meta = {"out": f"cards/{c['slug']}/index.html", "path": f"/cards/{c['slug']}/",
                 "title": f"{c['name']} for real estate pros | AiDealDeck".replace("&", "&amp;"),
