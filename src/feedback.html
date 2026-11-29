@@ -8,6 +8,7 @@
 .fbform .fbcard>h2{font-size:23px;line-height:1.2;margin:0;display:flex;align-items:center;gap:12px}
 .fbform .fbcard>h2 i{font-style:normal;flex:0 0 36px;height:36px;border-radius:50%;background:#D4AE5C;color:#13203F;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
 .fbform .fbcard>h2 small{font-size:14px;color:#5a6686;font-weight:600}
+.fbform .fblbl{display:flex;flex-direction:column;gap:8px}
 .fbform>.btn{font-size:19px;padding:18px 22px}
 </style>
 <section class="hero" style="padding-top:52px;padding-bottom:52px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
@@ -22,8 +23,8 @@
 <select name="heardsel" required><option value="">Choose one</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>LinkedIn</option><option>X (Twitter)</option><option>Google search</option><option>An AI assistant (Claude, ChatGPT, Gemini)</option><option>A friend or another real estate pro</option><option>My broker, team or office</option><option>A coach, trainer or speaker</option><option>A creator or influencer</option><option>A podcast</option><option>An email or newsletter</option><option>A Facebook group or online forum</option><option>An event or class</option><option>Other</option></select></label>
 <label id="otherwrap" hidden>Who told you? <span class="fine">Optional. Type a name.</span>
 <input name="heardother" maxlength="120"></label>
-<label>How likely are you to tell another real estate pro about AiDealDeck? <span class="fine">0 = not at all, 10 = definitely</span>
-<div class="fbscale" id="fbscale"></div></label>
+<div class="fblbl">How likely are you to tell another real estate pro about AiDealDeck? <span class="fine">0 = not at all, 10 = definitely</span>
+<div class="fbscale" id="fbscale"></div></div>
 </div>
 <div class="fbcard"><h2><i>2</i>What it did for you</h2>
 <label>About how many hours a week does it save you? <span class="fine">Your best guess is fine.</span>
@@ -41,8 +42,8 @@
 <textarea name="stopped" maxlength="800" rows="3"></textarea></label>
 </div>
 <div class="fbcard"><h2><i>3</i>Leave a review <small>Optional</small></h2>
-<label>How many stars? <span class="fine">Tap one. 1 = poor, 5 = great.</span>
-<div class="fbscale fbstars" id="fbstars"></div></label>
+<div class="fblbl">How many stars? <span class="fine">Tap one. 1 = poor, 5 = great.</span>
+<div class="fbscale fbstars" id="fbstars"></div></div>
 <label>Your review <span class="fine">One or two sentences. Example: "I finally see my numbers every Monday."</span>
 <textarea name="review" maxlength="300" rows="2"></textarea></label>
 <div class="fbrow"><label>Your first name<input name="rname" maxlength="30" autocomplete="given-name"></label>
