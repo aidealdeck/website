@@ -6,7 +6,7 @@ SITE = "https://aidealdeck.com"
 PHONE_DISPLAY = "(414) 946-6479"
 PHONE_TEL = "+14149466479"
 SUBSCRIBE = "https://shop.aidealdeck.com/subscribe"
-SALE_ENDS = "2026-11-30"
+SALE_ENDS = "2026-12-06"
 # Google merchant listing fields: digital download, emailed at once, all sales final.
 OFFER_EXTRA = {
     "validFrom": "2026-11-24",
@@ -230,9 +230,9 @@ def card_page(c, urls, snip, faq_html, shop_html):
            .replace('<small><s>$199</s></small><b>$49</b>', '<small><s>$49</s></small><b>$19</b>'))
     assert "$199" not in fan and "Agent Deck</div>" not in fan
     _v = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'video', c['slug'] + '.mp4'))
-    vid = (f'<video controls playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg?v=10" style=\"display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730\"><source src="/assets/video/{c["slug"]}.mp4?v=3" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Sample data shown.</p>') if _v else ''
-    howvid = ('<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=11" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=3" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch how it works. 40 seconds.</p>') if c["key"] == "KPI" else ""
-    _hv = (f'<video class="hv" playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg?v=10"><source src="/assets/video/{c["slug"]}.mp4?v=3" type="video/mp4"></video>') if _v else ''
+    vid = (f'<video controls playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg?v=21" style=\"display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730\"><source src="/assets/video/{c["slug"]}.mp4?v=3" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Sample data shown.</p>') if _v else ''
+    howvid = ('<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=21" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=3" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch how it works. 40 seconds.</p>') if c["key"] == "KPI" else ""
+    _hv = (f'<video class="hv" playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg?v=21"><source src="/assets/video/{c["slug"]}.mp4?v=3" type="video/mp4"></video>') if _v else ''
     heroart = ('<div class="art hvart">' + _hv + '<p class="fine" style="margin:8px 0 0;color:#aab4d0;text-align:center">Press play. Sample data shown.</p></div>') if _v else ('<div class="art">' + fan + '</div>')
     herophone = ('<div class="hvphone">' + _hv + '</div>') if _v else ''
     if _v: vid = ''
@@ -248,7 +248,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a>
 {demo}
 <p class="howbuy-line">Digital download. Claude helps you set it up.</p>
-<div class="meta"><span data-sale>Black Friday launch price</span> through Nov 30. Then $49.</div>
+<div class="meta"><span data-sale>Black Friday launch price</span> through Dec 6. Then $49.</div>
 </div>
 <p class="alt-buy">Want all 7 cards? <a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Build your Deck for <s>$199</s> $49</a></p>
 </div>
@@ -302,9 +302,9 @@ def llms_txt(cards, faq):
              "The buyer pastes the prompt into Claude (Anthropic's AI assistant) and Claude helps them set the tool up, with the option of a live dashboard built inside Claude.", "",
              "AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is independent and is not made or endorsed by Anthropic.", "",
              "## Products", "",
-             f"- [The AI Agent Deck]({SITE}/): all five cards plus two bonus cards. Black Friday launch price $49 through November 30, 2026; $199 from December 1, 2026."]
+             f"- [The AI Agent Deck]({SITE}/): all five cards plus two bonus cards. Black Friday launch price $49 through December 6, 2026; $199 from December 7, 2026."]
     for c in cards:
-        lines.append(f"- [{c['name']}]({SITE}/cards/{c['slug']}/): {c['short']} Black Friday launch price $19 through November 30, 2026; $49 from December 1, 2026.")
+        lines.append(f"- [{c['name']}]({SITE}/cards/{c['slug']}/): {c['short']} Black Friday launch price $19 through December 6, 2026; $49 from December 7, 2026.")
     lines += [f"- [Free cards: Listing Watchdog and Morning Brief]({SITE}/free/): free download. Listing Watchdog tells an agent when a past client or lead they are watching lists with another agent. Morning Brief is one short summary from Claude each morning.",
               f"- [Live demo]({SITE}/demo/): a playable sample of the KPI dashboard, with sample data.", "",
               "## What buyers need", "",
@@ -384,7 +384,7 @@ def after_free(urls):
 <p class="lead" style="font-size:16px">The Deck has five more cards: your numbers, listings, new leads, money and assistant. Your two free cards are included.</p>
 <a class="btn block" style="margin-top:20px" href="__DECK__" data-buy="The AI Agent Deck" data-value="49">Yes, get the Deck: $49</a>
 <button type="button" class="no" data-next>No thanks</button>
-<p class="fine" style="margin-top:10px">Black Friday launch price through Nov 30. The price goes to $199 on Dec 1.</p>
+<p class="fine" style="margin-top:10px">Black Friday launch price through Dec 6. The price goes to $199 on Dec 7.</p>
 </div>
 <div data-step="card" hidden>
 <div class="eyebrow">One more idea</div>
@@ -392,7 +392,7 @@ def after_free(urls):
 <p class="lead" style="font-size:16px">Pick the one that helps you most.</p>
 __CARDS__
 <button type="button" class="no" data-next style="margin-top:18px;border-style:dashed">No thanks, I am all set</button>
-<p class="fine" style="margin-top:10px">$19 is the Black Friday launch price through Nov 30. The price goes to $49 on Dec 1.</p>
+<p class="fine" style="margin-top:10px">$19 is the Black Friday launch price through Dec 6. The price goes to $49 on Dec 7.</p>
 </div>
 </dialog>
 <script>
@@ -436,7 +436,7 @@ def chat():
 <script>
 (function(){var URL_='__CHAT_URL__';var btn=document.getElementById('chatbtn'),box=document.getElementById('chatbox'),log=document.getElementById('chatlog'),form=document.getElementById('chatform'),inp=document.getElementById('chatq');
 if(!btn||!box)return;var hist=[],faq=null,busy=false,greeted=false;
-var TIP='Through Nov 30 the full Deck is $49, not $199.';
+var TIP='Through Dec 6 the full Deck is $49, not $199.';
 var FREE_LINE=' Want a free Ai prompt by email every day? Type your email and I will sign you up.';
 function ev(n,p){if(window.gtag)gtag('event',n,p||{});}
 function add(who,html,isText){var d=document.createElement('div');d.className='cm '+who;if(who==='s')html=String(html).replace(/\\bAI\\b(?![^<]*>)/g,'Ai');if(isText)d.textContent=html;else d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
@@ -552,9 +552,9 @@ if(tok){if(m)set('pkTok',tok);post({action:'pick',tok:tok}).then(function(j){if(
 var seen=get('pkSeen')||'',sp=seen.split('|'),sn=seen==='1'?1:(+sp[0]||0),st=+sp[1]||0;if((saved&&saved.code)||sn>=3||(sn>0&&Date.now()-st<72e6))return;
 var shown=false,fire=function(){if(document.querySelector('dialog[open]'))return;set('pkSeen',(sn+1)+'|'+Date.now());try{sessionStorage.setItem('nudge','1');}catch(e){}var nn=document.getElementById('nudge');if(nn)nn.style.display='none';step('play');d.showModal();row.classList.add('idle');if(window.gtag)gtag('event','pick_shown',{content_id:location.pathname});};
 function go(){if(shown)return;if([].some.call(document.querySelectorAll('video'),function(v){return !v.paused&&!v.ended;}))return;shown=true;window.removeEventListener('scroll',onS);document.removeEventListener('mouseout',onX);fire();}
-function onS(){var e=document.documentElement;if((e.scrollTop+window.innerHeight)/e.scrollHeight>0.35)go();}
+var PH=window.innerWidth<=760;function onS(){var e=document.documentElement;if(PH?e.scrollTop>window.innerHeight*0.9:(e.scrollTop+window.innerHeight)/e.scrollHeight>0.35)go();}
 function onX(e){if(!e.relatedTarget&&e.clientY<=0)go();}
-window.addEventListener('scroll',onS,{passive:true});document.addEventListener('mouseout',onX);setTimeout(go,700);
+window.addEventListener('scroll',onS,{passive:true});document.addEventListener('mouseout',onX);setTimeout(go,PH?30000:700);
 })();
 </script><script>(function(){var f=document.getElementById('linkme');if(!f)return;var m=document.getElementById('linkme-msg');f.addEventListener('submit',function(e){e.preventDefault();var v=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)){m.textContent='Type your email, then press Send.';f.email.focus();return;}var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';fetch('__CHAT_URL__',{method:'POST',credentials:'omit',body:JSON.stringify({action:'daily',email:v,website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;if(j&&j.ok){m.textContent='You are in. Check your email for today\'s prompt.';f.email.value='';try{localStorage.setItem('dpDone','1');}catch(x){}if(window.gtag)gtag('event','generate_lead',{method:'daily_prompt',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Daily prompt'});if(window.ADD_offerFrom)window.ADD_offerFrom(1);}else{m.textContent=(j&&j.error==='email')?'That email address does not look right.':'We could not send it just now. Please try again.';}}).catch(function(){b.disabled=false;m.textContent='We could not send it just now. Please try again.';});});})();</script>
 """

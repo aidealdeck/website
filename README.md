@@ -66,3 +66,9 @@ Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regul
 - The how-to guides' buy buttons now read "Get this card: $49 struck, $19" and become "Get this card: $49".
 - `src/start.html`, `src/feedback.html` and `src/unsubscribe.html` carry no price: do not touch them.
 - Ads are not part of the site switch. See "For the ads chat: what Dec 1 needs" above.
+
+## Nov 29: sale extended to Dec 6 (Kyle). These win over every note above.
+- The Black Friday prices ($49 Deck, $19 cards) now run through Dec 6, 2026. Regular prices start Dec 7. Every "Nov 30" on the site became "Dec 6" and every "Dec 1" became "Dec 7"; the countdown ends Dec 7 12:00 AM Central. The sale is called "Black Friday" all week (the Cyber Monday name switch in `_head.html` is turned off).
+- The old "Dec 1 price switch" scheduled task is switched OFF. A new switch for Dec 7 must search for "Dec 6" and "Dec 7", not "Nov 30" and "Dec 1". The `assets/video/dec1/` pictures are still the plain-price thumbnails to copy in.
+- Thumbnails were re-made with "through Dec 6"; every `.jpg?v=` is 21.
+- Pop-up on phones (760px and under): the pick-a-card game now waits 30 seconds or until the visitor scrolls past the first screen. Desktop is unchanged.
