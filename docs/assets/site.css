@@ -1004,7 +1004,7 @@ dialog[open]::before{content:"";display:block;height:36px;margin:0 auto 12px;bac
 .fbscale button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* Nov 28 night, full-site pass */
-b,strong,summary,dt,th,label,.h3,h4{text-wrap:balance}
+b,strong,summary,dt,th,label,.h3,h4{text-wrap-style:balance}
 p,li,dd,small,td{text-wrap:pretty}
 .cmp-tag,.lcard .ltag{font-size:12.5px}
 .inbox-h{font-size:13px}
@@ -1101,3 +1101,28 @@ ol.howbuy{list-style:none;padding:0;text-align:center}ol.howbuy li{text-align:ce
 .chatbox{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;max-width:none!important;height:min(540px,calc(100dvh - 70px))!important;max-height:none!important}
 }
 p.center>a:not(.btn),p.fine>a:not(.btn),.fine a:not(.btn),.lead a:not(.btn){white-space:nowrap}
+/* Nov 28 night: pop-ups match each other */
+#offer,#daily{text-align:center}#offer p,#daily p,#offer h2,#daily h2,#offer .eyebrow,#daily .eyebrow{text-align:center}
+#daily input[type=email],#offer input[type=email]{text-align:center}
+dialog button.x,dialog button.px,dialog button.nx{position:absolute!important;top:10px!important;right:10px!important;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#fff!important;border:1.5px solid #D4AE5C!important;border-radius:8px;font-size:22px!important;line-height:1;color:#13203F!important;cursor:pointer;padding:0}
+@media (max-width:760px){#mdrow>form{order:-1}}
+/* Kyle, Nov 28 night (2): calmer area under the phone video; even compare cards */
+@media (max-width:900px){
+.hero:has(.hvphone) .copy>.wins{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 16px!important;margin-top:12px!important}
+.hero:has(.hvphone) .copy>.wins li{background:none!important;border:0!important;padding:0!important;font-size:13.5px!important;color:#E6C877;white-space:nowrap}
+.hero:has(.hvphone) .copy>.hero-demo{width:100%;margin-top:12px}
+.hero:has(.hvphone) .copy>.hero-demo a{display:block;max-width:440px;margin:0 auto!important;padding:12px 16px;border:2px solid #D4AE5C;border-radius:12px;text-decoration:none!important;color:#fff!important;font-size:16px}
+.hero:has(.hvphone) .copy>.linkme{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+}
+@media (max-width:700px){
+.cmpgrid.three .cmp:not(.us){display:flex!important;flex-direction:column}
+.cmpgrid.three .cmp:not(.us) .cmp-tag{align-self:flex-start;font-size:9px!important;min-height:26px;display:flex;align-items:center}
+.cmpgrid.three .cmp:not(.us) .cmp-r.time.big{flex:1 1 auto;justify-content:flex-start}
+.cmpgrid.three .cmp:not(.us) .cmp-r:not(.time){margin-top:auto;min-height:52px}
+.cmpgrid.three .cmp:not(.us) h3{text-wrap:balance}
+}
+
+p.center>a:not(.btn) b,p.fine>a:not(.btn) b,.fine a:not(.btn) b,.lead a:not(.btn) b{white-space:nowrap;text-wrap-mode:nowrap}
+@media (max-width:380px){.cmpgrid.three .cmp:not(.us) h3{font-size:15.5px!important}}
+@media (max-width:700px){.cmpgrid.three .cmp:not(.us) h3{font-size:15px!important;white-space:nowrap;text-wrap-mode:nowrap}.cmpgrid.three .cmp:not(.us) .cmp-tag{font-size:8.5px!important;letter-spacing:.02em!important;white-space:nowrap;padding:3px 6px!important;min-height:0}}
+@media (max-width:380px){.cmpgrid.three .cmp:not(.us) h3{font-size:14px!important}.cmpgrid.three .cmp:not(.us) .cmp-tag{font-size:7.5px!important}}
