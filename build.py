@@ -295,7 +295,7 @@ def main():
     LD = {
         "index.html": [extras.deck_ld(extras.SITE + "/"), extras.faq_ld(plain_faq),
                        extras.video_ld("How does AiDealDeck work?", "A 40-second look at how the AiDealDeck cards become AI workers that run on a schedule in a real estate business.", "start-to-finish", 40),
-                       extras.video_ld("The KPI dashboard Claude helps you build", "A 29-second look at the live real estate KPI dashboard, with sample data.", "kpi-tracker", 29),
+                       extras.video_ld("The KPI Tracker card", "A 24-second look at the KPI Tracker card and an example board with sample numbers.", "kpi-tracker", 24),
                        extras.video_ld("Watch the cards go to work", "A 28-second look at the five AiDealDeck cards.", "cards-go-to-work", 28)],
         "numbers/index.html": [extras.card_ld(extras.CARDS[0], extras.SITE + "/numbers/"), extras.faq_ld(plain_faq)],
         "free/index.html": [{"@type": "Product", "name": "Free cards: Listing Watchdog and Morning Brief", "brand": {"@type": "Brand", "name": "AiDealDeck"},
