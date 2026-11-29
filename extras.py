@@ -30,7 +30,7 @@ CARDS = [
                "Shows which lead sources turn into closings, and what each closing costs you",
                "Starts with sample averages, clearly marked. Switches to your own numbers as you add them"],
          inside=["START HERE guide (PDF)", "Your KPI Tracker workbook, blank (Excel or Google Sheets)", "Example KPI Tracker filled with sample data",
-                 "The copy-and-paste setup prompt for Claude", "Claude Setup Pack (Claude reads this for you)", "Terms, short version"],
+                 "The copy-and-paste setup prompt for Claude", "Setup Pack (for Claude)", "MAKE IT YOURS prompts", "Terms, short version"],
          who="Real estate pros who want to manage by numbers instead of by feel."),
     dict(slug="listing-exposure-playbook", key="LISTING", n="2", name="Listing Exposure Playbook",
          short="A 14-day listing launch plan for real estate pros, with fill-in templates and seller reports on day 7 and day 14.",
