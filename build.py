@@ -267,7 +267,7 @@ def main():
                 "title": f"{c['name']} for real estate pros | AiDealDeck".replace("&", "&amp;"),
                 "desc": (c["short"] + " Black Friday launch price $19 through Nov 30.").replace("&", "&amp;"),
                 "topnote": "<span data-sale>Black Friday</span>: $19. <b data-left>Ends Nov 30.</b>",
-                "topbtn": "<a class=\"btn sm\" href=\"{{DECK}}\" data-buy=\"The AI Agent Deck\" data-value=\"49\">Get the Deck</a>",
+                "topbtn": "<a class=\"btn sm\" href=\"{{DECK}}\" data-buy=\"The AI Agent Deck\" data-value=\"49\">Build your Deck</a>",
                 "pixel": "fbq('track','ViewContent',{content_name:'" + c["name"].replace("&", "and") + "',value:19,currency:'USD'});",
                 "ld": [extras.card_ld(c, extras.SITE + f"/cards/{c['slug']}/"), extras.faq_ld(plain_faq)]}
         pages.append((meta, extras.card_page(c, URLS, SNIP, faq_html(), '<div class="nophone">' + shop_section() + '</div>')))
@@ -275,7 +275,7 @@ def main():
     pages.append(({"out": "faq/index.html", "path": "/faq/", "title": "Questions and answers | AiDealDeck",
                    "desc": "Straight answers about AiDealDeck: what the cards do, what you need, setup, price, refunds, privacy and what they do not do.",
                    "topnote": "<span data-sale>Black Friday</span>: $49. <b data-left>Ends Nov 30.</b>",
-                   "topbtn": "<a class=\"btn sm\" href=\"{{DECK}}\" data-buy=\"The AI Agent Deck\" data-value=\"49\">Get the Deck</a>",
+                   "topbtn": "<a class=\"btn sm\" href=\"{{DECK}}\" data-buy=\"The AI Agent Deck\" data-value=\"49\">Build your Deck</a>",
                    "pixel": "", "ld": [extras.faq_ld(long_plain)]}, extras.faq_page(faq_data.FAQ_LONG)))
     LD = {
         "index.html": [extras.deck_ld(extras.SITE + "/"), extras.faq_ld(plain_faq),
@@ -294,7 +294,7 @@ def main():
         name = meta["out"]
         ld = extras.ld_script(meta.get("ld") or LD.get(name, []))
         h = (head.replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["desc"]).replace("{{PATH}}", meta["path"])
-                 .replace("{{TOPNOTE}}", meta["topnote"]).replace("{{TOPBTN}}", meta["topbtn"] or '<a class="btn sm" href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49">Get started</a>').replace("{{PIXEL_EXTRA}}", meta["pixel"]).replace("{{LD}}", ld))
+                 .replace("{{TOPNOTE}}", meta["topnote"]).replace("{{TOPBTN}}", meta["topbtn"] or '<a class="btn sm" href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49">Build your Deck</a>').replace("{{PIXEL_EXTRA}}", meta["pixel"]).replace("{{LD}}", ld))
         tail = extras.nudge(URLS["FREE"], bar=False) + extras.after_free(URLS) + extras.chat()
         if SALES(name):
             _kpi = name in ("cards/kpi-tracker/index.html", "demo/index.html")
