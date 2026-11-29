@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=52354641">
+<link rel="stylesheet" href="/assets/site.css?v=ef2adc28">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -96,28 +96,49 @@ window.addEventListener('pagehide',flush);
 </header>
 <main>
 
-<section class="hero" style="padding-bottom:28px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
-<h1>You got your cards. <em>Do these 3 things.</em></h1>
+<style>#dealbar,#freepill,.mbar{display:none!important}
+.startpg .start3{gap:18px;margin-top:6px}
+.startpg .start3>div{padding:26px 18px 24px;border-radius:20px;box-shadow:0 10px 26px rgba(14,23,48,.08)}
+.startpg .start3 .ic{display:block;height:56px;margin:0 auto 12px;font-style:normal}
+.startpg .start3>div>span{width:34px;height:34px;font-size:17px;margin-bottom:8px}
+.startpg .start3 b{font-size:23px}
+.startpg .start3 small{font-size:16.5px;color:#3d4763}
+.sth1{margin-top:0!important;font-size:clamp(31px,5.4vw,58px)!important}.sth1 span,.sth1 em{white-space:nowrap}@media (max-width:900px){.sth1 span,.sth1 em{display:block}}
+.startpg .then{text-wrap:balance;margin:26px auto 0;max-width:640px;text-align:center;background:#13203F;color:#fff;border-radius:16px;padding:16px 20px;font-weight:600}
+.startpg .then em{font-style:normal;color:#E6C877}
+.startpg .h2{margin-bottom:22px}
+.startpg .help{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.startpg .help a.btn{min-width:220px}
+.startpg .ghost{background:transparent!important;color:#13203F!important;border:2px solid #D4AE5C}
+</style>
+<section class="hero" style="padding-top:52px;padding-bottom:52px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
+<h1 class="sth1"><span>You got your cards.</span> <em>Do&nbsp;these&nbsp;3&nbsp;things.</em></h1>
 </div></div></section>
-<section style="padding-top:36px"><div class="narrow">
+<section class="startpg" style="padding-top:40px"><div class="narrow" style="max-width:960px">
 <div class="start3">
-<div><span>1</span><b>Open the email</b><small>Click <u>View content</u>, then <u>Download</u>.</small></div>
-<div><span>2</span><b>Open Claude</b><small>New chat. Click <u>+</u>. Add your <u>Downloads</u> folder.</small></div>
-<div><span>3</span><b>Paste the prompt</b><small>Open the file named <u>COPY THIS PROMPT</u>. Copy it all. Paste. Press Enter.</small></div>
+<div><i class="ic"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#13203F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="36" height="26" rx="4" fill="#F6E7BF"/><path d="M7 14l17 13 17-13"/></svg></i><span>1</span><b>Open the email</b><small>It is from Gumroad. Click <u>View content</u>, then <u>Download</u>.</small></div>
+<div><i class="ic"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#13203F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="26" rx="4" fill="#F6E7BF"/><path d="M18 41h12M24 34v7M24 15v12M18 21h12"/></svg></i><span>2</span><b>Open Claude</b><small>Start a new chat. Click <u>+</u>. Add your <u>Downloads</u> folder.</small></div>
+<div><i class="ic"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#13203F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="9" width="28" height="33" rx="4" fill="#F6E7BF"/><rect x="18" y="5" width="12" height="8" rx="2.5" fill="#fff"/><path d="M17 22h14M17 28h14M17 34h8"/></svg></i><span>3</span><b>Paste the prompt</b><small>Open <u>COPY THIS PROMPT</u>. Copy it all. Paste it. Press Enter.</small></div>
 </div>
-<video controls playsinline preload="metadata" poster="/assets/video/whats-next.jpg?v=9" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:26px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/whats-next.mp4" type="video/mp4"></video>
-<p class="center" style="margin-top:22px"><b>Stuck?</b> Call <a href="tel:+14149466479" data-lead="call">(414) 946-6479</a> or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a>.</p>
-<p class="center" style="margin-top:18px"><a class="btn" href="/feedback/">A few quick questions = 10% off your next card</a></p>
+<p class="then"><em>Claude helps you set it up.</em><br>It asks a few questions. You answer.</p>
+<div class="center" style="margin-top:40px"><div class="eyebrow">Stuck?</div><h2 class="h2" style="margin-bottom:6px">We will help you.</h2></div>
+<div class="help"><a class="btn" href="tel:+14149466479" data-lead="call">Call (414) 946-6479</a><a class="btn ghost" href="mailto:support@aidealdeck.com" data-lead="email">Email us</a></div>
 </div></section>
-<section class="sand" id="get-claude" style="padding-top:56px;padding-bottom:56px"><div class="narrow">
+<section class="sand startpg" id="get-claude" style="padding-top:56px;padding-bottom:56px"><div class="narrow" style="max-width:960px">
 <div class="center"><div class="eyebrow">New to Claude?</div><h2 class="h2">Get Claude in 3 steps.</h2></div>
 <div class="start3">
-<div><span>1</span><b>Sign up</b><small>Go to <a href="https://claude.ai" rel="noopener" target="_blank"><u>claude.ai</u></a>. Use your email or Google.</small></div>
-<div><span>2</span><b>Pick a paid plan</b><small>Pro works. You pay Anthropic, the maker of Claude.</small></div>
-<div><span>3</span><b>Get the app</b><small>Install it from <a href="https://claude.ai/download" rel="noopener" target="_blank"><u>claude.ai/download</u></a>. Open it. Sign in.</small></div>
+<div><i class="ic"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#13203F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="17" r="8" fill="#F6E7BF"/><path d="M9 41c1.500-9 8-13 15-13s13.500 4 15 13"/></svg></i><span>1</span><b>Sign up</b><small>Go to <a href="https://claude.ai" rel="noopener" target="_blank"><u>claude.ai</u></a>. Use your email or Google.</small></div>
+<div><i class="ic"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#13203F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="38" height="26" rx="4" fill="#F6E7BF"/><path d="M5 19h38M12 29h9"/></svg></i><span>2</span><b>Pick a paid plan</b><small>Pro works. You pay Anthropic, the maker of Claude.</small></div>
+<div><i class="ic"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#13203F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18" fill="#F6E7BF"/><path d="M24 14v18M16 25l8 8 8-8"/></svg></i><span>3</span><b>Get the app</b><small>Install it from <a href="https://claude.ai/download" rel="noopener" target="_blank"><u>claude.ai/download</u></a>. Open it. Sign in.</small></div>
 </div>
-<p class="center" style="margin-top:22px"><a class="btn" href="https://claude.ai/download" rel="noopener" target="_blank">Download the Claude app</a></p>
-<p class="fine center" style="margin-top:14px">Claude is made by Anthropic. We are not part of Anthropic. Then come back and do the 3 things above.</p>
+<p class="center" style="margin-top:24px"><a class="btn" href="https://claude.ai/download" rel="noopener" target="_blank">Download the Claude app</a></p>
+<p class="fine center" style="margin-top:14px">Claude is made by Anthropic. We are not part of Anthropic.</p>
+</div></section>
+<section class="startpg" style="padding-top:56px;padding-bottom:64px"><div class="narrow" style="max-width:960px">
+<div class="center"><div class="eyebrow">After you are set up</div><h2 class="h2" style="margin-bottom:0">What comes next for your Deck.</h2></div>
+<video controls playsinline preload="metadata" poster="/assets/video/whats-next.jpg?v=10" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:26px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/whats-next.mp4" type="video/mp4"></video>
+<div class="center" style="margin-top:44px"><div class="eyebrow">Tell us how it went</div><h2 class="h2" style="margin-bottom:16px">Get 10% off your next order.</h2>
+<a class="btn" href="/feedback/">Answer a few quick questions</a></div>
 </div></section>
 <aside class="nudge" id="nudge" hidden aria-label="Free cards offer">
 <button type="button" class="nx" aria-label="Close">×</button>
@@ -298,7 +319,7 @@ window.ADD_sb=function(root){(root||document).querySelectorAll('.sub,.lead,.fine
 <script>(function(){var end=Date.UTC(2026,11,1,6,0,0),ms=end-Date.now();if(ms<=0)return;var d=Math.ceil(ms/864e5),t=d>2?'Ends in '+d+' days (Nov 30).':d===2?'Ends tomorrow night (Nov 30).':'Ends tonight at midnight.';[].forEach.call(document.querySelectorAll('[data-left]'),function(e){e.textContent=t;});})();</script>
 <script>(function(){var end=Date.UTC(2026,11,1,6,0,0);function left(){var ms=end-Date.now();if(ms<=0)return '';var m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return (d?d+'d ':'')+h+'h '+(mi<10?'0':'')+mi+'m';}
 var DECK='https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true';var tb=document.querySelector('.topbar');
-if(left()&&tb&&!/\/(terms|privacy|my-deck)\//.test(location.pathname)){var bar=document.createElement('div');bar.id='dealbar';bar.innerHTML='<span>Black Friday price ends in <b data-cd></b></span><a href="'+DECK+'" data-buy="The AI Agent Deck" data-value="49">All 7 cards: <s>$199</s> $49 &#8594;</a>';tb.insertAdjacentElement('afterend',bar);}
+if(left()&&tb&&!/\/(terms|privacy|my-deck|start|feedback|unsubscribe)\//.test(location.pathname)){var bar=document.createElement('div');bar.id='dealbar';bar.innerHTML='<span>Black Friday price ends in <b data-cd></b></span><a href="'+DECK+'" data-buy="The AI Agent Deck" data-value="49">All 7 cards: <s>$199</s> $49 &#8594;</a>';tb.insertAdjacentElement('afterend',bar);}
 var mb=document.getElementById('mbar');if(mb&&left()){var cd=document.createElement('div');cd.className='mcd';cd.innerHTML='Black Friday price ends in <b data-cd></b>';mb.insertBefore(cd,mb.firstChild);}
 function tick(){var t=left();[].forEach.call(document.querySelectorAll('[data-cd]'),function(e){e.textContent=t;});if(!t){var b=document.getElementById('dealbar');if(b)b.remove();}}tick();setInterval(tick,30000);})();</script>
 

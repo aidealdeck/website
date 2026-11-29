@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=52354641">
+<link rel="stylesheet" href="/assets/site.css?v=ef2adc28">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -432,7 +432,7 @@ window.ADD_sb=function(root){(root||document).querySelectorAll('.sub,.lead,.fine
 <script>(function(){var end=Date.UTC(2026,11,1,6,0,0),ms=end-Date.now();if(ms<=0)return;var d=Math.ceil(ms/864e5),t=d>2?'Ends in '+d+' days (Nov 30).':d===2?'Ends tomorrow night (Nov 30).':'Ends tonight at midnight.';[].forEach.call(document.querySelectorAll('[data-left]'),function(e){e.textContent=t;});})();</script>
 <script>(function(){var end=Date.UTC(2026,11,1,6,0,0);function left(){var ms=end-Date.now();if(ms<=0)return '';var m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return (d?d+'d ':'')+h+'h '+(mi<10?'0':'')+mi+'m';}
 var DECK='https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true';var tb=document.querySelector('.topbar');
-if(left()&&tb&&!/\/(terms|privacy|my-deck)\//.test(location.pathname)){var bar=document.createElement('div');bar.id='dealbar';bar.innerHTML='<span>Black Friday price ends in <b data-cd></b></span><a href="'+DECK+'" data-buy="The AI Agent Deck" data-value="49">All 7 cards: <s>$199</s> $49 &#8594;</a>';tb.insertAdjacentElement('afterend',bar);}
+if(left()&&tb&&!/\/(terms|privacy|my-deck|start|feedback|unsubscribe)\//.test(location.pathname)){var bar=document.createElement('div');bar.id='dealbar';bar.innerHTML='<span>Black Friday price ends in <b data-cd></b></span><a href="'+DECK+'" data-buy="The AI Agent Deck" data-value="49">All 7 cards: <s>$199</s> $49 &#8594;</a>';tb.insertAdjacentElement('afterend',bar);}
 var mb=document.getElementById('mbar');if(mb&&left()){var cd=document.createElement('div');cd.className='mcd';cd.innerHTML='Black Friday price ends in <b data-cd></b>';mb.insertBefore(cd,mb.firstChild);}
 function tick(){var t=left();[].forEach.call(document.querySelectorAll('[data-cd]'),function(e){e.textContent=t;});if(!t){var b=document.getElementById('dealbar');if(b)b.remove();}}tick();setInterval(tick,30000);})();</script>
 

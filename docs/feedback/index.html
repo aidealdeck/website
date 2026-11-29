@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A few quick questions, 10% off your next card | AiDealDeck</title>
+<title>A few quick questions, 10% off your next order | AiDealDeck</title>
 <meta name="description" content="Bought a card? Answer a few quick questions and get 10% off your next AiDealDeck purchase.">
-<meta property="og:title" content="A few quick questions, 10% off your next card | AiDealDeck">
+<meta property="og:title" content="A few quick questions, 10% off your next order | AiDealDeck">
 <meta property="og:description" content="Bought a card? Answer a few quick questions and get 10% off your next AiDealDeck purchase.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AiDealDeck">
@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1640">
 <meta property="og:image:height" content="624">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A few quick questions, 10% off your next card | AiDealDeck">
+<meta name="twitter:title" content="A few quick questions, 10% off your next order | AiDealDeck">
 <meta name="twitter:description" content="Bought a card? Answer a few quick questions and get 10% off your next AiDealDeck purchase.">
 <meta name="twitter:image" content="https://aidealdeck.com/assets/og.png?v=2">
 <meta name="robots" content="noindex,follow">
@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=52354641">
+<link rel="stylesheet" href="/assets/site.css?v=ef2adc28">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -92,37 +92,51 @@ window.addEventListener('pagehide',flush);
 <button type="button" class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="topnav" aria-label="Menu"><span></span><span></span><span></span></button>
 <nav class="topnav" id="topnav" aria-label="Shop"><a href="/">The Deck</a><a href="/#workers">Single cards</a><a href="/demo/">Live demo</a><a href="/how-to/">Learn</a><a href="/faq/">FAQs</a><a href="/waitlist/">Waitlist</a><a href="tel:+14149466479" data-lead="call" class="navcall">Call (414) 946-6479</a></nav>
 <div class="topright"><div class="note">Thank you for helping us improve</div>
-<a class="btn sm" href="/">Back to the Deck</a></div>
+<a class="btn sm" href="/">The Deck</a></div>
 </header>
 <main>
 
-<section class="hero" style="padding-bottom:48px"><div class="wrap"><div class="copy" style="flex-basis:100%">
-<span class="pill">For buyers &middot; 1 minute</span>
-<h1>Answer a few quick questions. <em>Get 10% off your next card.</em></h1>
-<p class="sub">Pick an answer, tap a number, share your feedback. Your 10% code shows up right here when you send it.</p>
+<style>#dealbar,#freepill,.mbar{display:none!important}
+.fbh1{margin-top:14px!important;font-size:clamp(30px,5vw,54px)!important}.fbh1 span,.fbh1 em{display:block}
+.fbform .fbcard{background:#fff;border:2px solid #13203F;border-radius:20px;padding:24px 22px 26px;box-shadow:0 10px 26px rgba(14,23,48,.08);display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:0;min-width:0}
+.fbform .fbcard>*{min-width:0}.fbform .fbcard select,.fbform .fbcard input:not([type=checkbox]),.fbform .fbcard textarea{width:100%;max-width:100%;box-sizing:border-box}
+.fbform .fbscale button{min-width:40px}
+.fbform .fbcard>h2{font-size:23px;line-height:1.2;margin:0;display:flex;align-items:center;gap:12px}
+.fbform .fbcard>h2 i{font-style:normal;flex:0 0 36px;height:36px;border-radius:50%;background:#D4AE5C;color:#13203F;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+.fbform .fbcard>h2 small{font-size:14px;color:#5a6686;font-weight:600}
+.fbform>.btn{font-size:19px;padding:18px 22px}
+</style>
+<section class="hero" style="padding-top:52px;padding-bottom:52px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
+<span class="pill">For buyers</span>
+<h1 class="fbh1"><span>Answer a few quick questions.</span> <em>Get 10% off your next order.</em></h1>
+<p class="sub" style="margin:14px auto 0;text-align:center">Your 10% code shows up right here when you send it.</p>
 </div></div></section>
 <section><div class="narrow">
 <form id="fb" class="fbform">
-<label>1. How did you hear about us?
+<div class="fbcard"><h2><i>1</i>About you</h2>
+<label>How did you hear about us?
 <select name="heardsel" required><option value="">Choose one</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>LinkedIn</option><option>X (Twitter)</option><option>Google search</option><option>An Ai assistant (Claude, ChatGPT, Gemini)</option><option>A friend or another real estate pro</option><option>My broker, team or office</option><option>A coach, trainer or speaker</option><option>A creator or influencer</option><option>A podcast</option><option>An email or newsletter</option><option>A Facebook group or online forum</option><option>An event or class</option><option>Other</option></select></label>
 <label id="otherwrap" hidden>Who told you? <span class="fine">Optional. Type a name.</span>
 <input name="heardother" maxlength="120"></label>
-<label>2. How likely are you to tell another real estate pro about AiDealDeck? <span class="fine">0 = not at all, 10 = definitely</span>
+<label>How likely are you to tell another real estate pro about AiDealDeck? <span class="fine">0 = not at all, 10 = definitely</span>
 <div class="fbscale" id="fbscale"></div></label>
-<label>3. About how many hours a week does it save you? <span class="fine">Your best guess is fine.</span>
+</div>
+<div class="fbcard"><h2><i>2</i>What it did for you</h2>
+<label>About how many hours a week does it save you? <span class="fine">Your best guess is fine.</span>
 <select name="hours"><option value="">Choose one</option><option>Not set up yet</option><option>Under 1 hour</option><option>1 to 10 hours</option><option>10 to 20 hours</option><option>20 to 30 hours</option><option>30 to 40 hours</option><option>40+ hours</option></select></label>
-<label>4. Has it saved you money?
+<label>Has it saved you money?
 <select name="saved"><option value="">Choose one</option><option>Yes</option><option>Not yet</option><option>Too early to tell</option></select></label>
 <label>About how much did it save? <span class="fine">Optional. A rough amount is fine. Example: "$200 a month on software".</span>
 <input name="savedhow" maxlength="120"></label>
-<label>5. Has it helped you make more money?
+<label>Has it helped you make more money?
 <select name="made"><option value="">Choose one</option><option>Yes</option><option>Not yet</option><option>Too early to tell</option></select></label>
 <label>About how much more? <span class="fine">Optional. A rough amount is fine. Example: "one extra closing, about $6,000".</span>
 <input name="madehow" maxlength="120"></label>
 <p class="fine" style="margin:-6px 0 0">We may share totals and averages from these answers. Never your name without your yes.</p>
-<label>6. Your feedback <span class="fine">What other cards or products do you want to see? What should we improve on the site, at checkout or in setup?</span>
+<label>Your feedback <span class="fine">What other cards or products do you want to see? What should we improve on the site, at checkout or in setup?</span>
 <textarea name="stopped" maxlength="800" rows="3"></textarea></label>
-<p class="fbhead">7. Leave a review <span class="fine">Optional. It takes 20 seconds.</span></p>
+</div>
+<div class="fbcard"><h2><i>3</i>Leave a review <small>Optional</small></h2>
 <label>How many stars? <span class="fine">Tap one. 1 = poor, 5 = great.</span>
 <div class="fbscale fbstars" id="fbstars"></div></label>
 <label>Your review <span class="fine">One or two sentences. Example: "I finally see my numbers every Monday."</span>
@@ -130,9 +144,11 @@ window.addEventListener('pagehide',flush);
 <div class="fbrow"><label>Your first name<input name="rname" maxlength="30" autocomplete="given-name"></label>
 <label>Your job title <span class="fine">Example: Team Leader</span><input name="rwho" maxlength="40"></label></div>
 <label class="fbcheck"><input type="checkbox" name="rshow"> <span>Yes, show my review, first name and job title on aidealdeck.com</span></label>
-<p class="fbhead">8. Want a free card? <span class="fine">Optional.</span></p>
+</div>
+<div class="fbcard"><h2><i>4</i>Want a free card? <small>Optional</small></h2>
 <p style="margin:0">Send a friend your own link. When they buy, <b>you each get a free card</b>.</p>
 <label>Your email <span class="fine">The one you bought with. Your link shows up when you send this.</span><input type="email" name="myemail" maxlength="120" autocomplete="email"></label>
+</div>
 <button class="btn" type="submit">Send and show my 10% code</button>
 <p class="fine" id="fbmsg" aria-live="polite"></p>
 </form>
@@ -342,7 +358,7 @@ window.ADD_sb=function(root){(root||document).querySelectorAll('.sub,.lead,.fine
 <script>(function(){var end=Date.UTC(2026,11,1,6,0,0),ms=end-Date.now();if(ms<=0)return;var d=Math.ceil(ms/864e5),t=d>2?'Ends in '+d+' days (Nov 30).':d===2?'Ends tomorrow night (Nov 30).':'Ends tonight at midnight.';[].forEach.call(document.querySelectorAll('[data-left]'),function(e){e.textContent=t;});})();</script>
 <script>(function(){var end=Date.UTC(2026,11,1,6,0,0);function left(){var ms=end-Date.now();if(ms<=0)return '';var m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return (d?d+'d ':'')+h+'h '+(mi<10?'0':'')+mi+'m';}
 var DECK='https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true';var tb=document.querySelector('.topbar');
-if(left()&&tb&&!/\/(terms|privacy|my-deck)\//.test(location.pathname)){var bar=document.createElement('div');bar.id='dealbar';bar.innerHTML='<span>Black Friday price ends in <b data-cd></b></span><a href="'+DECK+'" data-buy="The AI Agent Deck" data-value="49">All 7 cards: <s>$199</s> $49 &#8594;</a>';tb.insertAdjacentElement('afterend',bar);}
+if(left()&&tb&&!/\/(terms|privacy|my-deck|start|feedback|unsubscribe)\//.test(location.pathname)){var bar=document.createElement('div');bar.id='dealbar';bar.innerHTML='<span>Black Friday price ends in <b data-cd></b></span><a href="'+DECK+'" data-buy="The AI Agent Deck" data-value="49">All 7 cards: <s>$199</s> $49 &#8594;</a>';tb.insertAdjacentElement('afterend',bar);}
 var mb=document.getElementById('mbar');if(mb&&left()){var cd=document.createElement('div');cd.className='mcd';cd.innerHTML='Black Friday price ends in <b data-cd></b>';mb.insertBefore(cd,mb.firstChild);}
 function tick(){var t=left();[].forEach.call(document.querySelectorAll('[data-cd]'),function(e){e.textContent=t;});if(!t){var b=document.getElementById('dealbar');if(b)b.remove();}}tick();setInterval(tick,30000);})();</script>
 
