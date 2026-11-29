@@ -204,6 +204,10 @@ def card_page(c, urls, snip, faq_html, shop_html):
     _v = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'video', c['slug'] + '.mp4'))
     vid = (f'<video controls playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg" style=\"display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730\"><source src="/assets/video/{c["slug"]}.mp4" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Sample data shown.</p>') if _v else ''
     howvid = ('<video controls playsinline preload="none" poster="/assets/video/how-it-works.jpg?v=6" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/how-it-works.mp4?v=6" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch how it works. 27 seconds.</p>') if c["key"] == "KPI" else ""
+    _hv = (f'<video class="hv" playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg"><source src="/assets/video/{c["slug"]}.mp4" type="video/mp4"></video>') if _v else ''
+    heroart = ('<div class="art hvart">' + _hv + '<p class="fine" style="margin:8px 0 0;color:#aab4d0;text-align:center">Press play. Sample data shown.</p></div>') if _v else ('<div class="art">' + fan + '</div>')
+    herophone = ('<div class="hvphone">' + _hv + '</div>') if _v else ''
+    if _v: vid = ''
     demo = '<a class="btn" href="/demo/" style="background:transparent;color:#fff;border:2px solid var(--gold)">Try the live demo first</a>' if c["key"] == "KPI" else ""
     return f'''<section class="hero">
 <div class="wrap">
@@ -211,6 +215,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <span class="pill">Card {c["n"]} of The AI Agent Deck</span>
 <h1>{c["h1"]}</h1>
 <p class="sub">{esc(c["sub"])}</p>
+{herophone}
 <div class="cta-row">
 <a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a>
 {demo}
@@ -219,7 +224,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 </div>
 <p class="alt-buy">Want all five cards plus two bonus cards? <a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Get the full Deck for <s>$199</s> $49</a></p>
 </div>
-<div class="art">{fan}</div>
+{heroart}
 </div>
 </section>
 
@@ -440,7 +445,7 @@ var wait=add('s','...',true);
 var done=false,slow=setTimeout(function(){if(!done)wait.textContent='One moment, still thinking...';},5000),t=setTimeout(function(){if(!done){done=true;clearTimeout(slow);fallback(q,wait);}},14000);
 fetch(URL_,{method:'POST',credentials:'omit',body:JSON.stringify({action:'chat',q:q,history:hist.slice(-7,-1),page:location.pathname})}).then(function(r){return r.json();}).then(function(j){if(done)return;done=true;clearTimeout(t);clearTimeout(slow);if(j&&j.ok&&j.answer){wait.textContent=j.answer;hist.push({role:'assistant',content:j.answer});ev('chat_message',{content_type:'chat',content_id:'ai'});busy=false;}else{fallback(q,wait);}}).catch(function(){if(done)return;done=true;clearTimeout(t);clearTimeout(slow);fallback(q,wait);});});
 })();
-</script><script>document.addEventListener('click',function(ev){var a=ev.target.closest('a.sg-mail');if(!a)return;try{navigator.clipboard.writeText('support@aidealdeck.com').then(function(){a.textContent='Copied: support@aidealdeck.com';});}catch(x){}});</script><script>(function(){document.querySelectorAll('form.sgform').forEach(function(f){var m=f.parentNode.querySelector('.sgmsg');var ta=f.idea;function grow(){ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px';}ta.addEventListener('input',grow);f.addEventListener('submit',function(ev){ev.preventDefault();var idea=f.idea.value.trim();if(idea.length<4){m.textContent='Type your idea first.';f.idea.focus();return;}var em=f.email.value.trim();if(!/^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(em)){m.textContent='Type your email, then press Send.';f.email.focus();return;}var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';fetch('__CHAT_URL__',{method:'POST',credentials:'omit',body:JSON.stringify({action:'suggest',idea:idea,email:f.email.value.trim(),website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;if(j&&j.ok){m.textContent='Got it. Thank you.';f.idea.value='';f.email.value='';grow();if(window.gtag)gtag('event','card_idea',{page:location.pathname});}else{m.textContent='That did not send. Email support@aidealdeck.com.';}}).catch(function(){b.disabled=false;m.textContent='That did not send. Email support@aidealdeck.com.';});});});})();
+</script><script>document.querySelectorAll('video.hv').forEach(function(v){v.addEventListener('click',function(ev){if(!v.controls){ev.preventDefault();v.controls=true;v.play();if(window.gtag)gtag('event','hero_video_play',{page:location.pathname});}});});</script><script>document.addEventListener('click',function(ev){var a=ev.target.closest('a.sg-mail');if(!a)return;try{navigator.clipboard.writeText('support@aidealdeck.com').then(function(){a.textContent='Copied: support@aidealdeck.com';});}catch(x){}});</script><script>(function(){document.querySelectorAll('form.sgform').forEach(function(f){var m=f.parentNode.querySelector('.sgmsg');var ta=f.idea;function grow(){ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px';}ta.addEventListener('input',grow);f.addEventListener('submit',function(ev){ev.preventDefault();var idea=f.idea.value.trim();if(idea.length<4){m.textContent='Type your idea first.';f.idea.focus();return;}var em=f.email.value.trim();if(!/^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(em)){m.textContent='Type your email, then press Send.';f.email.focus();return;}var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';fetch('__CHAT_URL__',{method:'POST',credentials:'omit',body:JSON.stringify({action:'suggest',idea:idea,email:f.email.value.trim(),website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;if(j&&j.ok){m.textContent='Got it. Thank you.';f.idea.value='';f.email.value='';grow();if(window.gtag)gtag('event','card_idea',{page:location.pathname});}else{m.textContent='That did not send. Email support@aidealdeck.com.';}}).catch(function(){b.disabled=false;m.textContent='That did not send. Email support@aidealdeck.com.';});});});})();
 </script>"""
     return html.replace("__CHAT_URL__", CHAT_URL)
 

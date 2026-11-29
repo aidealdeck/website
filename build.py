@@ -117,9 +117,19 @@ def cardgrid_html():
     return f'<div class="cards" id="cards">{cards}{deck}</div>{fine}'
 
 def shop_section():
-    return ('<section id="shop"><div class="wrap"><div class="center"><div class="eyebrow">Buy one card or the whole deck</div>'
-            '<h2 class="h2">Pick your cards</h2><p class="lead">Start with one card for $19, or get all five plus both bonus cards for $49.</p></div>'
-            + cardgrid_html() + '</div></section>')
+    """Pick your cards, in the same navy robot-card style as the home page (lines 40-48 of src/index.html)."""
+    src = open(os.path.join(ROOT, "src", "index.html")).read()
+    i = src.index('<div class="pcgrid five">'); j = src.index('<p class="center fine" style="margin:22px 0 0">', i)
+    blk = src[i:j]
+    for k, v in URLS.items():
+        blk = blk.replace("{{" + k + "}}", v)
+    for k, v in SNIP.items():
+        blk = blk.replace("{{" + k + "}}", v)
+    fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Black Friday launch price</span> through Nov 30. '
+            'From Dec 1: $49 a card, $199 for the Deck.</p>')
+    return ('<section id="shop" class="white"><div class="wrap"><div class="center"><div class="eyebrow" style="color:var(--gold-dark)">Build your Deck</div>'
+            '<h2 class="h2">Pick your cards</h2><p class="lead">Start with one card, or get all five plus both bonus cards.</p></div>'
+            '<p class="center wkplus" style="margin-top:34px">Buy one card</p>' + blk + fine + '</div></section>')
 
 UPSELL = '''
 <dialog id="offer" aria-labelledby="offer-h">
