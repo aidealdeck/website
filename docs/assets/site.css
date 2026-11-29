@@ -824,3 +824,19 @@ a.oc-w,a.oc-m{cursor:pointer}a.oc-w:hover,a.oc-m:hover{transform:translateY(-4px
 .cmpgrid.three .cmp-r.time.big b{white-space:normal;font-size:18px}
 .cmpgrid.three .cmp-r b{font-size:16px}
 @media (max-width:980px){.cmpgrid.three{grid-template-columns:minmax(0,440px)}}
+
+/* org chart: schedule chips + daily flow */
+.ox-when{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;background:#D4AF5A;color:#13203F;font-style:normal;font-weight:700;font-size:11.5px;white-space:nowrap}
+.orgx{max-width:1080px}.ox.w{flex:0 1 164px}.ox.mgr{max-width:380px}
+.grow3.day4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px}
+.white .g3{background:#fffdf6}
+@media (max-width:900px){.grow3.day4{grid-template-columns:1fr 1fr;max-width:520px}}
+@media (max-width:640px){.ox.w{flex:0 1 45%}}
+
+.ox-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.ox.w{flex:none;padding:12px 8px}.ox p{text-wrap:balance}
+@media (max-width:980px){.ox-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.ox-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grow3.day4{text-align:center}.g3 span{text-align:center}
+@media (max-width:900px){.grow3.day4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}}
+@media (max-width:420px){.grow3.day4{grid-template-columns:minmax(0,1fr);max-width:320px}}
+.ox.w p{font-size:12.5px;overflow-wrap:anywhere}
