@@ -148,7 +148,7 @@ def kpiband(kpi_url, deck_url):
 
 def leadband(free_url, cards=False):
     if cards:
-        return leadband(free_url).replace('Get a free Ai prompt every day.','Test it free with 2 cards.').replace('One new prompt by email each day. Copy it. Paste it into Claude. Watch it work. No payment card needed.','Listing Watchdog and Morning Brief. Type your email and they land in your inbox right away. No payment card needed.').replace('<a class="btn" style="margin-top:22px" href="/how-to/" data-daily="1">Send me the daily prompt</a>','<a class="btn" style="margin-top:22px" href="'+free_url+'" data-buy="Free bonus cards" data-value="0">Send me the 2 free cards</a>').replace('<p>Want to test a full card? <a href="'+free_url+'" data-buy="Free bonus cards" data-value="0">Get 2 cards free</a>.</p>','')
+        return leadband(free_url).replace('<div class="eyebrow gold">Not ready?</div>','<div class="eyebrow gold">Free to start</div>').replace('Get a free Ai prompt every day.','Start your Ai journey today.').replace('One new prompt by email each day. Copy it. Paste it into Claude. Watch it work. No payment card needed.','Test it free with 2 cards: Listing Watchdog and Morning Brief. Type your email and they land in your inbox right away. No payment card needed.').replace('<a class="btn" style="margin-top:22px" href="/how-to/" data-daily="1">Send me the daily prompt</a>','<a class="btn" style="margin-top:22px" href="'+free_url+'" data-buy="Free bonus cards" data-value="0">Send me the 2 free cards</a>').replace('<p>Want to test a full card? <a href="'+free_url+'" data-buy="Free bonus cards" data-value="0">Get 2 cards free</a>.</p>','')
     return f'''<section class="leadband" id="start-free">
 <div class="wrap">
 <div class="lb-main">
