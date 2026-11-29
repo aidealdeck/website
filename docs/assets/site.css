@@ -892,3 +892,10 @@ span.fchip svg{flex:none}
 
 .tmchart .tm-m{display:none}
 @media (max-width:560px){.tmchart .tm-d{display:none}.tmchart .tm-m{display:block}.tmchart{max-width:360px}.tm-m .tm-name.tm-us{font-size:22px}}
+
+/* videos: lift on hover, grow on play */
+video[poster]{transition:transform .18s ease,box-shadow .18s ease}
+@media (hover:hover){video[poster]:not(.vbig):hover{transform:translateY(-4px) scale(1.02);box-shadow:0 16px 36px rgba(14,23,48,.35)}}
+video.vbig{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(92vw,1180px,calc(84vh*16/9))!important;max-width:none!important;height:auto!important;margin:0!important;z-index:10001;box-shadow:0 30px 90px rgba(0,0,0,.6)!important;border-radius:16px;cursor:default!important}
+.vbd{position:fixed;inset:0;background:rgba(8,13,32,.78);z-index:10000;cursor:zoom-out}
+.vph{max-width:100%}
