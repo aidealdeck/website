@@ -804,3 +804,11 @@ dialog.fprev .x{position:absolute;right:12px;top:10px;border:0;background:none;f
 .g3 b{display:block;margin-top:8px;font:700 20px "Space Grotesk",sans-serif;color:var(--navy)}.g3 p{margin:4px 0 0;font-size:15px;color:var(--muted)}
 @media (max-width:560px){.oc-seats,.grow3{grid-template-columns:1fr;max-width:320px}}
 .oc-seat span{text-align:center;display:block}
+
+/* Learn page funnel steps */
+.fsteps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;max-width:860px}
+.fsteps a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:1px solid rgba(230,200,119,.55);border-radius:999px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;background:rgba(255,255,255,.05)}
+.fsteps a:hover{background:rgba(230,200,119,.16)}
+.fsteps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#D4AF5A;color:#13203F;font:700 14px/26px "Space Grotesk",sans-serif;text-align:center}
+@media (max-width:560px){.fsteps{display:grid;grid-template-columns:1fr 1fr;max-width:360px}.fsteps a{font-size:14px;padding-right:10px}}
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:84px}
