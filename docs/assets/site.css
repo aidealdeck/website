@@ -756,3 +756,4 @@ body .presets,body .fbscale{justify-content:center}
 .sgform textarea{flex:1 1 100%;min-width:0;padding:12px 13px;font:inherit;border:2px solid var(--navy);border-radius:10px;background:#fff;resize:none;overflow:hidden;min-height:48px;line-height:1.4}
 .sgform input[type=email]{flex:1 1 240px}
 a.ox.w{text-decoration:none}.ox-more{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#E6C877;text-decoration:underline}
+.sg-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 0}.sg-call{background:#fff;border:2px solid var(--navy);color:var(--navy)}.suggest.dark .sg-call{background:transparent;border-color:#E6C877;color:#E6C877}
