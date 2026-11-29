@@ -25,9 +25,12 @@
 <meta name="msvalidate.01" content="1FE13AA7A957234A3748420950DF30F2">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/video/start-to-finish-phone.jpg?v=21" media="(max-width:900px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/site.css?v=3bdfb358">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
@@ -120,7 +123,7 @@ window.addEventListener('pagehide',flush);
 </ul>
 <p class="inbox-more"><a href="#workers">See every card</a></p></div>
 </div>
-<div class="art hvart"><video class="hv" playsinline preload="none" poster="/assets/video/start-to-finish-poster.jpg?v=22"><source src="/assets/video/start-to-finish.mp4?v=6" type="video/mp4"></video><div class="inbox-r"><p class="inbox-h">What is in the Deck</p>
+<div class="art hvart"><video class="hv" playsinline preload="none"><source src="/assets/video/start-to-finish.mp4?v=6" type="video/mp4"></video><script>(function(v){if(innerWidth>900)v.poster="/assets/video/start-to-finish-poster.jpg?v=22";})(document.currentScript.previousElementSibling);</script><div class="inbox-r"><p class="inbox-h">What is in the Deck</p>
 <ul class="checks inbox">
 <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF5A" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>5 Ai worker cards:</b> numbers, listings, leads, money, assistant</span></li>
 <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF5A" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>2 bonus cards:</b> Listing Watchdog + Morning Brief</span></li>
