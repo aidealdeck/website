@@ -77,7 +77,7 @@ def esc(s):
 
 def org_ld():
     return {"@type": "Organization", "@id": SITE + "/#org", "name": "AiDealDeck", "url": SITE + "/",
-            "logo": SITE + "/assets/og.png", "email": "support@aidealdeck.com", "telephone": PHONE_TEL,
+            "logo": SITE + "/assets/og.png?v=2", "email": "support@aidealdeck.com", "telephone": PHONE_TEL,
             "legalName": "The Showing Partner LLC",
             "description": "Do-it-yourself AI toolkits (cards) for real estate pros, set up with Claude.",
             "contactPoint": {"@type": "ContactPoint", "telephone": PHONE_TEL, "email": "support@aidealdeck.com",
@@ -91,7 +91,7 @@ def offer(price, url):
 
 def deck_ld(url):
     return {"@type": "Product", "@id": SITE + "/#deck", "name": "The AI Agent Deck", "brand": {"@type": "Brand", "name": "AiDealDeck"},
-            "category": "Real estate agent software toolkit", "image": SITE + "/assets/og.png",
+            "category": "Real estate agent software toolkit", "image": SITE + "/assets/og.png?v=2",
             "description": "Five copy-and-paste AI cards for real estate pros (KPI Tracker, Listing Exposure Playbook, Lead-for-Life System, "
                            "Commission & GCI Ledger, VA Playbook & Scorecard) plus two bonus cards (Listing Watchdog and Morning Brief). "
                            "Claude helps you set them up. Requires the Claude desktop app and a paid Claude plan.",
@@ -100,7 +100,7 @@ def deck_ld(url):
 
 def card_ld(c, url):
     return {"@type": "Product", "name": c["name"], "brand": {"@type": "Brand", "name": "AiDealDeck"},
-            "category": "Real estate agent software toolkit", "image": SITE + "/assets/og.png", "description": c["short"],
+            "category": "Real estate agent software toolkit", "image": SITE + "/assets/og.png?v=2", "description": c["short"],
             "isRelatedTo": {"@id": SITE + "/#deck"}, "offers": offer(19, url)}
 
 
