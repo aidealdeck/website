@@ -148,7 +148,7 @@ window.addEventListener('pagehide',flush);
 
 <div class="center" style="margin-top:44px">
 <a class="btn" href="https://shop.aidealdeck.com/l/listing-exposure-playbook?wanted=true" data-buy="Listing Exposure Playbook" data-value="19">Get the Playbook: <s class="strike sm">$49</s> $19 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<p style="margin-top:14px"><a href="/cards/listing-exposure-playbook/"><b>See what is inside</b></a> &middot; <a href="/"><b>Get all five cards</b></a> &middot; <a href="https://shop.aidealdeck.com/l/free-ai-agent-deck-bonuses?wanted=true" data-buy="Free bonus cards" data-value="0"><b>Start with 2 free cards</b></a></p>
+<p style="margin-top:14px"><a href="/cards/listing-exposure-playbook/"><b>See what is inside</b></a> &middot; <a href="/"><b>Get all 7 cards</b></a> &middot; <a href="https://shop.aidealdeck.com/l/free-ai-agent-deck-bonuses?wanted=true" data-buy="Free bonus cards" data-value="0"><b>Start with 2 free cards</b></a></p>
 </div>
 </div></section>
 <section class="leadband" id="start-free">
@@ -288,7 +288,7 @@ if(sc&&sc.closest('dialog'))sc=null;
 if(sc&&!d.open){e.preventDefault();single=sc.href;deckMode(true);i=1;show();d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'before_single',content_id:location.pathname});return;}
 if(e.target.closest('#offer [data-next]')){if(single){var u=single;single=null;d.close();location.href=u;return;}i++;if(i>=steps.length)d.close();else show();}});
 var single=null,DK=d.querySelector('[data-step="deck"]'),dkE=DK.querySelector('.eyebrow'),dkH=DK.querySelector('h2'),dkL=DK.querySelector('.lead'),dkN=DK.querySelector('[data-next]'),dk0=[dkE.innerHTML,dkH.innerHTML,dkL.innerHTML,dkN.innerHTML];
-function deckMode(on){if(on){dkE.textContent='Before you check out';dkH.innerHTML='Want all five cards for <s class="strike sm">$199</s> $49?';dkL.textContent='The Deck has this card and four more, plus two bonus cards and a free daily prompt.';dkN.textContent='No thanks, just this card';}else{dkE.innerHTML=dk0[0];dkH.innerHTML=dk0[1];dkL.innerHTML=dk0[2];dkN.innerHTML=dk0[3];}}
+function deckMode(on){if(on){dkE.textContent='Before you check out';dkH.innerHTML='Want all 7 cards for <s class="strike sm">$199</s> $49?';dkL.textContent='The Deck has this card and four more, plus two bonus cards and a free daily prompt.';dkN.textContent='No thanks, just this card';}else{dkE.innerHTML=dk0[0];dkH.innerHTML=dk0[1];dkL.innerHTML=dk0[2];dkN.innerHTML=dk0[3];}}
 d.addEventListener('close',function(){single=null;deckMode(false);});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;msg.textContent='Sending...';
 var ac=window.AbortController?new AbortController():null,slow=setTimeout(function(){msg.textContent='Still sending. One moment.';},5000),kill=setTimeout(function(){if(ac)ac.abort();},22000);function done(){clearTimeout(slow);clearTimeout(kill);}

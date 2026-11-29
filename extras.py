@@ -262,7 +262,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 {vid}
 <div class="gts">{gets}</div>
 <p class="center" style="margin:30px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
-<p class="center deck-mini"><a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Or get all five cards in the Deck: <s>$199</s> $49</a></p>
+<p class="center deck-mini"><a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Or get all 7 cards in the Deck: <s>$199</s> $49</a></p>
 <div class="center" style="margin-top:44px"><div class="eyebrow">In the download</div></div>
 <p class="center fine" style="margin:8px 0 0">Tap a file to see what it is.</p>
 <div class="fchips">{files}</div>
@@ -282,7 +282,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="step"><div class="n">3</div><div><b>Pick your view</b><span>A live dashboard inside Claude that Claude helps you build, or the spreadsheet on its own. You choose.</span></div></div>
 </div>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
-<p class="center deck-mini"><a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Or get all five cards in the Deck: <s>$199</s> $49</a></p>
+<p class="center deck-mini"><a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Or get all 7 cards in the Deck: <s>$199</s> $49</a></p>
 <p class="center fine" style="margin-top:16px">Needs the Claude app and a paid Claude plan, sold by Anthropic. <a href="/demo/">Try the live demo</a>.</p>
 </div>
 </section>
@@ -403,7 +403,7 @@ if(sc&&sc.closest('dialog'))sc=null;
 if(sc&&!d.open){e.preventDefault();single=sc.href;deckMode(true);i=1;show();d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'before_single',content_id:location.pathname});return;}
 if(e.target.closest('#offer [data-next]')){if(single){var u=single;single=null;d.close();location.href=u;return;}i++;if(i>=steps.length)d.close();else show();}});
 var single=null,DK=d.querySelector('[data-step="deck"]'),dkE=DK.querySelector('.eyebrow'),dkH=DK.querySelector('h2'),dkL=DK.querySelector('.lead'),dkN=DK.querySelector('[data-next]'),dk0=[dkE.innerHTML,dkH.innerHTML,dkL.innerHTML,dkN.innerHTML];
-function deckMode(on){if(on){dkE.textContent='Before you check out';dkH.innerHTML='Want all five cards for <s class="strike sm">$199</s> $49?';dkL.textContent='The Deck has this card and four more, plus two bonus cards and a free daily prompt.';dkN.textContent='No thanks, just this card';}else{dkE.innerHTML=dk0[0];dkH.innerHTML=dk0[1];dkL.innerHTML=dk0[2];dkN.innerHTML=dk0[3];}}
+function deckMode(on){if(on){dkE.textContent='Before you check out';dkH.innerHTML='Want all 7 cards for <s class="strike sm">$199</s> $49?';dkL.textContent='The Deck has this card and four more, plus two bonus cards and a free daily prompt.';dkN.textContent='No thanks, just this card';}else{dkE.innerHTML=dk0[0];dkH.innerHTML=dk0[1];dkL.innerHTML=dk0[2];dkN.innerHTML=dk0[3];}}
 d.addEventListener('close',function(){single=null;deckMode(false);});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;msg.textContent='Sending...';
 var ac=window.AbortController?new AbortController():null,slow=setTimeout(function(){msg.textContent='Still sending. One moment.';},5000),kill=setTimeout(function(){if(ac)ac.abort();},22000);function done(){clearTimeout(slow);clearTimeout(kill);}
