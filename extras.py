@@ -1,3 +1,4 @@
+import re
 """Search/AI-search data, card pages and lead-capture blocks for the AiDealDeck site."""
 import json, os
 
@@ -190,11 +191,18 @@ var l=e.target.closest('a[data-lead]');if(l){{var k=l.getAttribute('data-lead');
 </script>'''
 
 
+DOES_SHORT = {'kpi-tracker': ['Counts every step', 'One number to hit each week', 'Your best lead sources', 'Starts with sample numbers'], 'listing-exposure-playbook': ['A task for each day', 'Fill-in templates', 'Seller reports on day 7 and 14', 'Nothing gets skipped'], 'lead-for-life-system': ['A plan for every lead', 'A call list each day', 'See how fast you call', 'Texting rules checklist'], 'commission-gci-ledger': ['Every closing in one place', 'What you earned and kept', 'Team numbers kept apart', 'Check any statement'], 'va-playbook-scorecard': ['Three clear jobs', 'A daily routine', 'A score each week', 'Hand-off templates']}
+_DICONS = ['<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/>', '<path d="M5 12l5 5 9-10"/>']
+
 def card_page(c, urls, snip, faq_html, shop_html):
     buy = urls[c["key"]]
     does = "".join(f"<li>{snip['CHECKSM']}<span>{esc(x)}</span></li>" for x in c["does"])
     inside = "".join(f"<li>{esc(x)}</li>" for x in c["inside"])
     name = esc(c["name"])
+    _ds = DOES_SHORT.get(c["slug"], [])
+    gets = "".join('<div class="gt"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#C99A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + _DICONS[k % 4] + '</svg><b>' + esc(t) + '</b></div>' for k, t in enumerate(_ds))
+    _fi = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C99A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>'
+    files = "".join('<span class="fchip">' + _fi + esc(re.sub(r"\s*\(.*?\)", "", x)) + '</span>' for x in c["inside"])
     _t = {"KPI": "KPI<br>Tracker", "LISTING": "Listing Exposure<br>Playbook", "LEAD": "Lead-for-Life<br>System", "GCI": "Commission &amp;<br>GCI Ledger", "VA": "VA Playbook<br>&amp; Scorecard"}[c["key"]]
     fan = (snip["FAN"].replace('aria-label="The AI Agent Deck: 5 cards plus 2 bonus cards"', 'aria-label="' + name + '"')
            .replace('<div class="t">The AI<br>Agent Deck</div>', '<div class="t" style="font-size:24px">' + _t + '</div>')
@@ -203,7 +211,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
     assert "$199" not in fan and "Agent Deck</div>" not in fan
     _v = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'video', c['slug'] + '.mp4'))
     vid = (f'<video controls playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg" style=\"display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730\"><source src="/assets/video/{c["slug"]}.mp4" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Sample data shown.</p>') if _v else ''
-    howvid = ('<video controls playsinline preload="none" poster="/assets/video/how-it-works.jpg?v=6" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/how-it-works.mp4?v=6" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch how it works. 27 seconds.</p>') if c["key"] == "KPI" else ""
+    howvid = ('<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=2" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=2" type="video/mp4"></video><p class="center fine" style="margin:0 0 28px">Watch how it works. 40 seconds.</p>') if c["key"] == "KPI" else ""
     _hv = (f'<video class="hv" playsinline preload="none" poster="/assets/video/{c["slug"]}.jpg"><source src="/assets/video/{c["slug"]}.mp4" type="video/mp4"></video>') if _v else ''
     heroart = ('<div class="art hvart">' + _hv + '<p class="fine" style="margin:8px 0 0;color:#aab4d0;text-align:center">Press play. Sample data shown.</p></div>') if _v else ('<div class="art">' + fan + '</div>')
     herophone = ('<div class="hvphone">' + _hv + '</div>') if _v else ''
@@ -232,11 +240,10 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="wrap">
 <div class="center"><div class="eyebrow">What it does</div><h2 class="h2">{name}</h2><p class="lead">{esc(c["short"])}</p></div>
 {vid}
-<p class="center" style="margin:0 0 28px"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
-<div class="cols2">
-<div class="tile"><h3>What you get from it</h3><ul class="ticks">{does}</ul></div>
-<details class="tile dl" open><summary><h3>What is in the download</h3></summary><ul class="plain">{inside}</ul></details><script>(function(){{if(window.matchMedia&&matchMedia("(max-width:640px)").matches){{var d=document.querySelector("details.dl");if(d)d.removeAttribute("open");}}}})();</script>
-</div>
+<div class="gts">{gets}</div>
+<p class="center" style="margin:30px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
+<div class="center" style="margin-top:44px"><div class="eyebrow">In the download</div></div>
+<div class="fchips">{files}</div>
 <p class="lead center" style="margin-top:32px"><b>Who it is for.</b> {esc(c["who"])}</p>
 </div>
 </section>
