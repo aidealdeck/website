@@ -214,8 +214,15 @@ def card_page(c, urls, snip, faq_html, shop_html):
     _ds = DOES_SHORT.get(c["slug"], [])
     gets = "".join('<div class="gt"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#C99A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + _DICONS[k % 4] + '</svg><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div>' for k, t in enumerate(_ds))
     _fi = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C99A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>'
-    _shot = {"kpi-tracker": "kpi", "commission-gci-ledger": "gci"}.get(c["slug"], "")
-    files = "".join('<button type="button" class="fchip" data-note="' + esc(_file_note(x)) + '"' + (' data-img="/assets/shots/' + _shot + '.png"' if (_shot and "example" in x.lower()) else '') + '>' + _fi + esc(re.sub(r"\s*\(.*?\)", "", x)) + '</button>' for x in c["inside"])
+    def _pk(x):
+        t = x.lower()
+        for a_, b_ in (("start here", "start"), ("example", "example"), ("workbook", "blank"), ("prompt", "prompt"), ("setup pack", "pack"), ("terms", "terms"), ("templates", "templates"), ("playbook", "playbook")):
+            if a_ in t: return b_
+        return ""
+    def _pv(x):
+        k = _pk(x); f = c["slug"] + "-" + k + ".jpg"
+        return ("/assets/shots/prev/" + f) if (k and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "shots", "prev", f))) else ""
+    files = "".join('<button type="button" class="fchip" data-note="' + esc(_file_note(x)) + '" data-img="' + _pv(x) + '">' + _fi + '<span>' + esc(re.sub(r"\s*\(.*?\)", "", x)) + '</span></button>' for x in c["inside"])
     _t = {"KPI": "KPI<br>Tracker", "LISTING": "Listing Exposure<br>Playbook", "LEAD": "Lead-for-Life<br>System", "GCI": "Commission &amp;<br>GCI Ledger", "VA": "VA Playbook<br>&amp; Scorecard"}[c["key"]]
     fan = (snip["FAN"].replace('aria-label="The AI Agent Deck: 5 cards plus 2 bonus cards"', 'aria-label="' + name + '"')
            .replace('<div class="t">The AI<br>Agent Deck</div>', '<div class="t" style="font-size:24px">' + _t + '</div>')
@@ -259,8 +266,8 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="center" style="margin-top:44px"><div class="eyebrow">In the download</div></div>
 <p class="center fine" style="margin:8px 0 0">Tap a file to see what it is.</p>
 <div class="fchips">{files}</div>
-<div class="fnote" id="fnote" hidden><b></b><p></p><img alt="" hidden></div>
-<script>(function(){{var box=document.getElementById("fnote");if(!box)return;var cur=null;document.querySelectorAll("button.fchip").forEach(function(b){{b.addEventListener("click",function(){{if(cur===b){{box.hidden=true;b.classList.remove("on");cur=null;return;}}if(cur)cur.classList.remove("on");cur=b;b.classList.add("on");box.querySelector("b").textContent=b.textContent;box.querySelector("p").textContent=b.getAttribute("data-note");var im=box.querySelector("img"),src=b.getAttribute("data-img");if(src){{im.src=src;im.alt="Example: "+b.textContent;im.hidden=false;}}else{{im.hidden=true;}}box.hidden=false;}});}});}})();</script>
+<dialog class="fprev" id="fprev" aria-labelledby="fprev-h"><form method="dialog"><button class="x" aria-label="Close">×</button></form><h3 id="fprev-h"></h3><p></p><div class="fpimg" role="img" aria-label="Preview"><span></span></div></dialog>
+<script>(function(){{var d=document.getElementById("fprev");if(!d||!d.showModal)return;var pic=d.querySelector(".fpimg");document.querySelectorAll("button.fchip").forEach(function(b){{b.addEventListener("click",function(){{d.querySelector("h3").textContent=b.textContent;d.querySelector("p").textContent=b.getAttribute("data-note");var src=b.getAttribute("data-img");if(src){{pic.style.backgroundImage="url("+src+")";pic.hidden=false;}}else{{pic.hidden=true;}}d.showModal();if(window.gtag)gtag("event","file_preview",{{file:b.textContent}});}});}});d.addEventListener("click",function(ev){{if(ev.target===d)d.close();}});["contextmenu","dragstart","copy"].forEach(function(n){{d.addEventListener(n,function(ev){{ev.preventDefault();}});}});}})();</script>
 <p class="lead center" style="margin-top:32px"><b>Who it is for.</b> {esc(c["who"])}</p>
 </div>
 </section>

@@ -774,3 +774,17 @@ button.fchip{cursor:pointer;font-family:inherit}button.fchip:hover,button.fchip.
 .fnote b{font:700 17px "Space Grotesk",sans-serif;color:var(--navy)}.fnote p{margin:6px 0 0;color:var(--muted)}
 .fnote img{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--rule)}
 .deck-mini{margin:8px 0 0;font-size:13px}.deck-mini a{color:var(--muted);text-decoration:underline}.sand .deck-mini a,.white .deck-mini a{color:var(--muted)}
+
+/* card pages: aligned file grid + protected preview pop-up */
+.fchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:16px auto 0}
+button.fchip{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border-radius:12px;text-align:left;line-height:1.25;font-size:15px}
+button.fchip svg{flex:none}
+@media (max-width:820px){.fchips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.fchips{grid-template-columns:1fr}}
+dialog.fprev{width:min(680px,94vw);border:0;border-radius:18px;padding:22px 22px 24px;background:#F6F4EE;color:var(--navy);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog.fprev::backdrop{background:rgba(14,23,48,.72)}
+dialog.fprev h3{margin:0 34px 4px 0;font-size:21px}dialog.fprev p{margin:0;color:var(--muted)}
+dialog.fprev .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--navy)}
+.fpimg{position:relative;margin-top:14px;width:100%;aspect-ratio:620/600;background:#fff center top/cover no-repeat;border-radius:12px;border:1px solid var(--rule);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.fpimg span{position:absolute;inset:0}
+@media print{dialog.fprev,.fpimg{display:none!important}}
