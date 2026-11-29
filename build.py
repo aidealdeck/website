@@ -338,7 +338,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     open(os.path.join(OUT, "CNAME"), "w").write("aidealdeck.com\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
-    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n# AI search and answer engines are welcome. See /llms.txt for a plain-text summary.\n" + "".join("User-agent: %s\nAllow: /\n\n" % b for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot")) + "Sitemap: https://aidealdeck.com/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\n\n# Ai search and answer engines are welcome. See /llms.txt for a plain-text summary.\n" + "".join("User-agent: %s\nAllow: /\n\n" % b for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot")) + "Sitemap: https://aidealdeck.com/sitemap.xml\n")
     prio = lambda p: "1.0" if p == "/" else ("0.3" if p in ("/terms/", "/privacy/") else "0.8")
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>https://aidealdeck.com{p}</loc><lastmod>{BUILD_DATE}</lastmod><priority>{prio(p)}</priority></url>\n" for p in sorted(sitemap)) + "</urlset>\n")
@@ -359,7 +359,7 @@ def main():
     open(os.path.join(OUT, "sarah-facts.json"), "w").write(_json.dumps({"facts": [{"q": q, "a": _re.sub(r"<[^>]+>", "", a_)} for q, a_, k, _c in faq_data.flat()]}))
     # IndexNow key file: lets Bing and other search engines accept our "this page changed" pings.
     open(os.path.join(OUT, "e935e37b8d26a045d5adb4feab17fc3d.txt"), "w").write("e935e37b8d26a045d5adb4feab17fc3d")
-    open(os.path.join(OUT, "llms.txt"), "w").write(extras.llms_txt(extras.CARDS, long_plain))
+    open(os.path.join(OUT, "llms.txt"), "w").write(re.sub(r"\bAI\b", "Ai", extras.llms_txt(extras.CARDS, long_plain)))
     print("built:", sorted(os.path.relpath(os.path.join(d, f), OUT) for d, _, fs in os.walk(OUT) for f in fs))
 
 if __name__ == "__main__":
