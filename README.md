@@ -72,3 +72,14 @@ Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regul
 - The old "Dec 1 price switch" scheduled task is switched OFF. A new switch for Dec 7 must search for "Dec 6" and "Dec 7", not "Nov 30" and "Dec 1". The `assets/video/dec1/` pictures are still the plain-price thumbnails to copy in.
 - Thumbnails were re-made with "through Dec 6"; every `.jpg?v=` is 21.
 - Pop-up on phones (760px and under): the pick-a-card game now waits 30 seconds or until the visitor scrolls past the first screen. Desktop is unchanged.
+
+## Dec 7 price switch: how to read the notes above (written Nov 29). This wins over everything above.
+- The switch now happens Dec 7, 2026 at 12:00 AM Central. Every instruction above that says "Dec 1" (as the day of the switch) means Dec 7.
+- In every search list above, read "Nov 30" as "Dec 6", "November 30" as "December 6", "Dec 1" as "Dec 7", "2026-11-30" as "2026-12-06". The site holds no "Nov 30" any more.
+- Sale wording to remove on Dec 7: "Black Friday", "through Dec 6", "Dec 6", "ends Dec 6", "It goes to $199 on Dec 7", "Goes to $49 on Dec 7", "From Dec 7", "starting Dec 7", the countdown (`Date.UTC(2026,11,7,6,0,0)` in `src/_foot.html` and `SALE_ENDS = "2026-12-06"` in `extras.py`).
+- The Cyber Monday switch in `src/_head.html` is already neutralised (`if(false)`); delete that script.
+- Thumbnails: copy `assets/video/dec1/*` over `assets/video/`, then set EVERY number after `.jpg?v=` in `src/`, `extras.py` and `build.py` to 30 (they are 21 now).
+- `src/unsubscribe.html` got one-tap reasons on Nov 29. It has no price: do not touch it.
+- Commit message must still start with "Dec 1: regular prices" (the Dec 20 and Feb 1 tasks look for it). Use: `Dec 1: regular prices $199 / $49 (switched Dec 7)`.
+- The email script (Apps Script, version 81) switches its own prices and sale lines by date; it was moved to Dec 6 / Dec 7 on Nov 29. Nothing to do there.
+- Ads on Dec 7: Meta 'BF 2026 — A Deck (landing page views)' ad set ends Dec 7 12:00 AM; its two ads say "Black Friday price ends Dec 6" and "$49 through Dec 6". Google Search and Pictures campaigns end Dec 6; the search ad says "Black Friday: $49 Thru Dec 6" and "through Dec 6. It goes to $199 on Dec 7."; the picture ad says "$49 through Dec 6." The Meta purchase campaign is off (Kyle, Nov 29). Meta audience is real estate job titles (Kyle, Nov 29): do not widen it.
