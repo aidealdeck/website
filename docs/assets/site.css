@@ -901,3 +901,41 @@ video.vbig{position:fixed!important;left:50%!important;top:50%!important;transfo
 .vph{max-width:100%}
 
 .hero-demo{margin:14px 0 0;font-weight:700}.hero-demo a{color:#E6C877;text-decoration:underline;text-underline-offset:3px}
+
+.pc.here{border-color:#E6C877;box-shadow:0 0 0 3px rgba(230,200,119,.45),0 14px 30px rgba(14,23,48,.25)}
+.pc-here{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#E6C877;color:#13203F;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.dcta-top{margin:14px 0 18px}
+@media (max-width:760px){.wlbox.buy{order:-1}}
+
+/* tips page: groups, 3 across, jump chips */
+.narrow.tipswide{max-width:1120px}
+.tipnav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:26px 0 8px}
+.tipnav a{padding:8px 14px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);font-weight:700;font-size:15px;text-decoration:none;background:#fff}
+.tipnav a:hover{background:var(--navy);color:#fff}
+.tipgroup{margin-top:34px;scroll-margin-top:90px}
+.tipgroup>summary{list-style:none;cursor:pointer;text-align:center}.tipgroup>summary::-webkit-details-marker{display:none}
+.tipgroup>summary h2{display:inline-block;font-size:28px;margin:0}
+.tipgroup>summary h2::after{content:"+";display:inline-block;margin-left:10px;color:var(--gold-dark);font-weight:700}
+.tipgroup[open]>summary h2::after{content:"\2212"}
+.tipgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:14px}
+.tipgrid .tip{flex:1 1 300px;max-width:356px;margin:0!important;display:flex;flex-direction:column;text-align:center}
+.tipgrid .tip .tiplock{margin-top:auto;align-self:center}
+@media (max-width:700px){.tipgrid .tip{max-width:none}.tipgroup>summary h2{font-size:24px}}
+
+/* guides: larger reading text */
+section>.narrow{font-size:18px;line-height:1.65}
+@media (max-width:700px){section>.narrow{font-size:17px}}
+.faqgroup{scroll-margin-top:90px}
+@media (max-width:700px){
+#ckbar:not([hidden]){display:flex!important;align-items:center;gap:6px;padding:6px 8px!important;font-size:11.5px!important;text-align:left!important;border-top-width:2px!important}
+#ckbar #ckmsg{flex:1;line-height:1.25}
+#ckbar button{padding:7px 10px!important;margin:0!important;font-size:12px!important;flex:none}
+#ckbar a{margin:0!important;font-size:11px;flex:none}
+}
+
+.bridge{margin:34px 0 0}.bridge a{display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:var(--navy);font-weight:800;font-size:17px;text-decoration:none}
+.bridge i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#E6C877;font-size:20px;line-height:40px;animation:bridgeb 1.6s ease-in-out infinite}
+@keyframes bridgeb{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.bridge i{animation:none}}
+@media (max-width:760px){.bridge{display:none}}
+.white .cmp:not(.us){background:#faf7ef}

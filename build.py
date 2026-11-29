@@ -118,7 +118,7 @@ def cardgrid_html():
           'else{a.setAttribute("href",a.dataset.h0);a.dataset.buy=a.dataset.b0;a.dataset.value="19";a.innerHTML=a.dataset.t0;a.classList.remove("deckd");}});});});})();</script>')
     return f'<div class="cards" id="cards">{cards}{deck}</div>{fine}'
 
-def shop_section():
+def shop_section(here=None):
     """Pick your cards, in the same navy robot-card style as the home page (lines 40-48 of src/index.html)."""
     src = open(os.path.join(ROOT, "src", "index.html")).read()
     i = src.index('<div class="pcgrid five">'); j = src.index('<p class="center fine" style="margin:22px 0 0">', i)
@@ -129,8 +129,20 @@ def shop_section():
         blk = blk.replace("{{" + k + "}}", v)
     fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Black Friday launch price</span> through Nov 30. '
             'From Dec 1: $49 a card, $199 for the Deck.</p>')
+    if here:
+        # card pages: lead with the Deck, then the single cards, with this page's card marked
+        k = blk.index('<p class="center wkplus" style="margin-top:40px">Or buy the whole Deck</p>')
+        grid, deck = blk[:k], blk[k:].replace('<p class="center wkplus" style="margin-top:40px">Or buy the whole Deck</p>', '')
+        parts = grid.split('<div class="pc">')
+        parts = [parts[0]] + [('<div class="pc here"><span class="pc-here">You are here</span>' if ('href="/cards/' + here + '/"') in p_ else '<div class="pc">') + p_ for p_ in parts[1:]]
+        grid = "".join(parts)
+        assert grid.count('pc here') == 1, here
+        return ('<section id="shop" class="white"><div class="wrap"><div class="center"><div class="eyebrow" style="color:var(--gold-dark)">Build your Deck</div>'
+                '<h2 class="h2">Get all 7 cards, or add one at a time</h2></div>'
+                '<p class="center wkplus" style="margin-top:30px">Best value: the whole Deck</p>' + deck +
+                '<p class="center wkplus" style="margin-top:40px">Or buy one card</p>' + grid + fine + '</div></section>')
     return ('<section id="shop" class="white"><div class="wrap"><div class="center"><div class="eyebrow" style="color:var(--gold-dark)">Build your Deck</div>'
-            '<h2 class="h2">Pick your cards</h2><p class="lead">Start with one card, or get all five plus both bonus cards.</p></div>'
+            '<h2 class="h2">Pick your cards</h2><p class="lead">Start with one card, or get all 7 in the Deck.</p></div>'
             '<p class="center wkplus" style="margin-top:34px">Buy one card</p>' + blk + fine + '</div></section>')
 
 UPSELL = '''
@@ -272,7 +284,7 @@ def main():
                 "topbtn": "<a class=\"btn sm\" href=\"{{DECK}}\" data-buy=\"The AI Agent Deck\" data-value=\"49\">Build your Deck</a>",
                 "pixel": "fbq('track','ViewContent',{content_name:'" + c["name"].replace("&", "and") + "',value:19,currency:'USD'});",
                 "ld": [extras.card_ld(c, extras.SITE + f"/cards/{c['slug']}/"), extras.faq_ld(plain_faq)]}
-        pages.append((meta, extras.card_page(c, URLS, SNIP, faq_html(), '<div class="nophone">' + shop_section() + '</div>')))
+        pages.append((meta, extras.card_page(c, URLS, SNIP, faq_html(), '<div class="nophone">' + shop_section(here=c["slug"]) + '</div>')))
     long_plain = [(q, re.sub(r"<[^>]+>", "", a)) for q, a, k, c in faq_data.flat()]
     pages.append(({"out": "faq/index.html", "path": "/faq/", "title": "Questions and answers | AiDealDeck",
                    "desc": "Straight answers about AiDealDeck: what the cards do, what you need, setup, price, refunds, privacy and what they do not do.",

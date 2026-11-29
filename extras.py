@@ -247,25 +247,26 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="cta-row">
 <a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a>
 {demo}
-<p class="howbuy-line">A digital download, sent to your email. Claude helps you set it up.</p>
-<div class="meta"><span data-sale>Black Friday launch price</span> through Nov 30.<br>Goes to $49 on Dec 1. Emailed instantly.</div>
+<p class="howbuy-line">Digital download. Claude helps you set it up.</p>
+<div class="meta"><span data-sale>Black Friday launch price</span> through Nov 30. Then $49.</div>
 </div>
-<p class="alt-buy">Want all five cards plus two bonus cards? <a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Get the full Deck for <s>$199</s> $49</a></p>
+<p class="alt-buy">Want all 7 cards? <a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Build your Deck for <s>$199</s> $49</a></p>
 </div>
 {heroart}
 </div>
 </section>
 
-<section>
+<section style="padding-top:44px">
 <div class="wrap">
-<div class="center"><div class="eyebrow">What it does</div><h2 class="h2">{name}</h2><p class="lead">{esc(c["short"])}</p></div>
+<div class="center"><div class="eyebrow">What it does</div><h2 class="h2">{name}</h2></div>
 {vid}
 <div class="gts">{gets}</div>
 <p class="center" style="margin:30px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
 <p class="center deck-mini"><a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Or get all 7 cards in the Deck: <s>$199</s> $49</a></p>
 <div class="center" style="margin-top:44px"><div class="eyebrow">In the download</div></div>
 <div class="fchips">{files}</div>
-<p class="lead center" style="margin-top:32px"><b>Who it is for.</b> {esc(c["who"])}</p>
+<p class="lead center" style="margin-top:32px">{esc(c["short"])}</p>
+<p class="lead center" style="margin-top:14px"><b>Who it is for.</b> {esc(c["who"])}</p>
 </div>
 </section>
 
@@ -318,9 +319,14 @@ def llms_txt(cards, faq):
 def faq_page(groups):
     import re as _re
     blocks = []
+    nav = []
+    deck_btn = '<p class="center" style="margin:18px 0 0"><a class="btn sm" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>'
     for cat, items in groups:
+        gid = "q-" + _re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
+        nav.append(f'<a href="#{gid}">{esc(cat)}</a>')
         rows = "".join(f'<details data-k="{esc(k)}"><summary>{esc(q)}</summary><p>{a}</p></details>' for q, a, k in items)
-        blocks.append(f'<div class="faqgroup"><h2 class="h3">{esc(cat)}</h2><div class="faq">{rows}</div></div>')
+        blocks.append(f'<div class="faqgroup" id="{gid}"><h2 class="h3">{esc(cat)}</h2><div class="faq">{rows}</div>{deck_btn}</div>')
+    nav = '<nav class="tipnav" aria-label="Jump to a group" style="margin-top:0">' + "".join(nav) + '</nav>' 
     return f'''<section class="hero" style="padding-bottom:56px">
 <div class="wrap" style="display:block;max-width:820px;text-align:center"><div class="copy" style="max-width:none">
 <span class="pill">Answers</span>
@@ -331,6 +337,7 @@ def faq_page(groups):
 </section>
 <section>
 <div class="narrow">
+{nav}
 <div id="faqmiss" class="faqmiss" hidden><b>We do not have that one yet.</b> We have noted your question and will add an answer. For an answer now, call <a href="tel:{PHONE_TEL}" data-lead="call">{PHONE_DISPLAY}</a> or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a>.</div>
 {"".join(blocks)}
 </div>
