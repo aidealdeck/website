@@ -978,3 +978,6 @@ section>.narrow{font-size:18px;line-height:1.65}
 #demo .drow{font-size:17px;padding-top:9px;padding-bottom:9px}#demo .dp table{font-size:15px}
 #demo .dnote{font-size:14.5px;color:#c6d0ea;text-align:center;max-width:70ch;margin-left:auto;margin-right:auto}
 #demo .dcta{margin-top:22px}
+#buy:has(> .suggest)::before{display:none!important}
+#buy .suggest.dark{margin:0 auto 40px}.goldline{width:64px;height:3px;border-radius:3px;background:var(--gold);margin:0 auto 44px;opacity:.9}
+@media (max-width:640px){.goldline{display:none}}
