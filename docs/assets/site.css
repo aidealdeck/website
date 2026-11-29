@@ -773,3 +773,4 @@ button.fchip{cursor:pointer;font-family:inherit}button.fchip:hover,button.fchip.
 .fnote{max-width:640px;margin:16px auto 0;padding:16px 18px;border-radius:14px;background:#fff;border:2px solid var(--gold);text-align:left}
 .fnote b{font:700 17px "Space Grotesk",sans-serif;color:var(--navy)}.fnote p{margin:6px 0 0;color:var(--muted)}
 .fnote img{display:block;width:100%;height:auto;margin-top:12px;border-radius:10px;border:1px solid var(--rule)}
+.deck-mini{margin:8px 0 0;font-size:13px}.deck-mini a{color:var(--muted);text-decoration:underline}.sand .deck-mini a,.white .deck-mini a{color:var(--muted)}

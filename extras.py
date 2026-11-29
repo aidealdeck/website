@@ -255,6 +255,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 {vid}
 <div class="gts">{gets}</div>
 <p class="center" style="margin:30px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
+<p class="center deck-mini"><a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Or get all five cards in the Deck: <s>$199</s> $49</a></p>
 <div class="center" style="margin-top:44px"><div class="eyebrow">In the download</div></div>
 <p class="center fine" style="margin:8px 0 0">Tap a file to see what it is.</p>
 <div class="fchips">{files}</div>
@@ -274,6 +275,7 @@ def card_page(c, urls, snip, faq_html, shop_html):
 <div class="step"><div class="n">3</div><div><b>Pick your view</b><span>A live dashboard inside Claude that Claude helps you build, or the spreadsheet on its own. You choose.</span></div></div>
 </div>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="{buy}" data-buy="{name}" data-value="19">Get this card: <s class="strike sm">$49</s> $19 {snip["ARROW"]}</a></p>
+<p class="center deck-mini"><a href="{urls["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Or get all five cards in the Deck: <s>$199</s> $49</a></p>
 <p class="center fine" style="margin-top:16px">Needs the Claude app and a paid Claude plan, sold by Anthropic. <a href="/demo/">Try the live demo</a>.</p>
 </div>
 </section>
