@@ -26,6 +26,7 @@
 .dlb{margin-top:14px;display:flex;flex-direction:column;gap:14px}.dlb-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.dlb-top b{font-size:17px;color:#fff}.dlb-top em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#3a2f12;color:#E6C877}.dlb-r.ok .dlb-top em{background:#133a27;color:#6fd39b}.dlb-bar{height:10px;border-radius:99px;background:#0b1226;margin-top:7px;overflow:hidden}.dlb-bar i{display:block;height:100%;border-radius:99px;background:#D4AF5A;transition:width .3s}.dlb-r.ok .dlb-bar i{background:#2e9e62}.dlb-r small{display:block;margin-top:5px;font-size:13.5px;color:#8fa0c8}
 .dlb-t{display:block;margin-top:20px;padding-top:16px;border-top:1px solid #26366a;text-align:center;font-size:15px;color:#c6d0ea}.dlb-t b{color:#D4AF5A;font-size:18px}.dlb-t input{display:block;width:100%;margin-top:8px;accent-color:#D4AF5A}
 .dlb-how{margin-top:12px;text-align:center;font-size:14px;color:#8fa0c8}.dlb-how summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.dlb-how p{margin:8px 0 0;line-height:1.5}
+#d-fun button.drow.sel{background:#1a2a55;outline:2px solid #D4AF5A}.dwhat em{display:block;font-style:normal;font-size:14px;color:#c6d0ea;margin-top:2px}.dwhat.tip{border:2px solid #D4AF5A;text-align:center}.dwhat.tip span{color:#F1DDA4;font-weight:600;font-size:14.5px;line-height:1.4;margin-top:8px}.dwhat u{display:block;text-decoration:none;font-size:12.5px;color:#8fa0c8;margin-top:8px}
 .drow{display:grid;grid-template-columns:minmax(110px,150px) 1fr 84px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .drow span{color:#c6d0ea}.drow i{height:20px;border-radius:5px;background:#D4AF5A;transition:width .35s;min-width:2px}.drow b{text-align:right;font-variant-numeric:tabular-nums}
 button.drow{width:100%;background:none;border:0;color:inherit;font:inherit;padding:6px 8px;margin:2px -8px;border-radius:8px;cursor:pointer;text-align:left}
@@ -65,7 +66,7 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 <div class="dstep"><i>4</i><b>Dig into the detail</b><span>Tap a lead source to see what happens without it.</span></div>
 <div class="dg">
 <div class="dp"><h3>Drop a lead source</h3><div class="hint">Tap one to see what happens without it.</div><div id="d-src"></div><div id="d-what" class="dwhat" aria-live="polite"></div></div>
-<div class="dp"><h3>Your funnel this year</h3><div class="hint">Where deals drop out, lead to closed.</div><div id="d-fun"></div><div id="d-leak" class="dwhat bad" aria-live="polite"></div></div>
+<div class="dp"><h3>Your funnel this year</h3><div class="hint">Tap a step to see the breakdown.</div><div id="d-fun"></div><div id="d-leak" class="dwhat bad" aria-live="polite"></div></div>
 <div class="dp"><h3>Team leaderboard this week</h3><div class="hint">Who is on pace? Drag the target to see. Sample names.</div>
 <div id="d-lb" class="dlb"></div>
 <label class="dlb-t">Weekly target: <b id="o-pt"></b> points<input id="i-pt" type="range" min="20" max="150" step="2" value="56" aria-label="Weekly points target"></label>
@@ -85,7 +86,7 @@ var S=[["Zillow",10800,45,21,16,9,5,65510],["Sign calls",0,15,7,6,4,3,34580],["W
 var on=S.map(function(){return true}); var $=function(i){return document.getElementById(i)};
 var usd=function(n){return (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US')};
 var src=$('d-src'); S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='drow';b.setAttribute('aria-pressed','true');b.innerHTML='<span></span><i></i><b></b>';b.firstChild.textContent=s[0];b.addEventListener('click',function(){var tr=document.getElementById('dtry');if(tr)tr.remove();on[i]=!on[i];b.classList.toggle('off',!on[i]);b.setAttribute('aria-pressed',on[i]?'true':'false');draw();});src.appendChild(b);});
-var F=["Leads","Appointments set","Appointments held","Signed","Closed"]; var fun=$('d-fun'); F.forEach(function(n){var d=document.createElement('div');d.className='drow';d.innerHTML='<span></span><i></i><b></b>';d.firstChild.textContent=n;fun.appendChild(d);});
+var F=["Leads","Appointments set","Appointments held","Signed","Closed"]; var fun=$('d-fun'); var fsel=-1;F.forEach(function(n,ix){var d=document.createElement('button');d.type='button';d.className='drow';d.innerHTML='<span></span><i></i><b></b>';d.firstChild.textContent=n;d.addEventListener('click',function(){fsel=(fsel===ix?-1:ix);draw();if(window.gtag)gtag('event','demo_funnel',{content_type:'demo',content_id:n});});fun.appendChild(d);});
 function draw(){
   var goal=+$('i-goal').value, avg=+$('i-avg').value, wk=+$('i-wk').value;
   $('o-goal').textContent=usd(goal); $('o-avg').textContent=usd(avg); $('o-wk').textContent=wk;
@@ -105,7 +106,11 @@ function draw(){
   var act=S.filter(function(s,i){return on[i]});var best=act.slice().sort(function(x,y){return y[7]-x[7]})[0];
   $('n-best').textContent=best?best[0]:'None switched on';$('n-best2').textContent=best?usd(best[7])+' closed'+(best[1]?' on '+usd(best[1])+' spent':', no ad spend'):'';
   var li=0,lr=-1;for(var q=0;q<4;q++){var dr=fv[q]?1-fv[q+1]/fv[q]:0;if(dr>lr){lr=dr;li=q;}}
-  $('d-leak').innerHTML=fv[0]?'<small>Biggest drop</small><b>'+F[li]+' \u2192 '+F[li+1]+'</b><span>'+Math.round(lr*100)+'% drop out here. Fix this step first.</span>':'<b>Switch a source back on.</b>';
+  [].forEach.call(fun.children,function(x,i){x.classList.toggle('sel',i===fsel);});
+  var TIP=['Ask Claude which lead source sends people who never book.','Most leads are lost before the first appointment. Call new leads fast and follow up more than once.','Send a reminder the day before and again that morning.','Ask Claude what the appointments that did not sign had in common.','Log why each deal fell through: financing, inspection or cold feet.'];
+  var L=$('d-leak');if(!fv[0]){L.className='dwhat bad';L.innerHTML='<b>Switch a source back on.</b>';}
+  else if(fsel<0){L.className='dwhat bad';L.innerHTML='<small>Biggest drop</small><b>'+F[li]+' \u2192 '+F[li+1]+'</b><span>'+Math.round(lr*100)+'% drop out here. Tap any step for a breakdown.</span>';}
+  else{var cur=fv[fsel],pv=fsel?fv[fsel-1]:0;L.className='dwhat tip';L.innerHTML='<small>'+F[fsel]+'</small><b>'+(fsel?cur+' of '+pv+' made it ('+(pv?Math.round(cur/pv*100):0)+'%)':cur+' leads came in')+'</b>'+(fsel?'<em>'+(pv-cur)+' dropped out at this step</em>':'<em>'+(best?best[0]+' sent the most GCI':'')+'</em>')+'<span>Sample tip: '+TIP[fsel]+'</span><u>With the card, you ask Claude about your own numbers.</u>';}
   $('n-leak').textContent=fv[0]?F[li]+' \u2192 '+F[li+1]:'\u2014';$('n-leak2').textContent=fv[0]?Math.round(lr*100)+'% drop out at this step':'';
   var paid=act.filter(function(s){return s[1]>0}).sort(function(x,y){return x[7]/x[1]-y[7]/y[1]})[0];
   $('n-waste').textContent=paid?paid[0]:'No paid sources on';$('n-waste2').textContent=paid?usd(paid[1])+' spent, '+usd(paid[7])+' closed':''; [].forEach.call(fun.children,function(d,i){d.children[1].style.width=(fv[0]?fv[i]/fv[0]*100:0)+'%';d.children[2].textContent=fv[i];});
