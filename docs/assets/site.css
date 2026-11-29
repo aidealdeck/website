@@ -788,3 +788,4 @@ dialog.fprev .x{position:absolute;right:12px;top:10px;border:0;background:none;f
 .fpimg{position:relative;margin-top:14px;width:100%;aspect-ratio:620/600;background:#fff center top/cover no-repeat;border-radius:12px;border:1px solid var(--rule);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 .fpimg span{position:absolute;inset:0}
 @media print{dialog.fprev,.fpimg{display:none!important}}
+.pk-card{cursor:pointer}.pk-card:hover{transform:translateY(-6px)}.pk-row.done .pk-card{cursor:default;transform:none}
