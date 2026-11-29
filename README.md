@@ -35,3 +35,11 @@ Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regul
 - Dec 1: every video thumbnail in `assets/video/*.jpg` is a designed poster with the price on it ("Get this card: $49 $19", "Build your Deck: $199 $49", "Black Friday price through Nov 30"). Sources: /home/claude/video/poster/p_<name>.html. Re-render all with the new prices and bump ?v= on the poster links.
 
 - Dec 4: the pick-a-card codes WIN10H6RZ2, WIN15T4KP7, WIN20M8XQ3 and the survey code THANKSB7Q4 end on Gumroad on Dec 4. Renew them (or make new ones and update PICK_CODES and the THANKS code in the Apps Script) before then. WIN5P7KD2 (5%) has no end date. The chat box has a "Build your Deck: $199 $49" button (extras.py chat()) that needs the Dec 1 price.
+
+### Added Nov 28 evening (read this on Dec 1)
+- **Video thumbnails have the sale price drawn into the picture.** Ready-made Dec 1 versions ($199 / $49, no sale line) are in `assets/video/dec1/`. On Dec 1: copy every file in `assets/video/dec1/` over the file of the same name in `assets/video/`, then change every `?v=9` and `?v=1` after a `.jpg` in `src/`, `extras.py` and `build.py` to `?v=12` so browsers reload them. Sources are in `_src/posters/` (1280x720 HTML pages).
+- **Second countdown script** in `src/_foot.html` (the one that builds `#dealbar` and `.mcd`, right after the `data-left` script). It removes itself after midnight, but delete it with the first one. CSS for `#dealbar` and `.mcd` in `assets/site.css` can stay.
+- **New pages and sections with prices:** `src/go.html` (short ad page), `src/team.html`, `src/tips.html`, `src/about.html`, the three-column compare (`id="scratch"`) on `src/index.html` and `src/howto-index.html`, the demo (`src/demo.html`, two buy rows), `shop_section()` and `VIDEO2` in `build.py`, the chat row `.chatcta` and the mobile bar `Build your Deck: $49` in `extras.py`.
+- **Deck buttons now read** `Build your Deck: <s class="strike sm">$199</s> $49` (or just `Build your Deck` next to a big price). On Dec 1 they become `Build your Deck: $199`.
+- **"7 cards"** is the count everywhere (5 worker cards + 2 bonus cards). Keep it.
+- Do not bring back: "Click. Pay. Card lands in your email", any setup time, "closings booked", the file-preview pop-up.
