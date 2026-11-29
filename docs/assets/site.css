@@ -845,3 +845,39 @@ a.oc-w,a.oc-m{cursor:pointer}a.oc-w:hover,a.oc-m:hover{transform:translateY(-4px
 .fchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:16px auto 0}
 span.fchip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--rule);font-size:15px;font-weight:600;color:var(--navy);cursor:default}
 span.fchip svg{flex:none}
+
+/* ===== Mobile clean-up, Nov 28 evening ===== */
+@media (max-width:900px){
+.hero .art.hvart{display:none!important}
+.hero .copy{text-align:center}
+.hero .copy .sub{margin-left:auto;margin-right:auto}
+.hero .cta-row{justify-content:center;flex-direction:column;gap:10px}
+.hero .wins{justify-content:center}
+.hero .linkme{text-align:center}.hero .linkme>div{justify-content:center}
+.hero .inbox-l{display:inline-block;text-align:left;max-width:340px}
+.hero .inbox-l .inbox-h{text-align:center}
+.hero .inbox-l>a,.hero .inbox-l>p:last-child{display:block;text-align:center}
+.hvphone{margin:20px auto 4px;max-width:520px}
+.leadband .wrap{text-align:center;justify-content:center}.leadband .lead{margin-left:auto!important;margin-right:auto}
+.lb-side{text-align:center}
+}
+@media (max-width:760px){
+.strip .wrap>div,.strip .wrap span{white-space:normal}
+.strip .wrap{gap:14px 10px;font-size:13.5px}
+.m-hide{display:none!important}
+#levels{display:none}
+.bas .ba{text-align:center}.bas .ba svg{margin-left:auto;margin-right:auto;display:block}
+.lgrid:not(.lvg) .lcard small{display:none}
+.lgrid:not(.lvg){gap:10px}.lgrid:not(.lvg) .lcard{padding:14px 16px}
+.lgrid.lvg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lgrid.lvg .lvid a{font-size:13px}
+.cmpgrid .cmp:not(.us) .cmp-r:nth-of-type(n+3){display:none}
+.cmpgrid .cmp:not(.us){padding:16px 16px;gap:8px}.cmpgrid .cmp:not(.us) h3{font-size:20px}
+.grow3.day4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;gap:10px}.day4 .g3{padding:14px 10px}.day4 .g3 p{font-size:13.5px}
+}
+@media (max-width:900px){.hero .linkme .fine{text-align:center}}
+
+@media (max-width:900px){.leadband .cta-row{justify-content:center}}
+@media (max-width:760px){
+.grow3.day4{grid-template-columns:minmax(0,1fr)!important;max-width:360px!important}.day4 .g3{display:grid;grid-template-columns:38px 1fr;column-gap:12px;text-align:left;align-items:center;padding:12px 14px!important}.day4 .g3 span{grid-row:1/3}.day4 .g3 b{margin:0;font-size:17px}.day4 .g3 p{margin:0}
+.gts{gap:10px}.gts>*{flex:1 1 calc(50% - 10px);max-width:calc(50% - 5px);padding:14px 10px!important}
+}

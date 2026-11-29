@@ -133,7 +133,7 @@ def kpiband(kpi_url, deck_url):
 <div class="wrap">
 <div class="lb-main">
 <div class="eyebrow gold">Pick one</div>
-<h2 class="h2">One card, or all five.</h2>
+<h2 class="h2">One card, or all 7.</h2>
 <p class="lead" style="margin-left:0">The link is emailed to you right after checkout.</p>
 <div class="cta-row" style="margin-top:22px"><a class="btn" href="{kpi_url}" data-buy="Real Estate KPI Tracker" data-value="19">KPI Tracker: <s class="strike sm">$49</s> $19</a>
 <a class="btn" href="{deck_url}" data-buy="The AI Agent Deck" data-value="49" style="background:transparent;color:#fff;border:2px solid var(--gold)">Full Deck: <s class="strike sm">$199</s> $49</a></div>
