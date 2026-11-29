@@ -987,3 +987,8 @@ section>.narrow{font-size:18px;line-height:1.65}
 /* never leave one word alone on a line */
 p,li,dd,td,small,summary,label,figcaption,blockquote,.hint,.dnote,.dstep span,.ox p,.g3 p,.pc small,.lv p,.ba p{text-wrap:pretty}
 .dwhat,.dwhat *,.dins b,.dins span,.dlb-how p,.dlb-t,#demo .hint,#demo .dnote,#demo .sub,.dstep,.cmp-r b,.cmp-sub,.fchip span,.oc-seat small,.tm-sub,#dealbar span,.mcd,.bridge span,.suggest b,.suggest span,.tipgrid .tip h3,.tipgrid .tip p{text-wrap:balance}
+
+/* Nov 28 night: logo in the footer and at the top of every pop-up */
+footer .fbrand{display:inline-flex;align-items:center;gap:10px;font:700 22px/1 "Space Grotesk",system-ui,sans-serif;color:#fff;text-decoration:none;margin-bottom:14px}
+footer .fbrand svg{width:38px;height:38px}
+dialog[open]::before{content:"";display:block;height:36px;margin:0 auto 12px;background:url(/assets/favicon.svg) center/contain no-repeat}
