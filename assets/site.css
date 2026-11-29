@@ -889,3 +889,6 @@ span.fchip svg{flex:none}
 .tm-axis{font-size:12.5px;font-weight:800;letter-spacing:.16em;fill:#8FA0C8}.tm-zone{font-size:11.5px;font-weight:800;letter-spacing:.16em;fill:#E6C877}
 .tm-name{font-size:19px;font-weight:800;fill:#C8D1EA}.tm-sub{font-size:15px;font-weight:600;fill:#8FA0C8}
 .tm-name.tm-us{fill:#fff;font-size:24px}.tm-sub.tm-us{fill:#F1DDA4}
+
+.tmchart .tm-m{display:none}
+@media (max-width:560px){.tmchart .tm-d{display:none}.tmchart .tm-m{display:block}.tmchart{max-width:360px}.tm-m .tm-name.tm-us{font-size:22px}}
