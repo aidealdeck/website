@@ -1088,3 +1088,16 @@ ol.howbuy{list-style:none;padding:0;text-align:center}ol.howbuy li{text-align:ce
 @media (max-width:760px){#buy{padding-top:34px!important}#buy>.suggest{margin-top:0!important;margin-bottom:22px}}
 .faq summary{display:flex;justify-content:space-between;align-items:center;gap:14px}.faq summary::after{float:none;flex:none}
 .faq h2.h3,#faq h2.h3{text-align:center}
+
+/* Kyle, Nov 28 night: phone fixes from his screenshots */
+@media (max-width:560px){
+#demo .dt{padding:14px 8px!important}#demo .dt .v{font-size:clamp(22px,7.2vw,30px)!important;white-space:nowrap}#demo .dt .l{font-size:11px!important;letter-spacing:.06em}#demo .dt .n{font-size:13px!important}
+.fsteps{grid-template-columns:1fr 1fr!important;max-width:none!important;gap:8px!important;width:100%}
+.fsteps a{font-size:13px!important;padding:7px 8px 7px 7px!important;gap:7px!important;white-space:nowrap;justify-content:flex-start}
+.fsteps i{width:22px!important;height:22px!important;font-size:12px!important;line-height:22px!important;flex:none}
+.tipnav{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+.tipnav a{text-align:center;font-size:13.5px!important;padding:10px 6px!important;border-radius:12px!important;display:flex;align-items:center;justify-content:center;min-height:44px;line-height:1.2;text-wrap:balance}
+.tipnav a:last-child:nth-child(odd){grid-column:1/-1}
+.chatbox{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;max-width:none!important;height:min(540px,calc(100dvh - 70px))!important;max-height:none!important}
+}
+p.center>a:not(.btn),p.fine>a:not(.btn),.fine a:not(.btn),.lead a:not(.btn){white-space:nowrap}
