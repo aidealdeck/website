@@ -118,6 +118,7 @@ window.addEventListener('pagehide',flush);
 .dp{background:#13203F;border:1px solid #26366a;border-radius:14px;padding:16px 20px;min-width:0}
 .dp h3{margin:0 0 4px;font-family:'Space Grotesk',sans-serif;font-size:18px;color:#fff}
 .dp .hint{font-size:13px;color:#8fa0c8;margin-bottom:10px}
+.dwhat{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b1226;border:1px dashed #3a4a78;text-align:center;font-size:15px;color:#c6d0ea}.dwhat small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8fa0c8}.dwhat b{display:block;font:700 18px/1.3 "Space Grotesk",sans-serif;color:#fff}.dwhat>b:only-of-type,.dwhat b:first-child{display:inline}.dwhat span{display:block;margin-top:4px;font-weight:700}.dwhat.good{border:2px solid #2e9e62}.dwhat.good span{color:#6fd39b}.dwhat.bad{border:2px solid #D4AF5A}.dwhat.bad span{color:#E6C877}
 .drow{display:grid;grid-template-columns:minmax(110px,150px) 1fr 84px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .drow span{color:#c6d0ea}.drow i{height:20px;border-radius:5px;background:#D4AF5A;transition:width .35s;min-width:2px}.drow b{text-align:right;font-variant-numeric:tabular-nums}
 button.drow{width:100%;background:none;border:0;color:inherit;font:inherit;padding:6px 8px;margin:2px -8px;border-radius:8px;cursor:pointer;text-align:left}
@@ -154,9 +155,9 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 <div><small>Your biggest leak</small><b id="n-leak"></b><span id="n-leak2"></span></div>
 <div><small>Check this spend</small><b id="n-waste"></b><span id="n-waste2"></span></div>
 </div>
-<div class="dstep"><i>4</i><b>Dig into the detail</b><span>Tap a lead source to switch it off.</span></div>
+<div class="dstep"><i>4</i><b>Dig into the detail</b><span>Tap a lead source to see what happens without it.</span></div>
 <div class="dg">
-<div class="dp"><h3>GCI by lead source</h3><div class="hint">Tap a source to switch it off.</div><div id="d-src"></div></div>
+<div class="dp"><h3>What if you dropped a lead source?</h3><div class="hint">Tap one to drop it. Tap again to bring it back.</div><div id="d-src"></div><div id="d-what" class="dwhat" aria-live="polite"></div></div>
 <div class="dp"><h3>Your funnel this year</h3><div class="hint">Where deals drop out, lead to closed.</div><div id="d-fun"></div></div>
 <div class="dp"><h3>Team leaderboard this week</h3><div class="hint">Points for the work that leads to closings. You set the points and the weekly target. Sample names.</div>
 <div style="overflow-x:auto;max-width:100%"><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;table-layout:auto"><thead><tr style="text-align:left;opacity:.75"><th style="padding:6px 3px">Person</th><th style="padding:6px 3px;text-align:right">Talks</th><th style="padding:6px 3px;text-align:right">Set</th><th style="padding:6px 3px;text-align:right">Held</th><th style="padding:6px 3px;text-align:right">Pts</th><th style="padding:6px 3px;text-align:right">Goal</th><th style="padding:6px 3px">Pace</th></tr></thead>
@@ -176,7 +177,7 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 var S=[["Zillow",10800,45,21,16,9,5,65510],["Sign calls",0,15,7,6,4,3,34580],["Website",1800,20,7,4,3,3,33960],["Sphere & referrals",0,25,13,9,4,3,33350],["Realtor.com",4800,30,6,4,1,1,11000],["Open houses",600,15,4,3,0,0,0]];
 var on=S.map(function(){return true}); var $=function(i){return document.getElementById(i)};
 var usd=function(n){return (n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US')};
-var src=$('d-src'); S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='drow';b.setAttribute('aria-pressed','true');b.innerHTML='<span></span><i></i><b></b>';b.firstChild.textContent=s[0];b.addEventListener('click',function(){var tr=document.getElementById('dtry');if(tr)tr.remove();on[i]=!on[i];b.classList.toggle('off',!on[i]);b.setAttribute('aria-pressed',on[i]?'true':'false');draw();});src.appendChild(b);});(function(){var h=src.parentNode.querySelector('h3');if(h){var t=document.createElement('span');t.id='dtry';t.className='dtry';t.textContent='Try it: tap one';h.appendChild(t);}})();
+var src=$('d-src'); S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='drow';b.setAttribute('aria-pressed','true');b.innerHTML='<span></span><i></i><b></b>';b.firstChild.textContent=s[0];b.addEventListener('click',function(){var tr=document.getElementById('dtry');if(tr)tr.remove();on[i]=!on[i];b.classList.toggle('off',!on[i]);b.setAttribute('aria-pressed',on[i]?'true':'false');draw();});src.appendChild(b);});(function(){var h=src.parentNode.querySelector('h3');if(h){var t=document.createElement('span');t.id='dtry';t.className='dtry';t.textContent='Tap one';h.appendChild(t);}})();
 var F=["Leads","Appointments set","Appointments held","Signed","Closed"]; var fun=$('d-fun'); F.forEach(function(n){var d=document.createElement('div');d.className='drow';d.innerHTML='<span></span><i></i><b></b>';d.firstChild.textContent=n;fun.appendChild(d);});
 function draw(){
   var goal=+$('i-goal').value, avg=+$('i-avg').value, wk=+$('i-wk').value;
@@ -190,6 +191,9 @@ function draw(){
   $('k-cpc').textContent=closed?usd(t[0]/closed):'—'; $('k-spend').textContent=usd(t[0])+' spent on leads';
   var mx=Math.max.apply(null,S.map(function(s){return s[7]}));
   [].forEach.call(src.children,function(b,i){b.children[1].style.width=(S[i][7]/mx*100)+'%';b.children[2].textContent=usd(S[i][7]);});
+  var offs=S.filter(function(s,i){return !on[i]}),ws=0,wg=0,wc=0;offs.forEach(function(s){ws+=s[1];wg+=s[7];wc+=s[6];});
+  var W=$('d-what');if(!offs.length){W.className='dwhat';W.innerHTML='Nothing dropped yet. <b>Try Open houses.</b>';}
+  else{var nm=offs.length===1?offs[0][0]:offs.length+' sources';var good=wg<=ws;W.className='dwhat '+(good?'good':'bad');W.innerHTML='<small>Without '+nm+'</small><b>'+(ws?'You save '+usd(ws)+' in spend':'You save $0 in spend')+'</b><b>You lose '+usd(wg)+' in closed GCI</b><span>'+(wg===0?'Nothing lost. Worth a hard look.':good?'It cost more than it closed.':wc+' fewer closings. Probably keep it.')+'</span>';}
   var fv=[t[1],t[2],t[3],t[4],t[5]];
   var act=S.filter(function(s,i){return on[i]});var best=act.slice().sort(function(x,y){return y[7]-x[7]})[0];
   $('n-best').textContent=best?best[0]:'None switched on';$('n-best2').textContent=best?usd(best[7])+' closed'+(best[1]?' on '+usd(best[1])+' spent':', no ad spend'):'';
