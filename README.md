@@ -33,3 +33,5 @@ Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regul
 - Dec 1: `assets/video/start-to-finish-poster.jpg` (home hero video thumbnail) shows "$199 $49" and "Black Friday price through Nov 30". Re-render from /home/claude/video/poster/poster.html with the new price.
 
 - Dec 1: every video thumbnail in `assets/video/*.jpg` is a designed poster with the price on it ("Get this card: $49 $19", "Build your Deck: $199 $49", "Black Friday price through Nov 30"). Sources: /home/claude/video/poster/p_<name>.html. Re-render all with the new prices and bump ?v= on the poster links.
+
+- Dec 4: the pick-a-card codes WIN10H6RZ2, WIN15T4KP7, WIN20M8XQ3 and the survey code THANKSB7Q4 end on Gumroad on Dec 4. Renew them (or make new ones and update PICK_CODES and the THANKS code in the Apps Script) before then. WIN5P7KD2 (5%) has no end date. The chat box has a "Build your Deck: $199 $49" button (extras.py chat()) that needs the Dec 1 price.

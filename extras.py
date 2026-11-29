@@ -424,6 +424,7 @@ def chat():
 <section class="chatbox" id="chatbox" data-clarity-mask="true" hidden aria-label="Chat with Sarah, the AiDealDeck AI assistant">
 <header><img class="chathead" src="/assets/brand/sarah.jpg" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="this.remove()"><div style="flex:1"><b>Sarah Hill</b><span>AI assistant for AiDealDeck</span></div><button type="button" class="cx" id="chatx" aria-label="Close chat">×</button></header>
 <div class="chatlog" id="chatlog" aria-live="polite"></div>
+<div class="chatcta"><a class="btn sm" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a><a class="chatcta-2" href="/how-to/" data-daily="1">Free daily prompt</a></div>
 <form id="chatform" autocomplete="off"><input id="chatq" type="text" maxlength="300" placeholder="Type your question" aria-label="Type your question"><button type="submit">Send</button></form>
 <p class="chatfine">Sarah is an AI assistant, not a person. Your messages go to our AI provider (xAI) and are stored to answer you and improve our help. Do not share private or payment details. <a href="/privacy/">Privacy</a></p>
 </section>
@@ -497,7 +498,7 @@ PICK_HTML = r"""<dialog id="pick" aria-label="Pick a card">
 <div class="pk-row" id="pk-row">__CARDS__</div>
 <p class="pk-need" id="pick-msg" role="status" hidden></p>
 <form id="pick-form" novalidate><input type="email" name="email" inputmode="email" placeholder="Your email" autocomplete="email" aria-label="Your email"><button class="btn block" type="submit">Shuffle the deck</button></form>
-<p class="fine">Prizes: up to 20% off, or 2 free cards. One prize per email. We email it to you once.</p>
+<p class="fine">Prizes: 5%, 10%, 15% or 20% off. One prize per email. We email it to you once.</p>
 </div>
 <div data-p="won" hidden>
 <div class="eyebrow" id="pk-eye">You won</div>

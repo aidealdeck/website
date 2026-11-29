@@ -789,3 +789,4 @@ dialog.fprev .x{position:absolute;right:12px;top:10px;border:0;background:none;f
 .fpimg span{position:absolute;inset:0}
 @media print{dialog.fprev,.fpimg{display:none!important}}
 .pk-card{cursor:pointer}.pk-card:hover{transform:translateY(-6px)}.pk-row.done .pk-card{cursor:default;transform:none}
+.chatcta{display:flex;align-items:center;gap:10px;padding:8px 10px;border-top:1px solid #e3ddcf;background:#faf6ea}.chatcta .btn{flex:1;text-align:center;padding:9px 10px;font-size:14px}.chatcta-2{font-size:13px;font-weight:700;color:var(--navy);text-decoration:underline;white-space:nowrap}
