@@ -359,6 +359,8 @@ def main():
     open(os.path.join(OUT, "sarah-facts.json"), "w").write(_json.dumps({"facts": [{"q": q, "a": _re.sub(r"<[^>]+>", "", a_)} for q, a_, k, _c in faq_data.flat()]}))
     # IndexNow key file: lets Bing and other search engines accept our "this page changed" pings.
     open(os.path.join(OUT, "e935e37b8d26a045d5adb4feab17fc3d.txt"), "w").write("e935e37b8d26a045d5adb4feab17fc3d")
+    os.makedirs(os.path.join(OUT, "cards"), exist_ok=True)
+    open(os.path.join(OUT, "cards", "index.html"), "w").write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Single cards | AiDealDeck</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://aidealdeck.com/"><meta http-equiv="refresh" content="0; url=/#workers"><script>location.replace("/#workers")</script></head><body><p><a href="/#workers">See the cards</a></p></body></html>')
     open(os.path.join(OUT, "llms.txt"), "w").write(re.sub(r"\bAI\b", "Ai", extras.llms_txt(extras.CARDS, long_plain)))
     print("built:", sorted(os.path.relpath(os.path.join(d, f), OUT) for d, _, fs in os.walk(OUT) for f in fs))
 
