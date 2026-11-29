@@ -226,7 +226,7 @@ def render(body):
         body = body.replace("{{" + k + "}}", v)
     body = re.sub(r"\{\{CARD:(.+?)\}\}", card, body)
     body = body.replace("{{CARDGRID}}", cardgrid_html()).replace("{{SHOP}}", shop_section())
-    body = body.replace("{{VIDEO2}}", VIDEO2).replace("{{VIDEO}}", VIDEO)
+    body = body.replace("{{VIDEO2}}", VIDEO2.replace("Watch &middot; 34 seconds", "Step 2 &middot; See it work &middot; 34 seconds") if "Step 1 &middot;" in body else VIDEO2).replace("{{VIDEO}}", VIDEO)
     body = body.replace("{{STACK}}", stack_html()).replace("{{SHOTS}}", shots_section()).replace("{{FAQ}}", faq_html())
     body = re.sub(r"\{\{SHOT:(\w+)\}\}", lambda m: (f'<div class="shots" style="grid-template-columns:1fr">{shot_fig(m.group(1))}</div>' if shot_fig(m.group(1)) else ""), body)
     for k, v in SNIP.items():
