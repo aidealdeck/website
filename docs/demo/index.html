@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=d3e6080e">
+<link rel="stylesheet" href="/assets/site.css?v=41ebdc6f">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -129,19 +129,16 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 <section id="demo">
 <div class="dw">
 <h1>Try the <em>KPI dashboard</em></h1>
-<p class="sub"><b>This is what the KPI Tracker card builds for you.</b> Move the sliders. Switch a lead source off to see what it is really worth. Sample data; yours runs on your own numbers and may look different.</p>
+<p class="sub"><b>This is what the KPI Tracker card builds for you.</b><br>Sample data. Yours runs on your own numbers.</p>
 
+<div class="dstep"><i>1</i><b>Set your goal</b><span>Drag a slider.</span></div>
 <div class="dctl">
 <label>Yearly GCI goal <b id="o-goal"></b><input id="i-goal" type="range" min="100000" max="2000000" step="25000" value="300000" aria-label="Yearly GCI goal"><span class="presets" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button type="button" data-goal="300000" style="background:none;border:1px solid var(--line,#3a4a78);color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer">$300K</button><button type="button" data-goal="500000" style="background:none;border:1px solid var(--line,#3a4a78);color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer">$500K</button><button type="button" data-goal="1000000" style="background:none;border:1px solid var(--line,#3a4a78);color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer">$1M</button><button type="button" data-goal="2000000" style="background:none;border:1px solid var(--line,#3a4a78);color:inherit;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer">$2M</button></span></label>
 <label>Average GCI per closing <b id="o-avg"></b><input id="i-avg" type="range" min="5000" max="50000" step="500" value="12000" aria-label="Average GCI per closing"></label>
 <label>Weeks left in the year <b id="o-wk"></b><input id="i-wk" type="range" min="1" max="52" step="1" value="5" aria-label="Weeks left in the year"></label>
 </div>
 
-<div class="dcta dcta-top">
-<a class="btn" href="https://shop.aidealdeck.com/l/real-estate-kpi-tracker?wanted=true" data-buy="Real Estate KPI Tracker" data-value="19">Get the KPI Tracker: <s class="strike sm">$49</s> $19 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="link-quiet" style="color:#c6d0ea" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">or build your Deck: all 7 cards for <s>$199</s> $49</a>
-</div>
-
+<div class="dstep"><i>2</i><b>See where you stand</b><span>These update as you drag.</span></div>
 <div class="dkp">
 <div class="dt g"><div class="l">Closed GCI this year</div><div class="v" id="k-gci"></div><div class="n" id="k-pct"></div><div class="dbar"><i id="k-bar"></i></div></div>
 <div class="dt"><div class="l">Needed per week</div><div class="v" id="k-week"></div><div class="n" id="k-left"></div></div>
@@ -150,14 +147,16 @@ button.drow.off span{text-decoration:line-through;color:#5a6686}button.drow.off 
 <div class="dt"><div class="l">Cost per closing</div><div class="v" id="k-cpc"></div><div class="n" id="k-spend"></div></div>
 </div>
 
-<div class="dins-h">What these numbers are telling you</div>
+<div class="dstep"><i>3</i><b>What your numbers are telling you</b><span>Plain words, not just charts.</span></div>
+
 <div class="dins" aria-live="polite">
 <div><small>Your best source</small><b id="n-best"></b><span id="n-best2"></span></div>
 <div><small>Your biggest leak</small><b id="n-leak"></b><span id="n-leak2"></span></div>
 <div><small>Check this spend</small><b id="n-waste"></b><span id="n-waste2"></span></div>
 </div>
+<div class="dstep"><i>4</i><b>Dig into the detail</b><span>Tap a lead source to switch it off.</span></div>
 <div class="dg">
-<div class="dp"><h3>Closed GCI by lead source</h3><div class="hint">Click a source to switch it off and see what you would lose.</div><div id="d-src"></div></div>
+<div class="dp"><h3>GCI by lead source</h3><div class="hint">Tap a source to switch it off.</div><div id="d-src"></div></div>
 <div class="dp"><h3>Your funnel this year</h3><div class="hint">Where deals drop out, lead to closed.</div><div id="d-fun"></div></div>
 <div class="dp"><h3>Team leaderboard this week</h3><div class="hint">Points for the work that leads to closings. You set the points and the weekly target. Sample names.</div>
 <div style="overflow-x:auto;max-width:100%"><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;table-layout:auto"><thead><tr style="text-align:left;opacity:.75"><th style="padding:6px 3px">Person</th><th style="padding:6px 3px;text-align:right">Talks</th><th style="padding:6px 3px;text-align:right">Set</th><th style="padding:6px 3px;text-align:right">Held</th><th style="padding:6px 3px;text-align:right">Pts</th><th style="padding:6px 3px;text-align:right">Goal</th><th style="padding:6px 3px">Pace</th></tr></thead>

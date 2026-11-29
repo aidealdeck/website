@@ -965,3 +965,16 @@ section>.narrow{font-size:18px;line-height:1.65}
 .dtry{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#D4AF5A;color:#13203F;font-size:11.5px;font-weight:800;animation:bridgeb 1.4s ease-in-out infinite}
 @media (max-width:820px){.dins{grid-template-columns:1fr}}
 #buy .suggest.dark{margin:0 auto 44px}
+
+/* demo: easier to read */
+#demo .sub{font-size:18px;line-height:1.45;color:#c6d0ea}#demo .sub b{color:#fff}
+.dstep{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin:34px 0 14px;text-align:center}
+.dstep i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#D4AF5A;color:#13203F;font:700 18px/34px "Space Grotesk",sans-serif}
+.dstep b{font:700 23px "Space Grotesk",sans-serif;color:#fff}.dstep span{color:#8fa0c8;font-size:15px;flex-basis:100%}
+#demo .dctl{margin:0 0 6px}#demo .dctl label{font-size:16px;color:#fff;padding:18px 18px}#demo .dctl b{font-size:22px}
+#demo .dt{padding:18px 18px;text-align:center}#demo .dt .l{font-size:12.5px;color:#c6d0ea}#demo .dt .v{font-size:38px}#demo .dt .n{font-size:15px}
+.dins b{font-size:22px}.dins span{font-size:15px}.dins small{font-size:12.5px}.dins>div{padding:18px 16px}
+#demo .dp{padding:20px 22px}#demo .dp h3{font-size:21px;text-align:center}#demo .dp .hint{font-size:14.5px;color:#c6d0ea;text-align:center}
+#demo .drow{font-size:17px;padding-top:9px;padding-bottom:9px}#demo .dp table{font-size:15px}
+#demo .dnote{font-size:14.5px;color:#c6d0ea;text-align:center;max-width:70ch;margin-left:auto;margin-right:auto}
+#demo .dcta{margin-top:22px}
