@@ -359,8 +359,9 @@ def main():
              "(4) Only after you have given both prices, close with: Just let me know how you would like to proceed, I am right here. Never put a question after it. Never say that line before both prices. "
              "(5) If they ask something you are not sure of, call get_facts before you answer. "
              "Everything else in the house rules applies on a call: talk to the one person, open softly, no flat no, never ask about money or other private details.")
-    open(os.path.join(OUT, "sarah-rules.json"), "w").write(_json.dumps({"on_a_call_read_this_first": _call, "house_rules": _rules}))
-    open(os.path.join(OUT, "sarah-facts.json"), "w").write(_json.dumps({"facts": [{"q": q, "a": _re.sub(r"<[^>]+>", "", a_)} for q, a_, k, _c in faq_data.flat()]}))
+    _ai = lambda t: _re.sub(r"\bAI\b", "Ai", t)
+    open(os.path.join(OUT, "sarah-rules.json"), "w").write(_json.dumps({"on_a_call_read_this_first": _ai(_call), "house_rules": _ai(_rules)}))
+    open(os.path.join(OUT, "sarah-facts.json"), "w").write(_json.dumps({"facts": [{"q": _ai(q), "a": _ai(_re.sub(r"<[^>]+>", "", a_))} for q, a_, k, _c in faq_data.flat()]}))
     # IndexNow key file: lets Bing and other search engines accept our "this page changed" pings.
     open(os.path.join(OUT, "e935e37b8d26a045d5adb4feab17fc3d.txt"), "w").write("e935e37b8d26a045d5adb4feab17fc3d")
     os.makedirs(os.path.join(OUT, "cards"), exist_ok=True)
