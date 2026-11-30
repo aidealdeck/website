@@ -224,9 +224,9 @@ def card_page(c, urls, snip, faq_html, shop_html):
         return ("/assets/shots/prev/" + f) if (k and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "shots", "prev", f))) else ""
     files = "".join('<span class="fchip">' + _fi + '<span>' + esc(re.sub(r"\s*\(.*?\)", "", x)) + '</span></span>' for x in c["inside"])
     _t = {"KPI": "KPI<br>Tracker", "LISTING": "Listing Exposure<br>Playbook", "LEAD": "Lead-for-Life<br>System", "GCI": "Commission &amp;<br>GCI Ledger", "VA": "VA Playbook<br>&amp; Scorecard"}[c["key"]]
-    fan = (snip["FAN"].replace('aria-label="The AI Agent Deck: 5 cards plus 2 bonus cards"', 'aria-label="' + name + '"')
+    fan = (snip["FAN"].replace('aria-label="The AI Agent Deck: all 7 cards"', 'aria-label="' + name + '"')
            .replace('<div class="t">The AI<br>Agent Deck</div>', '<div class="t" style="font-size:24px">' + _t + '</div>')
-           .replace('5 cards + 2 bonus cards', 'Card ' + c["n"] + ' of 5')
+           .replace('All 7 cards', 'Card ' + c["n"] + ' of 5')
            .replace('<small><s>$199</s></small><b>$49</b>', '<small><s>$49</s></small><b>$19</b>'))
     assert "$199" not in fan and "Agent Deck</div>" not in fan
     _v = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'video', c['slug'] + '.mp4'))

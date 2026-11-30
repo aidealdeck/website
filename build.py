@@ -29,10 +29,10 @@ SNIP = {
     "ARROW": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     "FLOWARROW": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A1F" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     "DECKICON": DECK_SVG.format(s=40, w=1.3),
-    "FAN": ('<div class="fan" role="img" aria-label="The AI Agent Deck: 5 cards plus 2 bonus cards">'
+    "FAN": ('<div class="fan" role="img" aria-label="The AI Agent Deck: all 7 cards">'
             '<div class="c c1"></div><div class="c c2"></div>'
             '<div class="front">' + DECK_SVG.format(s=56, w=1.2) +
-            '<div class="t">The AI<br>Agent Deck</div><div class="bar"></div><div class="s">5 cards + 2 bonus cards</div></div>'
+            '<div class="t">The AI<br>Agent Deck</div><div class="bar"></div><div class="s">All 7 cards</div></div>'
             '<div class="badge"><small><s>$199</s></small><b>$49</b></div></div>'),
     "BUYFINE": ('By buying, you agree to the <a href="/terms/">Terms</a>. Needs the Claude desktop app and a paid Claude plan '
                 '(Claude Pro is currently $20/month), sold separately by Anthropic; heavier use may need a higher plan. Claude helps you set it up; it is do-it-yourself. All sales are final. Sales tax is added at checkout where it applies.'),
@@ -109,12 +109,12 @@ def cardgrid_html():
             f'<a class="btn block" href="{URLS["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></div>')
     fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Black Friday launch price</span> through Dec 6. '
             'From Dec 7: $49 a card, $199 for the Deck.</p>')
-    allin = ('<label class="allin"><input type="checkbox" data-allin> <span><b>Make it the full Deck: all 5 cards + 2 bonus cards for $49</b>'
+    allin = ('<label class="allin"><input type="checkbox" data-allin> <span><b>Make it the full Deck: all 7 cards for $49</b>'
              '<small>Five single cards would be $95. Tick this and every card below takes you to the $49 Deck instead.</small></span></label>')
     js = ('<script>(function(){document.querySelectorAll("[data-allin]").forEach(function(cb){var box=cb.closest("section")||document;'
           'cb.addEventListener("change",function(){box.querySelectorAll("a.single").forEach(function(a){'
           'if(!a.dataset.h0){a.dataset.h0=a.getAttribute("href");a.dataset.b0=a.dataset.buy;a.dataset.t0=a.innerHTML;}'
-          'if(cb.checked){a.setAttribute("href",a.dataset.h0.replace(/\\/l\\/[^?]+/,"/l/the-ai-agent-deck"));a.dataset.buy="The AI Agent Deck";a.dataset.value="49";a.innerHTML="Get all 5 cards + 2 bonuses: $49";a.classList.add("deckd");}'
+          'if(cb.checked){a.setAttribute("href",a.dataset.h0.replace(/\\/l\\/[^?]+/,"/l/the-ai-agent-deck"));a.dataset.buy="The AI Agent Deck";a.dataset.value="49";a.innerHTML="Get all 7 cards: $49";a.classList.add("deckd");}'
           'else{a.setAttribute("href",a.dataset.h0);a.dataset.buy=a.dataset.b0;a.dataset.value="19";a.innerHTML=a.dataset.t0;a.classList.remove("deckd");}});});});})();</script>')
     return f'<div class="cards" id="cards">{cards}{deck}</div>{fine}'
 
@@ -151,7 +151,7 @@ UPSELL = '''
 <div data-step="deck">
 <div class="eyebrow">Before you check out</div>
 <h2 id="offer-h" class="h2" style="font-size:28px">Get the whole deck for <s class="strike sm">$199</s> $49?</h2>
-<p class="lead" style="font-size:16px">All 5 worker cards plus the Listing Watchdog and Morning Brief bonus cards, and a free Ai prompt by email every day. One card alone is $19, so the Deck is five cards for the price of about two and a half.</p>
+<p class="lead" style="font-size:16px">All 5 worker cards plus the Listing Watchdog and Morning Brief bonus cards, and a free Ai prompt by email every day. One card alone is $19, so the Deck is 7 cards for the price of about two and a half.</p>
 <a class="btn block" style="margin-top:20px" href="__DECK__" data-buy="The AI Agent Deck" data-value="49">Yes, get the full Deck: $49</a>
 <button type="button" class="no" data-next>No thanks</button>
 <p class="fine" style="margin-top:10px"><span data-sale>Black Friday launch price</span> through Dec 6. The price goes to $199 on Dec 7.</p>
