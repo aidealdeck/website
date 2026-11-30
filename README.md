@@ -87,3 +87,5 @@ Rules that still hold on Dec 1: write Ai not AI (the builder does it), no "regul
 - Six real-setup videos went live Nov 29 (`assets/video/*-setup.mp4`, posters `*-setup.jpg`). They show no price: no change on Dec 7.
 
 - Nov 29, 8 PM: the home page proof video (dashboard-demo.mp4, 53 seconds) uses the cover `assets/video/kpi-tracker-53.jpg` (the KPI Tracker cover with "53 SECONDS"). Its Dec 7 copy is `assets/video/dec1/kpi-tracker-53.jpg`, so the copy step covers it. All home page videos play in place (no enlarge); the /go/ video too.
+
+- Nov 30, 9 AM: /go/ on phones has a proof line under the buy button (`#proofline`, phones only) and a bottom buy bar (`#mbar`, buy button only, hidden while a buy button is on screen; script added in build.py for go/index.html). The bar text 'Build your Deck: $49' comes from `extras.nudge`, so the Dec 7 price switch must change it there as on other pages.
