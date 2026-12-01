@@ -60,14 +60,14 @@ CARDS = [
                  "The copy-and-paste setup prompt for Claude", "Setup Pack (for Claude)", "MAKE IT YOURS prompts", "Terms, short version"],
          who="Real estate pros who want one clear record of the money. It is a tracking tool, not accounting software or tax advice."),
     dict(slug="va-playbook-scorecard", key="VA", n="5", name="VA Playbook & Scorecard",
-         short="A playbook for your real estate assistant: three clear jobs, a daily routine, a report each night and a score each week.",
+         short="Three clear jobs, a daily routine, a report each night and a score each week. For your assistant, or for Claude as your Ai assistant if you work alone.",
          h1="Give your assistant <em>a clear job and a score.</em>",
-         sub="Your AI assistant worker sets three jobs, a daily routine and a nightly report. Each week you see what got done.",
+         sub="Have an assistant? It sets their three jobs, daily routine and nightly report. Work alone? Claude becomes your Ai assistant and gets the work ready for your OK.",
          does=["Gives your assistant three clear jobs", "Sets a daily routine and a report each night",
-               "Scores each week, so you can see what got done", "Has templates for handing work over"],
+               "Scores each week, so you can see what got done", "Works if you are solo: Claude is your Ai assistant"],
          inside=["START HERE guide (PDF)", "Your VA Scorecard workbook, blank", "Real Estate VA Playbook (PDF)", "VA Templates (PDF)",
                  "Example VA Scorecard filled with sample data", "The copy-and-paste setup prompt for Claude", "Setup Pack (for Claude)", "MAKE IT YOURS prompts", "Terms, short version"],
-         who="Real estate pros with an assistant, or about to hire one. Check your state's rules on what an unlicensed assistant may do."),
+         who="Real estate pros with an assistant, about to hire one, or working alone. Check your state's rules on what an unlicensed assistant may do."),
 ]
 
 
