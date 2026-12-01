@@ -138,58 +138,6 @@ document.addEventListener('click',function(e){if(e.target.closest('.nx')){n.hidd
 var l=e.target.closest('a[data-lead]');if(l){var k=l.getAttribute('data-lead');if(window.gtag)gtag('event','generate_lead',{method:k,page:location.pathname});if(window.fbq)fbq('track','Contact',{method:k});}});
 /* The slide-in is off (owner, Nov 25): the deck shuffle is the only pop-up. The round free-cards button stays. */
 })();
-</script><dialog id="offer" aria-labelledby="offer-h">
-<form method="dialog"><button class="x" aria-label="Close">×</button></form>
-<div data-step="email">
-<div class="eyebrow">2 free cards + a free daily prompt</div>
-<h2 id="offer-h" class="h2" style="font-size:28px">Where should we send your free cards?</h2>
-<p class="lead" style="font-size:16px">Listing Watchdog + Morning Brief, right away. Plus one free Ai prompt by email every day. No payment card.</p>
-<form id="offer-form" style="margin-top:16px"><input type="email" name="email" required maxlength="120" placeholder="Your email address" autocomplete="email" aria-label="Your email address" style="width:100%;box-sizing:border-box;padding:15px 14px;font:inherit;font-size:17px;border:2px solid var(--navy);border-radius:10px">
-<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<button class="btn block" type="submit" style="margin-top:12px">Email me my free cards</button></form>
-<p class="fine" id="offer-msg" aria-live="polite" style="margin-top:10px"></p>
-<p class="fine" style="margin-top:6px">By sending, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy</a>. We email your cards, then one free prompt a day, plus a few tips and offers. Unsubscribe in one click.</p>
-</div>
-<div data-step="deck" hidden>
-<div class="eyebrow">Sent. Check your email in a minute.</div>
-<h2 class="h2" style="font-size:28px">Want the rest of the cards for <s class="strike sm">$199</s> $49?</h2>
-<p class="lead" style="font-size:16px">The Deck has five more cards: your numbers, listings, new leads, money and assistant. Your two free cards are included.</p>
-<a class="btn block" style="margin-top:20px" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Yes, get the Deck: $49</a>
-<button type="button" class="no" data-next>No thanks</button>
-<p class="fine" style="margin-top:10px">Black Friday launch price through Dec 6. The price goes to $199 on Dec 7.</p>
-</div>
-<div data-step="card" hidden>
-<div class="eyebrow">One more idea</div>
-<h2 class="h2" style="font-size:28px">Just one card for <s class="strike sm">$49</s> $19?</h2>
-<p class="lead" style="font-size:16px">Pick the one that helps you most.</p>
-<a class="no" href="https://shop.aidealdeck.com/l/real-estate-kpi-tracker?wanted=true" data-buy="Real Estate KPI Tracker" data-value="19">Real Estate KPI Tracker: $19</a><a class="no" href="https://shop.aidealdeck.com/l/listing-exposure-playbook?wanted=true" data-buy="Listing Exposure Playbook" data-value="19">Listing Exposure Playbook: $19</a><a class="no" href="https://shop.aidealdeck.com/l/lead-for-life-system?wanted=true" data-buy="Lead-for-Life System" data-value="19">Lead-for-Life System: $19</a><a class="no" href="https://shop.aidealdeck.com/l/agent-commission-gci-ledger?wanted=true" data-buy="Commission &amp; GCI Ledger" data-value="19">Commission &amp; GCI Ledger: $19</a><a class="no" href="https://shop.aidealdeck.com/l/real-estate-va-playbook?wanted=true" data-buy="VA Playbook &amp; Scorecard" data-value="19">VA Playbook &amp; Scorecard: $19</a>
-<button type="button" class="no" data-next style="margin-top:18px;border-style:dashed">No thanks, I am all set</button>
-<p class="fine" style="margin-top:10px">$19 is the Black Friday launch price through Dec 6. The price goes to $49 on Dec 7.</p>
-</div>
-</dialog>
-<script>
-(function(){var d=document.getElementById('offer');if(!d||!d.showModal)return;var i=0,steps=['email','deck','card'],fallback='',f=document.getElementById('offer-form'),msg=document.getElementById('offer-msg');
-function show(){d.querySelectorAll('[data-step]').forEach(function(s){s.hidden=s.getAttribute('data-step')!==steps[i];});}
-if(location.hash==='#get'){setTimeout(function(){if(!document.querySelector('dialog[open]')){fallback='https://shop.aidealdeck.com/l/free-ai-agent-deck-bonuses?wanted=true';i=0;show();d.showModal();try{f.email.focus();}catch(x){}}},400);}
-window.ADD_offerFrom=function(n){i=n;show();if(!d.open)d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_pick',content_id:location.pathname});};
-document.addEventListener('click',function(e){
-var a=e.target.closest('a[data-buy="Free bonus cards"],a[href="/free/"]');
-if(a&&!d.open){e.preventDefault();fallback=a.href;i=0;show();msg.textContent='';d.showModal();f.email.focus();if(window.gtag)gtag('event','free_offer_shown',{content_type:'after_free',content_id:location.pathname});return;}
-var sc=e.target.closest('a.single,.pcgrid.five .pc a.btn,a.btn[data-value="19"]');
-if(sc&&sc.closest('dialog'))sc=null;
-if(sc&&!d.open){e.preventDefault();single=sc.href;deckMode(true);i=1;show();d.showModal();if(window.gtag)gtag('event','free_offer_shown',{content_type:'before_single',content_id:location.pathname});return;}
-if(e.target.closest('#offer [data-next]')){if(single){var u=single;single=null;d.close();location.href=u;return;}i++;if(i>=steps.length)d.close();else show();}});
-var single=null,DK=d.querySelector('[data-step="deck"]'),dkE=DK.querySelector('.eyebrow'),dkH=DK.querySelector('h2'),dkL=DK.querySelector('.lead'),dkN=DK.querySelector('[data-next]'),dk0=[dkE.innerHTML,dkH.innerHTML,dkL.innerHTML,dkN.innerHTML];
-function deckMode(on){if(on){dkE.textContent='Before you check out';dkH.innerHTML='Want all 7 cards for <s class="strike sm">$199</s> $49?';dkL.textContent='The Deck has this card and four more, plus two bonus cards and a free daily prompt.';dkN.textContent='No thanks, just this card';}else{dkE.innerHTML=dk0[0];dkH.innerHTML=dk0[1];dkL.innerHTML=dk0[2];dkN.innerHTML=dk0[3];}}
-d.addEventListener('close',function(){single=null;deckMode(false);});
-f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;msg.textContent='Sending...';
-var ac=window.AbortController?new AbortController():null,slow=setTimeout(function(){msg.textContent='Still sending. One moment.';},5000),kill=setTimeout(function(){if(ac)ac.abort();},22000);function done(){clearTimeout(slow);clearTimeout(kill);}
-fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',credentials:'omit',signal:ac?ac.signal:undefined,body:JSON.stringify({action:'free',email:f.email.value,website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){done();b.disabled=false;
-if(j&&j.ok){msg.textContent='';if(window.gtag)gtag('event','generate_lead',{method:'free_cards_email',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Free bonus cards'});i=1;show();}
-else if(j&&j.error==='email'){msg.textContent='That email address does not look right. Please check it.';}
-else{msg.innerHTML='We could not send it just now. <a href="'+fallback+'">Get the free cards here instead</a>.';}
-}).catch(function(){done();b.disabled=false;msg.innerHTML='We could not send it just now. <a href="'+fallback+'">Get the free cards here instead</a>.';});});
-})();
 </script><button type="button" class="chatbtn" id="chatbtn" aria-controls="chatbox" aria-expanded="false"><span class="chatav"><svg class="chatglyph" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#13203F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-4.5A8 8 0 1 1 21 12z"/></svg><img src="/assets/brand/sarah.jpg" alt="" width="52" height="52" referrerpolicy="no-referrer" onerror="this.remove()" loading="lazy" decoding="async"><i></i><em>1</em></span><span class="chattx"><b>Chat with Sarah</b><small id="chatteaser">Hi! I have a Black Friday tip for you.</small></span></button>
 <section class="chatbox" id="chatbox" data-clarity-mask="true" hidden aria-label="Chat with Sarah, the AiDealDeck AI assistant">
 <header><img class="chathead" src="/assets/brand/sarah.jpg" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="this.remove()" loading="lazy" decoding="async"><div style="flex:1"><b>Sarah Hill</b><span>Ai assistant for AiDealDeck</span></div><button type="button" class="cx" id="chatx" aria-label="Close chat">×</button></header>
@@ -228,7 +176,7 @@ var CRM_RE=/\b(follow ?up ?boss|fub|kv ?core|lofty|chime|boom ?town|sierra inter
 var CRMVS_RE=/\bcrm\b.*\b(dashboard|report|reports|already|differ|different|difference|instead|versus|vs)\b|\b(dashboard|report|reports|already|differ|different|difference|instead|versus|vs)\b.*\bcrm\b/i;
 function sendFree(email,wait){var ac=window.AbortController?new AbortController():null,kill=setTimeout(function(){if(ac)ac.abort();},20000);
 fetch(URL_,{method:'POST',credentials:'omit',signal:ac?ac.signal:undefined,body:JSON.stringify({action:'daily',email:email,website:'',page:location.pathname,source:'chat'})}).then(function(r){return r.json();}).then(function(j){clearTimeout(kill);log.removeChild(wait);
-if(j&&j.ok){try{localStorage.setItem('addEm',String(email).toLowerCase());localStorage.setItem('dpDone','1');}catch(x){}say('Done. Your first free prompt is on its way to '+email+', and you get a new one each day. Check your inbox in a minute (and spam, just in case). Anything else I can help with?','lead');ev('generate_lead',{method:'chat_email',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Free bonus cards (chat)'});}
+if(j&&j.ok){try{localStorage.setItem('addEm',String(email).toLowerCase());localStorage.setItem('dpDone','1');}catch(x){}say('Done. Your first free prompt is on its way to '+email+', and you get a new one each day. Check your inbox in a minute (and spam, just in case). Anything else I can help with?','lead');ev('generate_lead',{method:'chat_email',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Daily prompt (chat)'});}
 else if(j&&j.error==='email'){say('That address does not look right. Can you type it again?','lead_retry');}
 else{add('s','I could not send that just now. Tap the free-cards button on this page, or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a> and the team will send them.');}
 busy=false;}).catch(function(){clearTimeout(kill);log.removeChild(wait);add('s','I could not send that just now. Tap the free-cards button on this page, or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a> and the team will send them.');busy=false;});}
@@ -238,7 +186,7 @@ if(LEAD_RE.test(q)&&!DL_RE.test(q))return 'Happy to. What is your email? I will 
 var parts=[];
 if(CRMVS_RE.test(q))parts.push('Most CRM dashboards show activity: calls, emails, tasks. The KPI Tracker shows conversion. It counts lead, appointment set, appointment held, signed, under contract and closed, with the real percentage at each step. Then it works out the one weekly number to hit for the goal you type in, and shows which lead sources turn into closings. If Claude can read your CRM or a spreadsheet export from it, the numbers come across without retyping.');
 else if((m=CRM_RE.exec(q)))parts.push('Yes, you keep '+m[0]+'. If Claude has a connector for it, Claude reads it directly. If not, you export a spreadsheet from '+m[0]+' and Claude works from that. Every card comes with its own workbook too.');
-if(REV_RE.test(q))parts.push('We are new (launched November 2026), so reviews are just coming in. The first ones will show on the homepage as buyers send them, with their OK. Until then you can judge the work for free: play with the live dashboard demo at aidealdeck.com/demo and take the two free cards.');
+if(REV_RE.test(q))parts.push('We are new (launched November 2026), so reviews are just coming in. The first ones will show on the homepage as buyers send them, with their OK. Until then you can judge the work for free: play with the live dashboard demo at aidealdeck.com/demo and sign up for the free daily prompt.');
 if(parts.length)return parts.join(' ')+FREE_LINE;
 return null;}
 form.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(!q||busy)return;busy=true;inp.value='';add('u',q,true);hist.push({role:'user',content:q});

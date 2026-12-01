@@ -298,10 +298,6 @@ def main():
                        extras.video_ld("The KPI Tracker card", "A 24-second look at the KPI Tracker card and an example board with sample numbers.", "kpi-tracker", 24),
                        extras.video_ld("Watch the cards go to work", "A 28-second look at the five AiDealDeck cards.", "cards-go-to-work", 28)],
         "numbers/index.html": [extras.card_ld(extras.CARDS[0], extras.SITE + "/numbers/"), extras.faq_ld(plain_faq)],
-        "free/index.html": [{"@type": "Product", "name": "Free cards: Listing Watchdog and Morning Brief", "brand": {"@type": "Brand", "name": "AiDealDeck"},
-                             "image": extras.SITE + "/assets/og.png?v=2",
-                             "description": "Two free AiDealDeck cards for real estate pros. Listing Watchdog tells you when someone you are watching lists with another agent. Morning Brief is one short summary from Claude each morning.",
-                             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": extras.SITE + "/free/", **extras.OFFER_EXTRA}}],
     }
     SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "my-deck/index.html")
     sitemap = []
@@ -311,17 +307,17 @@ def main():
         h = (head.replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["desc"]).replace("{{PATH}}", meta["path"])
                  .replace("{{TOPNOTE}}", meta["topnote"]).replace("{{TOPBTN}}", meta["topbtn"] or '<a class="btn sm" href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49">Build your Deck</a>').replace("{{PIXEL_EXTRA}}", meta["pixel"]).replace("{{LD}}", ld))
         if meta["path"] == "/": h = h.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preload" as="image" href="/assets/video/start-to-finish-phone.jpg?v=21" media="(max-width:900px)" fetchpriority="high">\n<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
-        tail = extras.nudge(URLS["FREE"], bar=False) + extras.after_free(URLS) + extras.chat()
+        tail = extras.nudge(URLS["FREE"], bar=False) + extras.chat()
         if name == "go/index.html":
             _gn = extras.nudge(URLS["FREE"]).replace("__DECK__", URLS["DECK"]).replace('<a href="/how-to/" data-daily="1" class="mfree">Free daily prompt</a>', "")
-            tail = _gn + extras.after_free(URLS) + extras.chat() + "<script>(function(){var mb=document.getElementById('mbar');if(!mb||!('IntersectionObserver' in window))return;var on={};mb.style.display='none';var io=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target.__i]=e.isIntersecting;});var any=false;for(var k in on)if(on[k])any=true;mb.style.display=any?'none':'';});[].forEach.call(document.querySelectorAll('.hero.golp a.btn[data-buy],#closer a.btn[data-buy]'),function(b,i){if(mb.contains(b))return;b.__i=i;io.observe(b);});})();</script>"
+            tail = _gn + extras.chat() + "<script>(function(){var mb=document.getElementById('mbar');if(!mb||!('IntersectionObserver' in window))return;var on={};mb.style.display='none';var io=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target.__i]=e.isIntersecting;});var any=false;for(var k in on)if(on[k])any=true;mb.style.display=any?'none':'';});[].forEach.call(document.querySelectorAll('.hero.golp a.btn[data-buy],#closer a.btn[data-buy]'),function(b,i){if(mb.contains(b))return;b.__i=i;io.observe(b);});})();</script>"
         if SALES(name):
             _kpi = name in ("cards/kpi-tracker/index.html", "demo/index.html")
             _band = "" if name == "free/index.html" else (extras.kpiband(URLS["KPI"], URLS["DECK"]) if _kpi else extras.leadband(URLS["FREE"], cards=(name == "how-to/index.html")))
             _nudge = extras.nudge(URLS["FREE"]).replace("__DECK__", URLS["DECK"])
             if _kpi:
                 _nudge = re.sub(r'<a href="[^"]*" data-buy="Free bonus cards" data-value="0" class="mfree">2 free cards</a>', '<a href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19" class="mfree">KPI Tracker: $19</a>', _nudge)
-            tail = (extras.reviews() if name == "index.html" else "") + _band + _nudge + extras.pick().replace("__FREE__", URLS["FREE"]) + extras.after_free(URLS) + extras.chat()
+            tail = (extras.reviews() if name == "index.html" else "") + _band + _nudge + extras.pick().replace("__FREE__", URLS["FREE"]) + extras.chat()
         f = foot.replace("{{PHONE_TEL}}", extras.PHONE_TEL).replace("{{PHONE}}", extras.PHONE_DISPLAY)
         page = render(h + body + tail + f)
         def _lazy(m):

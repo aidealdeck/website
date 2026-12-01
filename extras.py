@@ -148,7 +148,7 @@ def kpiband(kpi_url, deck_url):
 
 def leadband(free_url, cards=False):
     if cards:
-        return leadband(free_url).replace('<div class="eyebrow gold">Not ready?</div>','<div class="eyebrow gold">Free to start</div>').replace('Get a free Ai prompt every day.','Start your Ai journey today.').replace('One new prompt by email each day. Copy it. Paste it into Claude. Watch it work. No payment card needed.','Test it free with 2 cards: Listing Watchdog and Morning Brief. Type your email and they land in your inbox right away. No payment card needed.').replace('<a class="btn" style="margin-top:22px" href="/how-to/" data-daily="1">Send me the daily prompt</a>','<a class="btn" style="margin-top:22px" href="'+free_url+'" data-buy="Free bonus cards" data-value="0">Send me the 2 free cards</a>').replace('<p>Want to test a full card? <a href="'+free_url+'" data-buy="Free bonus cards" data-value="0" style="white-space:nowrap">Get 2 cards free</a>.</p>','')
+        return leadband(free_url)
     return f'''<section class="leadband" id="start-free">
 <div class="wrap">
 <div class="lb-main">
@@ -161,7 +161,7 @@ def leadband(free_url, cards=False):
 <b>Have a question first?</b>
 <p>Call <a href="tel:{PHONE_TEL}" data-lead="call">{PHONE_DISPLAY}</a>. Sarah answers around the clock.</p>
 <p><span style="white-space:nowrap">Or email</span> <a href="mailto:support@aidealdeck.com" data-lead="email" style="white-space:nowrap">support@aidealdeck.com</a>.</p>
-<p>Want to test a full card? <a href="{free_url}" data-buy="Free bonus cards" data-value="0" style="white-space:nowrap">Get 2 cards free</a>.</p>
+<p>Want to see it work? <a href="/demo/" style="white-space:nowrap">Open the live demo</a>.</p>
 </div>
 </div>
 </section>'''
@@ -465,7 +465,7 @@ var CRM_RE=/\\b(follow ?up ?boss|fub|kv ?core|lofty|chime|boom ?town|sierra inte
 var CRMVS_RE=/\\bcrm\\b.*\\b(dashboard|report|reports|already|differ|different|difference|instead|versus|vs)\\b|\\b(dashboard|report|reports|already|differ|different|difference|instead|versus|vs)\\b.*\\bcrm\\b/i;
 function sendFree(email,wait){var ac=window.AbortController?new AbortController():null,kill=setTimeout(function(){if(ac)ac.abort();},20000);
 fetch(URL_,{method:'POST',credentials:'omit',signal:ac?ac.signal:undefined,body:JSON.stringify({action:'daily',email:email,website:'',page:location.pathname,source:'chat'})}).then(function(r){return r.json();}).then(function(j){clearTimeout(kill);log.removeChild(wait);
-if(j&&j.ok){try{localStorage.setItem('addEm',String(email).toLowerCase());localStorage.setItem('dpDone','1');}catch(x){}say('Done. Your first free prompt is on its way to '+email+', and you get a new one each day. Check your inbox in a minute (and spam, just in case). Anything else I can help with?','lead');ev('generate_lead',{method:'chat_email',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Free bonus cards (chat)'});}
+if(j&&j.ok){try{localStorage.setItem('addEm',String(email).toLowerCase());localStorage.setItem('dpDone','1');}catch(x){}say('Done. Your first free prompt is on its way to '+email+', and you get a new one each day. Check your inbox in a minute (and spam, just in case). Anything else I can help with?','lead');ev('generate_lead',{method:'chat_email',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Daily prompt (chat)'});}
 else if(j&&j.error==='email'){say('That address does not look right. Can you type it again?','lead_retry');}
 else{add('s','I could not send that just now. Tap the free-cards button on this page, or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a> and the team will send them.');}
 busy=false;}).catch(function(){clearTimeout(kill);log.removeChild(wait);add('s','I could not send that just now. Tap the free-cards button on this page, or email <a href="mailto:support@aidealdeck.com" data-lead="email">support@aidealdeck.com</a> and the team will send them.');busy=false;});}
@@ -475,7 +475,7 @@ if(LEAD_RE.test(q)&&!DL_RE.test(q))return 'Happy to. What is your email? I will 
 var parts=[];
 if(CRMVS_RE.test(q))parts.push('Most CRM dashboards show activity: calls, emails, tasks. The KPI Tracker shows conversion. It counts lead, appointment set, appointment held, signed, under contract and closed, with the real percentage at each step. Then it works out the one weekly number to hit for the goal you type in, and shows which lead sources turn into closings. If Claude can read your CRM or a spreadsheet export from it, the numbers come across without retyping.');
 else if((m=CRM_RE.exec(q)))parts.push('Yes, you keep '+m[0]+'. If Claude has a connector for it, Claude reads it directly. If not, you export a spreadsheet from '+m[0]+' and Claude works from that. Every card comes with its own workbook too.');
-if(REV_RE.test(q))parts.push('We are new (launched November 2026), so reviews are just coming in. The first ones will show on the homepage as buyers send them, with their OK. Until then you can judge the work for free: play with the live dashboard demo at aidealdeck.com/demo and take the two free cards.');
+if(REV_RE.test(q))parts.push('We are new (launched November 2026), so reviews are just coming in. The first ones will show on the homepage as buyers send them, with their OK. Until then you can judge the work for free: play with the live dashboard demo at aidealdeck.com/demo and sign up for the free daily prompt.');
 if(parts.length)return parts.join(' ')+FREE_LINE;
 return null;}
 form.addEventListener('submit',function(e){e.preventDefault();var q=inp.value.trim();if(!q||busy)return;busy=true;inp.value='';add('u',q,true);hist.push({role:'user',content:q});
@@ -491,7 +491,7 @@ fetch(URL_,{method:'POST',credentials:'omit',body:JSON.stringify({action:'chat',
 
 
 def pick():
-    """Pick a card: a first-visit pop-up. Type an email, the deck shuffles, tap a card, win a prize (5/10/15% off or the two free cards)."""
+    """Pick a card: a first-visit pop-up. Type an email, the deck shuffles, tap a card, win a prize (5/10/15/20% off)."""
     cards = "".join('<button type="button" class="pk-card" aria-label="Card %d"><span class="pk-in"><span class="pk-back"><img src="/assets/brand/mark-gold.svg" alt="" width="54" height="54"></span><span class="pk-front"></span></span></button>' % (i + 1) for i in range(4))
     return PICK_HTML.replace("__CARDS__", cards).replace("__CHAT_URL__", CHAT_URL)
 
@@ -531,12 +531,12 @@ function won(j,quiet){var w=document.getElementById('pk-won'),u=document.getElem
 e.textContent=quiet?'Your prize':j.again?'You already picked':'You won';
 if(j.pct>0&&j.code){apply(j);w.textContent=(j.label||j.pct+'% off')+' anything';u.textContent='Good until '+j.until+'.';g.textContent='Use it on the Deck';g.href=deck();f.textContent='Your code is '+j.code+'. It is already added to every buy button here, so you do not need to type it.'+(j.again||quiet?'':' Your free daily Ai prompt starts tomorrow.');}
 else if(j.pct>0){w.textContent='Your prize has ended';u.textContent='It was good until '+j.until+'.';g.textContent='Keep looking';g.href='#';f.textContent='';}
-else{w.textContent='2 free cards';u.textContent='Listing Watchdog + Morning Brief.';g.textContent='Keep looking';g.href='#';f.textContent='We just emailed them to you.';}
+else{w.textContent='Free daily prompt';u.textContent='One Ai prompt by email each day.';g.textContent='Keep looking';g.href='#';f.textContent='Your first one comes tomorrow.';}
 g.hidden=!(j.pct>0);
 var k=document.getElementById('pk-deck'),da=document.querySelector('a[data-buy="The AI Agent Deck"][data-value]'),pv=da?da.getAttribute('data-value'):'';if(j.pct>0&&j.code){k.hidden=true;}else{k.hidden=false;k.href=deck();k.textContent='Get the full Deck'+(pv?': $'+pv:'');}
 step('won');}
 var res=null,picked=null,row=document.getElementById('pk-row'),h=document.getElementById('pk-h'),f=document.getElementById('pick-form'),msg=document.getElementById('pick-msg');
-function reveal(){if(!res||!picked)return;picked.querySelector('.pk-front').textContent=(res.label||(res.pct>0?res.pct+'% off':'2 free cards')).toUpperCase();row.classList.add('done');picked.classList.add('flip');if(window.gtag)gtag('event','pick_won',{value:res.pct,content_id:location.pathname});setTimeout(function(){won(res);},1300);}
+function reveal(){if(!res||!picked)return;picked.querySelector('.pk-front').textContent=(res.label||(res.pct>0?res.pct+'% off':'Daily prompt')).toUpperCase();row.classList.add('done');picked.classList.add('flip');if(window.gtag)gtag('event','pick_won',{value:res.pct,content_id:location.pathname});setTimeout(function(){won(res);},1300);}
 var sub=document.getElementById('pk-sub');function need(t){msg.textContent=t;msg.hidden=false;f.email.classList.remove('pk-shake');void f.email.offsetWidth;f.email.classList.add('pk-shake');f.email.classList.add('pk-hot');try{f.email.focus();}catch(x){}}f.email.addEventListener('input',function(){f.email.classList.remove('pk-hot');msg.hidden=true;});
 row.addEventListener('click',function(e){var c=e.target.closest('.pk-card');if(!c||picked)return;if(!res||!row.classList.contains('ready')){if(!res){[].forEach.call(row.querySelectorAll('.sel'),function(x){x.classList.remove('sel');});c.classList.add('sel');need('Almost there! Type your email here, then we shuffle.');}return;}picked=c;h.textContent='Good pick...';if(window.gtag)gtag('event','pick_tap',{content_id:location.pathname});reveal();});
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim())){need(f.email.value.trim()?'That email address does not look right. Please check it.':'Type your email first. Then we shuffle.');return;}b.disabled=true;msg.textContent='';
@@ -544,8 +544,8 @@ post({action:'pick',email:f.email.value,page:location.pathname}).then(function(j
 if(j&&j.ok){res=j;set('pkTok',j.tok);if(!j.again)j.exp=Date.now()+1728e5;keep(j);if(window.gtag)gtag('event','generate_lead',{method:'pick_card',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Pick a card'});
 if(j.again){won(j);return;}f.hidden=true;msg.hidden=true;sub.textContent='';h.textContent='Shuffling...';[].forEach.call(row.querySelectorAll('.sel'),function(x){x.classList.remove('sel');});row.classList.remove('idle');row.classList.add('shuffle');setTimeout(function(){row.classList.remove('shuffle');row.classList.add('ready');h.textContent='Pick one';},2600);}
 else if(j&&j.error==='email'){msg.hidden=false;msg.textContent='That email address does not look right. Please check it.';}
-else{msg.hidden=false;msg.innerHTML='We could not shuffle just now. <a href="'+FREE+'">Get the 2 free cards here instead</a>.';}
-}).catch(function(){b.disabled=false;msg.hidden=false;msg.innerHTML='We could not shuffle just now. <a href="'+FREE+'">Get the 2 free cards here instead</a>.';});});
+else{msg.hidden=false;msg.innerHTML='We could not shuffle just now. <a href="/tips/#daily">Get the free daily prompt here instead</a>.';}
+}).catch(function(){b.disabled=false;msg.hidden=false;msg.innerHTML='We could not shuffle just now. <a href="/tips/#daily">Get the free daily prompt here instead</a>.';});});
 d.addEventListener('click',function(e){if(e.target.id==='pk-no'){d.close();if(window.ADD_offerFrom)window.ADD_offerFrom(2);return;}if(e.target.closest('.px')||(e.target.id==='pk-go'&&e.target.getAttribute('href')==='#')){e.preventDefault();d.close();}});
 var m=/[?&]prize=([0-9a-f]{20})/.exec(location.search),tok=m?m[1]:get('pkTok');
 var saved=null;try{saved=JSON.parse(get('pkPrize')||'null');}catch(e){}
