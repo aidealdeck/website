@@ -30,7 +30,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=3bdfb358">
+<link rel="stylesheet" href="/assets/site.css?v=42d4159c">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -415,10 +415,10 @@ var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
 fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',credentials:'omit',body:JSON.stringify({action:'daily',email:v,website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;
 if(j&&j.ok){m.textContent='';try{localStorage.setItem('dpDone','1');}catch(x){}if(window.gtag)gtag('event','generate_lead',{method:'daily_prompt',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Daily prompt'});d.close();if(window.ADD_offerFrom)window.ADD_offerFrom(1);}
 else m.textContent=(j&&j.error==='busy')?'We are full for today. Please try again tomorrow.':'That did not work. Please try again.';}).catch(function(){b.disabled=false;m.textContent='That did not work. Please try again.';});});})();</script>
-<script>/* Kyle, Nov 28: never cut a sentence in two when it can sit on its own line. Each short sentence is kept whole. */
+<script>/* Nov 28: never cut a sentence in two when it can sit on its own line. Each short sentence is kept whole. */
 (function(){function one(el){if(el.children.length||el.getAttribute('data-sb'))return;var t=(el.textContent||'').replace(/\u00a0/g,' ').trim();if(t.length<30||t.length>240)return;var p=t.split(/([.!?]+\s+)/),o=[];for(var i=0;i<p.length;i+=2){var x=(p[i]||'')+((p[i+1]||'').trim());if(x)o.push(x);}if(o.length<2)return;el.setAttribute('data-sb','1');el.setAttribute('data-nw','1');el.textContent='';o.forEach(function(x,i){var s=document.createElement('span');s.style.display='inline-block';s.style.maxWidth='100%';s.style.textWrap='balance';s.textContent=x;el.appendChild(s);if(i<o.length-1)el.appendChild(document.createTextNode(' '));});}
 window.ADD_sb=function(root){(root||document).querySelectorAll('.sub,.lead,.fine,.wk small,.oc-ceo small,.lcard small,.start3 small,.lvid small,#tod-d,.hero p,dialog p,.dnote,.hint').forEach(one);};window.ADD_sb();})();</script>
-<script>/* Kyle: write Ai, never AI, even inside labels the page shows in capitals. */
+<script>/* Write Ai, never AI, even inside labels the page shows in capitals. */
 (function(){function fix(root){var els=(root||document).querySelectorAll('.pill,.eyebrow,small,span,p,b,a,div,li,h1,h2,h3,figcaption,button');for(var i=0;i<els.length;i++){var el=els[i];if(el.children.length&&!/^(P|A|B|LI|H1|H2|H3|DIV|SPAN|SMALL|BUTTON|FIGCAPTION)$/.test(el.tagName))continue;for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType!==3||!/\bAi\b/.test(c.nodeValue))continue;if(getComputedStyle(el).textTransform!=='uppercase')break;var parts=c.nodeValue.split(/\b(Ai)\b/),fr=document.createDocumentFragment();for(var k=0;k<parts.length;k++){if(parts[k]==='Ai'){var s=document.createElement('span');s.className='aik';s.textContent='Ai';fr.appendChild(s);}else if(parts[k])fr.appendChild(document.createTextNode(parts[k]));}var nx=fr.lastChild;el.replaceChild(fr,c);c=nx;}}}
 if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',function(){fix();});window.ADD_aik=fix;})();</script>
 <script>/* Phones get the big-text video picture. */

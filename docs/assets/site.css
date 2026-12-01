@@ -1046,10 +1046,10 @@ ol.howbuy{list-style:none;padding:0;text-align:center}ol.howbuy li{text-align:ce
 @media (min-width:901px) and (max-width:1180px){.hero:has(.hvart) .wrap{gap:28px;flex-wrap:nowrap;align-items:flex-start}.hero:has(.hvart) .copy{flex:1 1 400px;min-width:0}.hero .art.hvart{flex:1 1 380px;min-width:0;max-width:none;margin-top:8px}.hero:has(.hvart) h1{font-size:clamp(34px,3.9vw,44px)}.hero:has(.hvart) .wins li{font-size:13.5px;padding:8px 11px}}
 .hero h1 em{display:inline-block;max-width:100%}
 
-/* Kyle, Nov 28: no "works with" strip on phones */
+/* Nov 28: no "works with" strip on phones */
 @media (max-width:760px){.strip,.stripnote{display:none!important}}
 
-/* Kyle, Nov 28: tighter Deck panel on phones */
+/* Nov 28: tighter Deck panel on phones */
 @media (max-width:760px){
 .deckband{padding:18px 16px 18px!important;gap:12px!important}
 .db-l{gap:4px;text-align:center;align-items:center}
@@ -1068,9 +1068,9 @@ ol.howbuy{list-style:none;padding:0;text-align:center}ol.howbuy li{text-align:ce
 .deckband~p.fine{font-size:12px!important;margin-top:4px!important;line-height:1.4}.deckband+p.fine{margin-top:14px!important}
 .wkplus{margin-top:24px!important}
 }
-/* Kyle, Nov 28: less empty space between sections on phones */
+/* Nov 28: less empty space between sections on phones */
 @media (max-width:640px){section{padding-top:38px;padding-bottom:38px}p.bridge{margin-top:22px!important;margin-bottom:0!important}section:has(>p.bridge:last-child),section:has(>.wrap>p.bridge:last-child),section:has(>.narrow>p.bridge:last-child){padding-bottom:26px}.h2{margin-top:8px}}
-/* Kyle, Nov 28: on phones, "Start from scratch" and "Hire it out" sit side by side under the Deck box */
+/* Nov 28: on phones, "Start from scratch" and "Hire it out" sit side by side under the Deck box */
 @media (max-width:700px){
 .cmpgrid.three{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;max-width:460px;margin-left:auto;margin-right:auto}
 .cmpgrid.three .cmp.us{grid-column:1/-1}
@@ -1089,7 +1089,7 @@ ol.howbuy{list-style:none;padding:0;text-align:center}ol.howbuy li{text-align:ce
 .faq summary{display:flex;justify-content:space-between;align-items:center;gap:14px}.faq summary::after{float:none;flex:none}
 .faq h2.h3,#faq h2.h3{text-align:center}
 
-/* Kyle, Nov 28 night: phone fixes from his screenshots */
+/* Nov 28 night: phone fixes from screenshots */
 @media (max-width:560px){
 #demo .dt{padding:14px 8px!important}#demo .dt .v{font-size:clamp(22px,7.2vw,30px)!important;white-space:nowrap}#demo .dt .l{font-size:11px!important;letter-spacing:.06em}#demo .dt .n{font-size:13px!important}
 .fsteps{grid-template-columns:1fr 1fr!important;max-width:none!important;gap:8px!important;width:100%}
@@ -1106,7 +1106,7 @@ p.center>a:not(.btn),p.fine>a:not(.btn),.fine a:not(.btn),.lead a:not(.btn){whit
 #daily input[type=email],#offer input[type=email]{text-align:center}
 dialog button.x,dialog button.px,dialog button.nx{position:absolute!important;top:10px!important;right:10px!important;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#fff!important;border:1.5px solid #D4AE5C!important;border-radius:8px;font-size:22px!important;line-height:1;color:#13203F!important;cursor:pointer;padding:0}
 @media (max-width:760px){#mdrow>form{order:-1}}
-/* Kyle, Nov 28 night (2): calmer area under the phone video; even compare cards */
+/* Nov 28 night (2): calmer area under the phone video; even compare cards */
 @media (max-width:900px){
 .hero:has(.hvphone) .copy>.wins{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 16px!important;margin-top:12px!important}
 .hero:has(.hvphone) .copy>.wins li{background:none!important;border:0!important;padding:0!important;font-size:13.5px!important;color:#E6C877;white-space:nowrap}

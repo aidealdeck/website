@@ -249,7 +249,7 @@ def render(body):
     return body
 
 def ai_case(page):
-    """Kyle, Nov 28: write Ai, not AI, in everything a visitor reads. Leaves tags, scripts, styles and tracking labels alone."""
+    """Nov 28: write Ai, not AI, in everything a visitor reads. Leaves tags, scripts, styles and tracking labels alone."""
     import re as _r
     parts = _r.split(r'(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<[^>]+>)', page)
     for i, part in enumerate(parts):
