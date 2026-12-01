@@ -307,7 +307,7 @@ def llms_txt(cards, faq):
              f"- [The AI Agent Deck]({SITE}/): all five cards plus two bonus cards. Black Friday launch price $49 through December 6, 2026; $199 from December 7, 2026."]
     for c in cards:
         lines.append(f"- [{c['name']}]({SITE}/cards/{c['slug']}/): {c['short']} Black Friday launch price $19 through December 6, 2026; $49 from December 7, 2026.")
-    lines += [f"- [Free cards: Listing Watchdog and Morning Brief]({SITE}/free/): free download. Listing Watchdog tells an agent when a past client or lead they are watching lists with another agent. Morning Brief is one short summary from Claude each morning.",
+    lines += [f"- [Bonus cards: Listing Watchdog and Morning Brief]({SITE}/free/): included in The Ai Agent Deck. Listing Watchdog tells an agent when an address they are watching lists with another agent. Morning Brief is one short summary from Claude each morning.",
               f"- [Live demo]({SITE}/demo/): a playable sample of the KPI dashboard, with sample data.", "",
               "## What buyers need", "",
               "- The Claude desktop app and a paid Claude plan (sold separately by Anthropic; heavier use may need a higher plan)",
