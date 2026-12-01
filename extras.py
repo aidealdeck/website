@@ -505,7 +505,7 @@ PICK_HTML = r"""<dialog id="pick" aria-label="Pick a card">
 <div class="pk-row" id="pk-row">__CARDS__</div>
 <p class="pk-need" id="pick-msg" role="status" hidden></p>
 <form id="pick-form" novalidate><input type="email" name="email" inputmode="email" placeholder="Your email" autocomplete="email" aria-label="Your email"><button class="btn block" type="submit">Shuffle the deck</button></form>
-<p class="fine">Prizes: 5%, 10%, 15% or 20% off. One prize per email. We email it to you once.</p>
+<p class="fine">Prizes: 5%, 10%, 15% or 20% off. One prize per email. We email your prize, then one free Ai prompt a day. Unsubscribe in one click.</p>
 </div>
 <div data-p="won" hidden>
 <div class="eyebrow" id="pk-eye">You won</div>
@@ -529,7 +529,7 @@ function keep(j){if(j&&j.code)set('pkPrize',JSON.stringify({pct:j.pct,label:j.la
 function deck(){var a=document.querySelector('a[data-buy="The AI Agent Deck"][href*="wanted=true"]');return a?a.getAttribute('href'):'https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true';}
 function won(j,quiet){var w=document.getElementById('pk-won'),u=document.getElementById('pk-until'),g=document.getElementById('pk-go'),f=document.getElementById('pk-fine'),e=document.getElementById('pk-eye');
 e.textContent=quiet?'Your prize':j.again?'You already picked':'You won';
-if(j.pct>0&&j.code){apply(j);w.textContent=(j.label||j.pct+'% off')+' anything';u.textContent='Good until '+j.until+'.';g.textContent='Use it on the Deck';g.href=deck();f.textContent='Your code is '+j.code+'. It is already added to every buy button here, so you do not need to type it.';}
+if(j.pct>0&&j.code){apply(j);w.textContent=(j.label||j.pct+'% off')+' anything';u.textContent='Good until '+j.until+'.';g.textContent='Use it on the Deck';g.href=deck();f.textContent='Your code is '+j.code+'. It is already added to every buy button here, so you do not need to type it.'+(j.again||quiet?'':' Your free daily Ai prompt starts tomorrow.');}
 else if(j.pct>0){w.textContent='Your prize has ended';u.textContent='It was good until '+j.until+'.';g.textContent='Keep looking';g.href='#';f.textContent='';}
 else{w.textContent='2 free cards';u.textContent='Listing Watchdog + Morning Brief.';g.textContent='Keep looking';g.href='#';f.textContent='We just emailed them to you.';}
 g.hidden=!(j.pct>0);
