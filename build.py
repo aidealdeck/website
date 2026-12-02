@@ -299,7 +299,7 @@ def main():
                        extras.video_ld("Watch the cards go to work", "A 28-second look at the five AiDealDeck cards.", "cards-go-to-work", 28)],
         "numbers/index.html": [extras.card_ld(extras.CARDS[0], extras.SITE + "/numbers/"), extras.faq_ld(plain_faq)],
     }
-    SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "my-deck/index.html")
+    SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "my-deck/index.html", "daily/index.html")
     sitemap = []
     for meta, body in pages:
         name = meta["out"]
@@ -308,6 +308,7 @@ def main():
                  .replace("{{TOPNOTE}}", meta["topnote"]).replace("{{TOPBTN}}", meta["topbtn"] or '<a class="btn sm" href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49">Build your Deck</a>').replace("{{PIXEL_EXTRA}}", meta["pixel"]).replace("{{LD}}", ld))
         if meta["path"] == "/": h = h.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preload" as="image" href="/assets/video/start-to-finish-phone.jpg?v=21" media="(max-width:900px)" fetchpriority="high">\n<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
         tail = extras.nudge(URLS["FREE"], bar=False) + extras.chat()
+        if name == "daily/index.html": tail = extras.chat()
         if name == "go/index.html":
             _gn = extras.nudge(URLS["FREE"]).replace("__DECK__", URLS["DECK"]).replace('<a href="/how-to/" data-daily="1" class="mfree">Free daily prompt</a>', "")
             tail = _gn + extras.chat() + "<script>(function(){var mb=document.getElementById('mbar');if(!mb||!('IntersectionObserver' in window))return;var on={};mb.style.display='none';var io=new IntersectionObserver(function(es){es.forEach(function(e){on[e.target.__i]=e.isIntersecting;});var any=false;for(var k in on)if(on[k])any=true;mb.style.display=any?'none':'';});[].forEach.call(document.querySelectorAll('.hero.golp a.btn[data-buy],#closer a.btn[data-buy]'),function(b,i){if(mb.contains(b))return;b.__i=i;io.observe(b);});})();</script>"

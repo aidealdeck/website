@@ -1,0 +1,85 @@
+<!--META {"out": "daily/index.html", "path": "/daily/", "title": "Free Ai prompt for real estate pros, every day | AiDealDeck", "desc": "Get one free Ai prompt by email every morning, made for real estate pros. Copy it, paste it into Claude, done. Unsubscribe in one click.", "topnote": "", "topbtn": "", "pixel": ""} -->
+
+<style>
+#dy{max-width:560px;margin:0 auto;text-align:center}
+#dy .box{background:#fff;color:var(--navy);border:1px solid #e6dfcd;border-radius:18px;padding:28px 24px;margin:0 auto;box-shadow:0 14px 40px rgba(14,23,48,.08)}
+#dy input[type=email]{width:100%;box-sizing:border-box;padding:16px 14px;font:inherit;font-size:18px;border:2px solid var(--navy);border-radius:10px;text-align:center}
+#dy .ok{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#2e7d4f;color:#fff;margin:0 auto 10px}
+#dy .cardlist{display:grid;gap:10px;margin-top:16px}
+#dy .cardlist a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--gold);border-radius:12px;color:var(--navy);text-decoration:none;font-weight:700;text-align:left}
+#dy .cardlist a:hover{background:#faf6ea}
+#dy .cardlist a i{font-style:normal;white-space:nowrap;color:#9a7b2f}
+#dy .skip{display:block;margin:18px auto 0;background:none;border:0;font:inherit;font-size:15px;color:#5b6475;text-decoration:underline;cursor:pointer}
+#dy h2{font-size:clamp(24px,4.5vw,30px);margin:6px 0 8px;color:var(--navy)}
+#dy .box p{color:var(--navy)}
+#dy .sub{font-size:clamp(17px,4.4vw,22px)}
+#dy [hidden]{display:none!important}
+</style>
+
+<section class="hero" style="padding-top:48px;padding-bottom:56px"><div class="wrap"><div id="dy">
+
+<div data-s="email">
+<span class="pill">Free every day</span>
+<h1 style="font-size:clamp(30px,6vw,46px);margin:14px 0 10px">Get a free Ai prompt <em>every morning.</em></h1>
+<p class="sub" style="margin:0 auto 22px">Made for real estate pros.<br>Copy it. Paste it into Claude.</p>
+<div class="box">
+<form id="dy-form"><input type="email" name="email" required maxlength="120" placeholder="Your email address" autocomplete="email" aria-label="Your email address">
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn block" type="submit" style="margin-top:12px">Send my daily prompt</button></form>
+<p class="fine" id="dy-msg" aria-live="polite" style="margin-top:10px"></p>
+<p class="fine" style="margin-top:4px">By sending, you agree to our <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy</a>. One prompt a day, with offers. Unsubscribe in one click.</p>
+</div>
+</div>
+
+<div data-s="deck" hidden>
+<div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1 style="font-size:clamp(30px,6vw,44px);margin:4px 0 6px">You are good to go!</h1>
+<p class="sub" style="margin:0 auto 24px">Today's prompt is on its way.<br>Check your email.</p>
+<div class="box">
+<div class="eyebrow">Want Claude to do more of the work?</div>
+<h2>Get all 7 cards in the Deck for <s class="strike sm">$199</s> $49</h2>
+<p style="margin:0 0 18px">Your numbers, listings, leads, money and assistant.<br>Plus 2 bonus cards.</p>
+<a class="btn block" href="{{DECK}}" data-buy="The AI Agent Deck" data-value="49">Build your Deck: $49</a>
+<button type="button" class="skip" data-next="card">No thanks</button>
+<p class="fine" style="margin-top:12px">$49 through Dec 6. The price goes to $199 on Dec 7.</p>
+</div>
+</div>
+
+<div data-s="card" hidden>
+<div class="box">
+<div class="eyebrow">Just need one thing?</div>
+<h2>Pick one card for <s class="strike sm">$49</s> $19</h2>
+<p style="margin:0">Pick the one that helps you most.</p>
+<div class="cardlist">
+<a href="{{KPI}}" data-buy="Real Estate KPI Tracker" data-value="19">KPI Tracker <i>Get this card: $19</i></a>
+<a href="{{LISTING}}" data-buy="Listing Exposure Playbook" data-value="19">Listing Exposure Playbook <i>Get this card: $19</i></a>
+<a href="{{LEAD}}" data-buy="Lead-for-Life System" data-value="19">Lead-for-Life System <i>Get this card: $19</i></a>
+<a href="{{GCI}}" data-buy="Commission &amp; GCI Ledger" data-value="19">Commission &amp; GCI Ledger <i>Get this card: $19</i></a>
+<a href="{{VA}}" data-buy="VA Playbook &amp; Scorecard" data-value="19">VA Playbook &amp; Scorecard <i>Get this card: $19</i></a>
+</div>
+<button type="button" class="skip" data-next="done">No thanks, I am all set</button>
+<p class="fine" style="margin-top:12px">$19 through Dec 6. The price goes to $49 on Dec 7.</p>
+</div>
+</div>
+
+<div data-s="done" hidden>
+<div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1 style="font-size:clamp(30px,6vw,44px);margin:4px 0 6px">All set.</h1>
+<p class="sub" style="margin:0 auto 22px">Watch your inbox every morning.</p>
+<a class="btn" href="/tips/">See all 31 tips</a>
+</div>
+
+</div></div></section>
+
+<script>
+(function(){var root=document.getElementById('dy'),f=document.getElementById('dy-form'),m=document.getElementById('dy-msg');
+function go(s){root.querySelectorAll('[data-s]').forEach(function(x){x.hidden=x.getAttribute('data-s')!==s;});window.scrollTo(0,0);if(window.gtag)gtag('event','daily_page_step',{content_type:s});}
+root.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b)go(b.getAttribute('data-next'));});
+f.addEventListener('submit',function(e){e.preventDefault();var v=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)){m.textContent='Please check your email address.';f.email.focus();return;}
+var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
+fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',credentials:'omit',body:JSON.stringify({action:'daily',email:v,website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;
+if(j&&j.ok){m.textContent='';try{localStorage.setItem('dpDone','1');localStorage.setItem('dpSeen','1');}catch(x){}if(window.gtag)gtag('event','generate_lead',{method:'daily_prompt',page:location.pathname});if(window.fbq)fbq('track','Lead',{content_name:'Daily prompt'});go('deck');}
+else{m.textContent=(j&&j.error==='email')?'That email address does not look right.':'We could not send it just now. Please try again.';}
+}).catch(function(){b.disabled=false;m.textContent='We could not send it just now. Please try again.';});});
+})();
+</script>
