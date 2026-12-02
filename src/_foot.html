@@ -35,8 +35,8 @@
 function busy(){return !!document.querySelector('dialog[open]');}
 function open(why){if(busy())return;d.showModal();try{localStorage.setItem('dpSeen','1');}catch(e){}if(window.gtag)gtag('event','daily_prompt_shown',{content_type:why,content_id:location.pathname});}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-daily]');if(a){e.preventDefault();open('click');try{f.email.focus();}catch(x){}}});
-if(location.hash==='#daily')setTimeout(function(){open('link');try{f.email.focus();}catch(x){}},500);
-var p=location.pathname;if(p==='/how-to/'||p==='/tips/'){var seen=false;try{seen=localStorage.getItem('dpSeen')==='1'||localStorage.getItem('dpDone')==='1';}catch(e){}if(!seen)setTimeout(function(){open('learn_auto');},6000);}
+if(location.hash==='#daily'){var lm=document.getElementById('linkme');if(lm){window.ADD_quiet=1;try{sessionStorage.setItem('nudge','1');}catch(x){}setTimeout(function(){try{(document.getElementById('tod')||lm).scrollIntoView({block:'center'});lm.email.focus({preventScroll:true});}catch(x){}},300);}else setTimeout(function(){open('link');try{f.email.focus();}catch(x){}},500);}
+var p=location.pathname;if(p==='/how-to/'||p==='/tips/'){var seen=false;try{seen=localStorage.getItem('dpSeen')==='1'||localStorage.getItem('dpDone')==='1';}catch(e){}if(!seen)setTimeout(function(){if(!window.ADD_quiet)open('learn_auto');},6000);}
 f.addEventListener('submit',function(e){e.preventDefault();var v=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)){m.textContent='Please check your email address.';return;}
 var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
 fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',credentials:'omit',body:JSON.stringify({action:'daily',email:v,website:f.website.value,page:location.pathname})}).then(function(r){return r.json();}).then(function(j){b.disabled=false;
