@@ -298,8 +298,10 @@ def main():
                        extras.video_ld("The KPI Tracker card", "A 24-second look at the KPI Tracker card and an example board with sample numbers.", "kpi-tracker", 24),
                        extras.video_ld("Watch the cards go to work", "A 28-second look at the five AiDealDeck cards.", "cards-go-to-work", 28)],
         "numbers/index.html": [extras.card_ld(extras.CARDS[0], extras.SITE + "/numbers/"), extras.faq_ld(plain_faq)],
+        "tips/index.html": [extras.video_ld("How does AiDealDeck work?", "A 40-second look at how the AiDealDeck cards become Ai workers that run on a schedule in a real estate business.", "start-to-finish", 39),
+                            extras.video_ld("See the KPI Tracker work", "A 53-second look at the Real Estate KPI Tracker: Claude sets it up, then shows where deals leak and the one number to hit each week.", "dashboard-demo", 53)],
     }
-    SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "my-deck/index.html", "daily/index.html")
+    SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "my-deck/index.html")
     sitemap = []
     for meta, body in pages:
         name = meta["out"]
@@ -319,6 +321,7 @@ def main():
             if _kpi:
                 _nudge = re.sub(r'<a href="[^"]*" data-buy="Free bonus cards" data-value="0" class="mfree">2 free cards</a>', '<a href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19" class="mfree">KPI Tracker: $19</a>', _nudge)
             tail = (extras.reviews() if name == "index.html" else "") + _band + _nudge + extras.pick().replace("__FREE__", URLS["FREE"]) + extras.chat()
+        if name not in ("go/index.html", "daily/index.html", "feedback/index.html", "unsubscribe/index.html", "my-deck/index.html", "start/index.html"): tail += extras.offer_after()
         f = foot.replace("{{PHONE_TEL}}", extras.PHONE_TEL).replace("{{PHONE}}", extras.PHONE_DISPLAY)
         page = render(h + body + tail + f)
         def _lazy(m):
@@ -333,9 +336,9 @@ def main():
         assert not leftover, f"{name}: unreplaced {leftover[:3]}"
         dest = os.path.join(OUT, name)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        if name in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html"): page = page.replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"', 'content="noindex,follow"')
+        if name in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html", "daily/index.html"): page = page.replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"', 'content="noindex,follow"')
         open(dest, "w").write(ai_case(page))
-        if name not in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html"): sitemap.append(meta["path"])
+        if name not in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html", "daily/index.html"): sitemap.append(meta["path"])
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     open(os.path.join(OUT, "CNAME"), "w").write("aidealdeck.com\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
