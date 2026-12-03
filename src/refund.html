@@ -1,0 +1,79 @@
+<!--META {"out": "refund/index.html", "path": "/refund/", "title": "7-day money-back guarantee | AiDealDeck", "desc": "How the AiDealDeck 7-day money-back guarantee works: ask within 7 days, answer a few questions, agree to delete the files, and our team reviews it.", "topnote": "", "topbtn": "", "pixel": ""} -->
+<style>#dealbar,#freepill,.mbar{display:none!important}
+.rf .rfcard{background:#fff;border:2px solid #13203F;border-radius:20px;padding:24px 22px 26px;box-shadow:0 10px 26px rgba(14,23,48,.08);display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 20px;min-width:0;color:var(--navy)}
+.rf .rfcard>*{min-width:0}.rf .rfcard select,.rf .rfcard input:not([type=checkbox]),.rf .rfcard textarea{width:100%;max-width:100%;box-sizing:border-box}
+.rf .rfcard>h2{font-size:23px;line-height:1.2;margin:0;display:flex;align-items:center;gap:12px}
+.rf .rfcard>h2 i{font-style:normal;flex:0 0 36px;height:36px;border-radius:50%;background:#D4AE5C;color:#13203F;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+.rf label{display:flex;flex-direction:column;gap:8px;font-weight:600}
+.rf label.ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500}.rf label.ck input{margin-top:4px;flex:0 0 auto;width:20px;height:20px}
+.rfsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 0;text-align:left}
+.rfsteps div{background:#fff;border:2px solid #e3ddd0;border-radius:16px;padding:16px 16px 14px;color:var(--navy)}
+.rfsteps b{display:block;font-size:17px;margin:4px 0 4px}.rfsteps span{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#D4AE5C;color:#13203F;font-weight:800;align-items:center;justify-content:center}
+.rfsteps p{margin:0;font-size:15px;line-height:1.45}
+</style>
+<section class="hero" style="padding-top:52px;padding-bottom:52px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
+<span class="pill">For buyers</span>
+<h1 style="margin-top:14px">7-day money-back guarantee</h1>
+<p class="sub" style="margin:14px auto 0;text-align:center">Tried it and it did not work for you?<br>Ask within 7 days. Here is how it works.</p>
+</div></div></section>
+<section><div class="narrow">
+<div class="rfsteps">
+<div><span>1</span><b>Ask within 7 days</b><p>Send this form within 7 days of your purchase.</p></div>
+<div><span>2</span><b>Answer a few questions</b><p>Tell us what you tried and what did not work.</p></div>
+<div><span>3</span><b>Delete the files</b><p>Agree to delete every file and not share them.</p></div>
+<div><span>4</span><b>We review it</b><p>Our team reviews each request. If approved, you get your money back.</p></div>
+</div>
+<p class="fine" style="margin:18px 0 0;text-align:center">Refunds are not automatic. A short email that says "it did not work" is not enough: we need the form below. If approved, the full price of that order goes back to the card you paid with, through Gumroad. One refund per person. Not for orders whose files were shared, sold or posted, or that have a chargeback open. Full rules are in the <a href="/terms/">Terms</a>, section 5.</p>
+<p class="fine" style="margin:8px 0 26px;text-align:center">A file missing or will not open? You do not need a refund. Email <a href="mailto:support@aidealdeck.com">support@aidealdeck.com</a> and we fix it.</p>
+
+<form id="rf" class="rf" novalidate>
+<div class="rfcard"><h2><i>1</i>Your order</h2>
+<label>Email you used at checkout<input type="email" name="email" maxlength="120" autocomplete="email" required></label>
+<label>What did you buy?
+<select name="product" required><option value="">Choose one</option><option>The Ai Agent Deck (all 7 cards)</option><option>Real Estate KPI Tracker</option><option>Listing Exposure Playbook</option><option>Lead-for-Life System</option><option>Commission &amp; GCI Ledger</option><option>VA Playbook &amp; Scorecard</option><option>Another card</option></select></label>
+<label>Date you bought it<input type="date" name="date" required></label>
+</div>
+<div class="rfcard"><h2><i>2</i>What you tried</h2>
+<label>Did you paste the prompt into the Claude desktop app?
+<select name="pasted" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
+<label>Which cards did you try to set up?<input name="tried" maxlength="200" required></label>
+<label>What happened? What did not work? <span class="fine">A few sentences, please.</span>
+<textarea name="what" maxlength="1200" rows="4" required></textarea></label>
+<label>Did you ask us for help first?
+<select name="help" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
+<label>What would have made it work for you? <span class="fine">Optional.</span>
+<textarea name="better" maxlength="600" rows="2"></textarea></label>
+</div>
+<div class="rfcard"><h2><i>3</i>You agree</h2>
+<label class="ck"><input type="checkbox" name="a1" required> <span>I bought within the last 7 days.</span></label>
+<label class="ck"><input type="checkbox" name="a2" required> <span>If my refund is approved, I will delete every AiDealDeck file, including copies on my computer, in Google Drive or other storage, and in Claude, and stop using them.</span></label>
+<label class="ck"><input type="checkbox" name="a3" required> <span>I have not shared, sold or posted the files, and I will not.</span></label>
+<label class="ck"><input type="checkbox" name="a4" required> <span>I understand the team reviews each request and a refund is not automatic.</span></label>
+</div>
+<button class="btn" type="submit">Send my refund request</button>
+<p class="fine" id="rfmsg" aria-live="polite" style="text-align:center"></p>
+</form>
+<div id="rfdone" hidden style="text-align:center;padding:26px;border:2px dashed #C9A24B;border-radius:16px;background:#fff;color:var(--navy)">
+<p style="font-weight:700;font-size:20px;margin:0 0 8px">Almost done: press Send in your email app.</p>
+<p style="margin:0 0 14px">Your email app opened with your answers filled in. Send it from the email you used at checkout so we can find your order. We reply within 2 business days.</p>
+<p class="fine" style="margin:0 0 8px">Email app did not open? Copy your answers and email them to <b>support@aidealdeck.com</b> with the subject "Refund request".</p>
+<p><button type="button" class="btn" id="rfcopy">Copy my answers</button></p>
+</div>
+</div></section>
+<script>
+(function(){var f=document.getElementById('rf'),m=document.getElementById('rfmsg'),done=document.getElementById('rfdone'),txt='';
+f.addEventListener('submit',function(e){e.preventDefault();
+var bad=[].filter.call(f.querySelectorAll('[required]'),function(x){return x.type==='checkbox'?!x.checked:!String(x.value).trim();});
+if(bad.length){m.textContent=bad[0].type==='checkbox'?'Please tick all 4 boxes.':'Please fill in every question.';bad[0].focus();return;}
+if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(f.email.value.trim())){m.textContent='That email does not look right.';f.email.focus();return;}
+if(f.what.value.trim().length<30){m.textContent='Please tell us a little more about what did not work.';f.what.focus();return;}
+txt='REFUND REQUEST (7-day guarantee)\n\nCheckout email: '+f.email.value.trim()+'\nProduct: '+f.product.value+'\nPurchase date: '+f.date.value+
+'\n\nPasted the prompt into Claude desktop: '+f.pasted.value+'\nCards tried: '+f.tried.value.trim()+'\nWhat did not work: '+f.what.value.trim()+
+'\nAsked for help first: '+f.help.value+'\nWhat would have helped: '+(f.better.value.trim()||'(no answer)')+
+'\n\nI agree:\n- I bought within the last 7 days.\n- If approved, I will delete every AiDealDeck file (computer, cloud storage and Claude) and stop using them.\n- I have not shared, sold or posted the files, and I will not.\n- I understand the team reviews each request and a refund is not automatic.\n\nSent from aidealdeck.com/refund on '+new Date().toLocaleString();
+if(window.gtag)gtag('event','refund_request',{content_type:f.product.value});
+location.href='mailto:support@aidealdeck.com?subject='+encodeURIComponent('Refund request: '+f.product.value)+'&body='+encodeURIComponent(txt);
+f.hidden=true;done.hidden=false;try{done.scrollIntoView({behavior:'smooth',block:'start'});}catch(x){}});
+document.getElementById('rfcopy').addEventListener('click',function(){var b=this;try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied';});}catch(x){}});
+})();
+</script>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms and refund policy | AiDealDeck</title>
-<meta name="description" content="Terms for buying and using AiDealDeck products, including the all-sales-final refund policy, the license for your team and what the cards do not do.">
+<meta name="description" content="Terms for buying and using AiDealDeck products, including the 7-day money-back guarantee and refund rules, the license for your team and what the cards do not do.">
 <meta property="og:title" content="Terms and refund policy | AiDealDeck">
-<meta property="og:description" content="Terms for buying and using AiDealDeck products, including the all-sales-final refund policy, the license for your team and what the cards do not do.">
+<meta property="og:description" content="Terms for buying and using AiDealDeck products, including the 7-day money-back guarantee and refund rules, the license for your team and what the cards do not do.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AiDealDeck">
 <meta property="og:image" content="https://aidealdeck.com/assets/og.png?v=2">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="624">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Terms and refund policy | AiDealDeck">
-<meta name="twitter:description" content="Terms for buying and using AiDealDeck products, including the all-sales-final refund policy, the license for your team and what the cards do not do.">
+<meta name="twitter:description" content="Terms for buying and using AiDealDeck products, including the 7-day money-back guarantee and refund rules, the license for your team and what the cards do not do.">
 <meta name="twitter:image" content="https://aidealdeck.com/assets/og.png?v=2">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="theme-color" content="#0E1730">
@@ -126,7 +126,9 @@ window.addEventListener('pagehide',flush);
 <p><b>Rewards, codes and prizes.</b> From time to time we offer free cards, referral rewards, creator codes, prizes from our Pick a card game, waitlist discounts and other offers. Each one is limited to one per person unless we say otherwise, has no cash value, cannot be sold or transferred, and cannot be combined with another offer unless the checkout allows it. A free card that comes with a purchase is only given when that purchase is completed and not refunded. We may change or end any offer at any time for people who have not yet earned it, and we may cancel a reward that was gained by fraud, by self-referral or by breaking these Terms.</p>
 
 <h2>5. Refunds</h2>
-<p>Because the files are delivered instantly and you keep them, all sales are final, except where a law that applies to you gives you a refund right that cannot be waived.</p>
+<p><b>7-day money-back guarantee.</b> If you tried a Product and it did not work for you, you can ask for a refund within 7 days of your purchase. To ask, you must fill out the refund form at <a href="/refund/">aidealdeck.com/refund</a>, answer its questions about what you tried, and agree in writing to delete every copy of the Product files (on your devices, in cloud storage and in Claude), stop using them, and not share, sell or post them. An email or message that only says the Product did not work is not a refund request.</p>
+<p>Our team reviews each request. Refunds are not automatic, and we decide each one in good faith. If we approve it, we refund the full price you paid for that order to your original payment method through Gumroad. We may deny a request that is made after 7 days, that does not complete the form, where the files were shared, sold or posted, where a chargeback or payment dispute is open, or where the same person has had a refund before. One refund per person. Free cards, rewards and prizes have no cash value and are not refunded. If we refund an order, any license, reward or free card that came with it ends.</p>
+<p>Outside this guarantee, all sales are final, except where a law that applies to you gives you a refund right that cannot be waived.</p>
 <p>If a file is missing, damaged or will not open, email us within 30 days of purchase. We will fix it or send a working copy. If we cannot, we will refund that Product.</p>
 <p>If you file a chargeback or payment dispute instead of contacting us first, your license ends while the dispute is open (see Section 8).</p>
 
@@ -395,6 +397,7 @@ if(document.readyState!=='loading')fix(document);else document.addEventListener(
 document.addEventListener('submit',function(e){try{var i=e.target.querySelector&&e.target.querySelector('input[type=email]');if(i&&/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(i.value.trim()))localStorage.setItem('addEm',i.value.trim().toLowerCase());}catch(x){}},true);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-buy="The AI Agent Deck"]');if(!a||String(a.href).indexOf('shop.aidealdeck.com')<0)return;try{var em=localStorage.getItem('addEm');if(!em||localStorage.getItem('addCart'))return;localStorage.setItem('addCart','1');var b=JSON.stringify({action:'cart',email:em,page:location.pathname});if(navigator.sendBeacon)navigator.sendBeacon(U,b);else fetch(U,{method:'POST',credentials:'omit',body:b,keepalive:true});}catch(x){}},true);})();</script>
 <script>/* Dec 2: inside the Facebook or Instagram app, add a help line under the main buy buttons. */
+(function(){[].forEach.call(document.querySelectorAll('a.btn[data-buy]'),function(a){if(a.closest('header,#mbar,.mbar')||location.pathname==='/refund/')return;var par=(a.parentNode.tagName==='P'?a.parentNode:a);var host=(a.parentNode.tagName==='P'?a.parentNode.parentNode:a.parentNode);var nx=par.nextElementSibling;if(nx&&nx.classList&&nx.classList.contains('mbg'))return;var p=document.createElement('p');p.className='fine mbg';p.style.cssText='margin:8px auto 0;font-size:13px;font-weight:600;text-align:center;color:'+getComputedStyle(host).color;p.innerHTML='<span style="white-space:nowrap">✓ 7-day money-back guarantee.</span> <a href="/refund/" style="color:inherit;text-decoration:underline;white-space:nowrap">Conditions apply</a>';par.insertAdjacentElement('afterend',p);});})();
 (function(){if(!/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent||''))return;var n=0;[].forEach.call(document.querySelectorAll('a.btn[data-buy]'),function(a){if(n>=4||a.closest('dialog,header,#mbar,.mbar'))return;var p=document.createElement('p');p.className='fine';var host=(a.parentNode.tagName==='P'?a.parentNode.parentNode:a.parentNode);p.style.cssText='margin:8px auto 0;font-size:13px;font-weight:600;text-align:center;color:'+getComputedStyle(host).color;p.textContent='Checkout not loading? Tap \u22EF at the top, then Open in browser.';(a.parentNode.tagName==='P'?a.parentNode:a).insertAdjacentElement('afterend',p);n++;});})();</script>
 </body>
 </html>

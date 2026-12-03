@@ -35,7 +35,7 @@ SNIP = {
             '<div class="t">The AI<br>Agent Deck</div><div class="bar"></div><div class="s">All 7 cards</div></div>'
             '<div class="badge"><small><s>$199</s></small><b>$49</b></div></div>'),
     "BUYFINE": ('By buying, you agree to the <a href="/terms/">Terms</a>. Needs the Claude desktop app and a paid Claude plan '
-                '(Claude Pro is currently $20/month), sold separately by Anthropic; heavier use may need a higher plan. Claude helps you set it up; it is do-it-yourself. All sales are final. Sales tax is added at checkout where it applies.'),
+                '(Claude Pro is currently $20/month), sold separately by Anthropic; heavier use may need a higher plan. Claude helps you set it up; it is do-it-yourself. 7-day money-back guarantee, <a href="/refund/">conditions apply</a>. Sales tax is added at checkout where it applies.'),
 }
 
 FAQ = [
@@ -46,7 +46,7 @@ FAQ = [
     ("What else do I need?", "The Claude desktop app and a paid Claude plan (Claude Pro is currently $20/month), sold separately by Anthropic. The more cards you run and the more often they update, the more of your Claude plan they use, so you may need a higher plan as you grow. Google Sheets or Excel. A CRM is optional; if Claude has a connector for it, Claude can read it directly."),
     ("Will it contact my leads for me?", "No. It drafts messages for you to review and send. It never texts, calls or emails anyone on its own."),
     ("Will it get me more deals?", "We don't promise more leads, listings, closings or income. It shows you your numbers and what needs you; results depend on your work."),
-    ("Can I get a refund?", "All sales are final because the files are delivered instantly and you keep them. Please read this page and the Terms before you buy. If a file is missing or won't open, email us and we'll fix it."),
+    ("Can I get a refund?", "Yes, with a 7-day money-back guarantee. If you tried it and it did not work for you, fill out the short form at aidealdeck.com/refund within 7 days of buying. You answer a few questions about what you tried, and you agree to delete the files and not share them. Our team reviews each request. If approved, you get your money back to the card you paid with. Refunds are not automatic, and an email that only says it did not work is not enough. If a file is missing or will not open, you do not need a refund: email us and we fix it."),
     ("Do I get a spreadsheet or a dashboard?", "Both are in the box and you choose. Every card comes with a workbook for Google Sheets or Excel. During setup Claude asks whether you want a live dashboard as your main view; if you say yes, Claude builds it for you inside Claude from your own numbers, and the workbook stays as the place your data lives. You can <a href=\"/demo/\">try a sample dashboard</a> before you buy."),
     ("Can I try it before I buy?", "Yes. Two cards are free: the <a href=\"/free/\">Listing Watchdog and Morning Brief</a>. There is also a <a href=\"/demo/\">live demo of the KPI dashboard</a> with sample data."),
     ("Can I talk to someone?", "Yes. Call " + extras.PHONE_DISPLAY + " any time; Sarah answers around the clock and can walk you through the cards. Or email support@aidealdeck.com."),

@@ -7,11 +7,13 @@ PHONE_DISPLAY = "(414) 946-6479"
 PHONE_TEL = "+14149466479"
 SUBSCRIBE = "https://shop.aidealdeck.com/subscribe"
 SALE_ENDS = "2026-12-06"
-# Google merchant listing fields: digital download, emailed at once, all sales final.
+# Google merchant listing fields: digital download, emailed at once, 7-day refund window (reviewed).
 OFFER_EXTRA = {
     "validFrom": "2026-11-24",
     "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US",
-                                "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"},
+                                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                                "merchantReturnDays": 7, "returnFees": "https://schema.org/FreeReturn",
+                                "merchantReturnLink": "https://aidealdeck.com/refund/"},
     "shippingDetails": {"@type": "OfferShippingDetails",
                         "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "USD"},
                         "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"},
