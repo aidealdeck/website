@@ -108,10 +108,11 @@ window.addEventListener('pagehide',flush);
 .rf .rfcard>h2 i{font-style:normal;flex:0 0 36px;height:36px;border-radius:50%;background:#D4AE5C;color:#13203F;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
 .rf label{display:flex;flex-direction:column;gap:8px;font-weight:600}
 .rf label.ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500}.rf label.ck input{margin-top:4px;flex:0 0 auto;width:20px;height:20px}
-.rfsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 0;text-align:left}
+.rfsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 0;text-align:left}
 .rfsteps div{background:#fff;border:2px solid #e3ddd0;border-radius:16px;padding:16px 16px 14px;color:var(--navy)}
 .rfsteps b{display:block;font-size:17px;margin:4px 0 4px}.rfsteps span{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#D4AE5C;color:#13203F;font-weight:800;align-items:center;justify-content:center}
 .rfsteps p{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:520px){.rfsteps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="hero" style="padding-top:52px;padding-bottom:52px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
 <span class="pill">For buyers</span>
@@ -370,7 +371,7 @@ fetch(URL_,{method:'POST',credentials:'omit',body:JSON.stringify({action:'chat',
 function busy(){return !!document.querySelector('dialog[open]');}
 function open(why){if(busy())return;d.showModal();try{localStorage.setItem('dpSeen','1');}catch(e){}if(window.gtag)gtag('event','daily_prompt_shown',{content_type:why,content_id:location.pathname});}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-daily]');if(a){e.preventDefault();open('click');try{f.email.focus();}catch(x){}}});
-if(location.pathname==='/tips/')window.ADD_quiet=1;
+if(location.pathname==='/tips/'||location.pathname==='/refund/'||location.pathname==='/terms/')window.ADD_quiet=1;
 if(location.hash==='#daily'){var lm=document.getElementById('linkme');if(lm){window.ADD_quiet=1;try{sessionStorage.setItem('nudge','1');}catch(x){}setTimeout(function(){try{(document.getElementById('tod')||lm).scrollIntoView({block:'center'});lm.email.focus({preventScroll:true});}catch(x){}},300);}else setTimeout(function(){open('link');try{f.email.focus();}catch(x){}},500);}
 var p=location.pathname;if(p==='/how-to/'||p==='/tips/'){var seen=false;try{seen=localStorage.getItem('dpSeen')==='1'||localStorage.getItem('dpDone')==='1';}catch(e){}if(!seen)setTimeout(function(){if(!window.ADD_quiet)open('learn_auto');},6000);}
 f.addEventListener('submit',function(e){e.preventDefault();var v=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)){m.textContent='Please check your email address.';return;}

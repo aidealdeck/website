@@ -6,10 +6,11 @@
 .rf .rfcard>h2 i{font-style:normal;flex:0 0 36px;height:36px;border-radius:50%;background:#D4AE5C;color:#13203F;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
 .rf label{display:flex;flex-direction:column;gap:8px;font-weight:600}
 .rf label.ck{flex-direction:row;align-items:flex-start;gap:10px;font-weight:500}.rf label.ck input{margin-top:4px;flex:0 0 auto;width:20px;height:20px}
-.rfsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 0;text-align:left}
+.rfsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 0;text-align:left}
 .rfsteps div{background:#fff;border:2px solid #e3ddd0;border-radius:16px;padding:16px 16px 14px;color:var(--navy)}
 .rfsteps b{display:block;font-size:17px;margin:4px 0 4px}.rfsteps span{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#D4AE5C;color:#13203F;font-weight:800;align-items:center;justify-content:center}
 .rfsteps p{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:520px){.rfsteps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="hero" style="padding-top:52px;padding-bottom:52px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
 <span class="pill">For buyers</span>
