@@ -88,7 +88,7 @@ class _M:
 VIDEO = '''<section id="how" class="sand">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 40 seconds</div><h2 class="h2">How does AiDealDeck work?</h2></div>
-<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=22" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=6" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=23" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=6" type="video/mp4"></video>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 <p class="center" style="margin-top:18px;color:var(--muted)">More cards, more decks and the Jokers are coming. <a href="/waitlist/" data-lead="waitlist"><b>Put me on the waitlist</b></a> and we will tell you first.</p>
 </div>
@@ -97,7 +97,7 @@ VIDEO = '''<section id="how" class="sand">
 VIDEO2 = '''<section class="dark" id="magic">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 34 seconds</div><h2 class="h2">Watch your cards come to life</h2></div>
-<video controls playsinline preload="none" poster="/assets/video/cards-go-to-work.jpg?v=21" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/cards-go-to-work.mp4?v=2" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="/assets/video/cards-go-to-work.jpg?v=22" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/cards-go-to-work.mp4?v=2" type="video/mp4"></video>
 <p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 </div>
 </section>'''
@@ -107,8 +107,7 @@ def cardgrid_html():
     deck = ('<div class="pcard deck">' + SNIP["DECKICON"] +
             '<h3>The full deck: all five cards, two bonus cards and a free daily prompt.</h3>'
             f'<a class="btn block" href="{URLS["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></div>')
-    fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Black Friday launch price</span> through Dec 6. '
-            'From Dec 7: $49 a card, $199 for the Deck.</p>')
+    fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Holiday sale</span> through Jan 31.</p>')
     allin = ('<label class="allin"><input type="checkbox" data-allin> <span><b>Make it the full Deck: all 7 cards for $49</b>'
              '<small>Five single cards would be $95. Tick this and every card below takes you to the $49 Deck instead.</small></span></label>')
     js = ('<script>(function(){document.querySelectorAll("[data-allin]").forEach(function(cb){var box=cb.closest("section")||document;'
@@ -127,8 +126,7 @@ def shop_section(here=None):
         blk = blk.replace("{{" + k + "}}", v)
     for k, v in SNIP.items():
         blk = blk.replace("{{" + k + "}}", v)
-    fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Black Friday launch price</span> through Dec 6. '
-            'From Dec 7: $49 a card, $199 for the Deck.</p>')
+    fine = ('<p class="center fine" style="margin-top:20px"><span data-sale>Holiday sale</span> through Jan 31.</p>')
     if here:
         # card pages: lead with the Deck, then the single cards, with this page's card marked
         k = blk.index('<p class="center wkplus" style="margin-top:40px">Or buy the whole Deck</p>')
@@ -154,7 +152,7 @@ UPSELL = '''
 <p class="lead" style="font-size:16px">All 5 worker cards plus the Listing Watchdog and Morning Brief bonus cards, and a free Ai prompt by email every day. One card alone is $19, so the Deck is 7 cards for the price of about two and a half.</p>
 <a class="btn block" style="margin-top:20px" href="__DECK__" data-buy="The AI Agent Deck" data-value="49">Yes, get the full Deck: $49</a>
 <button type="button" class="no" data-next>No thanks</button>
-<p class="fine" style="margin-top:10px"><span data-sale>Black Friday launch price</span> through Dec 6. The price goes to $199 on Dec 7.</p>
+<p class="fine" style="margin-top:10px"><span data-sale>Holiday sale</span> through Jan 31.</p>
 </div>
 <div data-step="card" hidden>
 <div class="eyebrow">One more option</div>
@@ -187,7 +185,7 @@ def stack_html():
 <div class="eyebrow gold">This is your starting hand</div>
 <h2 class="h2">Start with seven cards. Add more later.</h2>
 <p class="lead" style="margin-left:0">The Deck gives you seven cards today. When we make new cards, each one works with the cards you already have.</p>
-<p class="lead" style="margin-left:0">Get all seven now at the $49 Black Friday launch price.</p>
+<p class="lead" style="margin-left:0">Get all seven now for $49 in the Holiday sale.</p>
 <a class="btn" style="margin-top:28px" href="{URLS["DECK"]}" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a>
 <p style="margin-top:18px;color:#fff">Want to know when a new card comes out? <a href="/waitlist/" data-lead="waitlist" style="color:var(--gold);font-weight:700">Put me on the waitlist</a>.</p>
 <p class="fine" style="margin-top:14px">Future cards are separate products, sold separately when released. No release dates are promised.</p>
@@ -227,7 +225,7 @@ def shots_section():
     figs = "".join(shot_fig(k) for k in SHOT_CAPTIONS)
     if not figs:
         return ""  # no placeholders on the live site
-    vid = '<video controls playsinline preload="none" poster="/assets/video/kpi-tracker-53.jpg?v=21" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/dashboard-demo.mp4?v=2" type="video/mp4"></video><p class="center btnrow" style="margin:18px 0 0"><a class="btn" href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19">Get the KPI Tracker: <s class="strike sm">$49</s> $19 ' + SNIP.get("ARROW", "") + '</a> <a class="btn" href="/demo/" style="background:transparent;color:var(--navy);border:2px solid var(--gold)">Try the live demo</a></p>' + '<p class="center" style="margin:14px 0 0"><a href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49"><b>Or get all 7 cards in the Deck: <s class="strike sm">$199</s> $49</b></a></p>'
+    vid = '<video controls playsinline preload="none" poster="/assets/video/kpi-tracker-53.jpg?v=22" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 8px;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/dashboard-demo.mp4?v=2" type="video/mp4"></video><p class="center btnrow" style="margin:18px 0 0"><a class="btn" href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19">Get the KPI Tracker: <s class="strike sm">$49</s> $19 ' + SNIP.get("ARROW", "") + '</a> <a class="btn" href="/demo/" style="background:transparent;color:var(--navy);border:2px solid var(--gold)">Try the live demo</a></p>' + '<p class="center" style="margin:14px 0 0"><a href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49"><b>Or get all 7 cards in the Deck: <s class="strike sm">$199</s> $49</b></a></p>'
     stills = "".join(shot_fig(k) for k in SHOT_CAPTIONS if k != "live")
     stills = re.sub(r"(<figcaption>[^<]*?) \(sample data\)", r"\1", stills).replace("KPI Tracker spreadsheet dashboard</figcaption>", "KPI Tracker spreadsheet</figcaption>")
     return ('<section class="sand" id="action" style="padding-top:52px;padding-bottom:56px"><div class="wrap"><div class="center"><div class="eyebrow" style="color:var(--gold-dark)">Proof &middot; a real card at work</div><h2 class="h2">Do not take our word for it. Watch one run.</h2><p class="lead">This is the KPI Tracker card, one of the 7. A short screen recording.</p></div>'
@@ -280,8 +278,8 @@ def main():
     for c in extras.CARDS:
         meta = {"out": f"cards/{c['slug']}/index.html", "path": f"/cards/{c['slug']}/",
                 "title": f"{c['name']} for real estate pros | AiDealDeck".replace("&", "&amp;"),
-                "desc": (c["short"] + " Black Friday launch price $19 through Dec 6.").replace("&", "&amp;"),
-                "topnote": "<span data-sale>Black Friday</span>: $19. <b data-left>Ends Dec 6.</b>",
+                "desc": (c["short"] + " Holiday sale: $19 through Jan 31.").replace("&", "&amp;"),
+                "topnote": "<span data-sale>Holiday sale</span>: $19. <b data-left>Ends Jan 31.</b>",
                 "topbtn": "<a class=\"btn sm\" href=\"{{DECK}}\" data-buy=\"The AI Agent Deck\" data-value=\"49\">Build your Deck</a>",
                 "pixel": "fbq('track','ViewContent',{content_name:'" + c["name"].replace("&", "and") + "',value:19,currency:'USD'});",
                 "ld": [extras.card_ld(c, extras.SITE + f"/cards/{c['slug']}/"), extras.faq_ld(plain_faq)]}
@@ -289,7 +287,7 @@ def main():
     long_plain = [(q, re.sub(r"<[^>]+>", "", a)) for q, a, k, c in faq_data.flat()]
     pages.append(({"out": "faq/index.html", "path": "/faq/", "title": "Questions and answers | AiDealDeck",
                    "desc": "Straight answers about AiDealDeck: what the cards do, what you need, setup, price, refunds, privacy and what they do not do.",
-                   "topnote": "<span data-sale>Black Friday</span>: $49. <b data-left>Ends Dec 6.</b>",
+                   "topnote": "<span data-sale>Holiday sale</span>: $49. <b data-left>Ends Jan 31.</b>",
                    "topbtn": "<a class=\"btn sm\" href=\"{{DECK}}\" data-buy=\"The AI Agent Deck\" data-value=\"49\">Build your Deck</a>",
                    "pixel": "", "ld": [extras.faq_ld(long_plain)]}, extras.faq_page(faq_data.FAQ_LONG)))
     LD = {
@@ -308,7 +306,7 @@ def main():
         ld = extras.ld_script(meta.get("ld") or LD.get(name, []))
         h = (head.replace("{{TITLE}}", meta["title"]).replace("{{DESC}}", meta["desc"]).replace("{{PATH}}", meta["path"])
                  .replace("{{TOPNOTE}}", meta["topnote"]).replace("{{TOPBTN}}", meta["topbtn"] or '<a class="btn sm" href="' + URLS["DECK"] + '" data-buy="The AI Agent Deck" data-value="49">Build your Deck</a>').replace("{{PIXEL_EXTRA}}", meta["pixel"]).replace("{{LD}}", ld))
-        if meta["path"] == "/": h = h.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preload" as="image" href="/assets/video/start-to-finish-phone.jpg?v=21" media="(max-width:900px)" fetchpriority="high">\n<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
+        if meta["path"] == "/": h = h.replace('<link rel="preconnect" href="https://fonts.googleapis.com">', '<link rel="preload" as="image" href="/assets/video/start-to-finish-phone.jpg?v=22" media="(max-width:900px)" fetchpriority="high">\n<link rel="preconnect" href="https://fonts.googleapis.com">', 1)
         tail = extras.nudge(URLS["FREE"], bar=False) + extras.chat()
         if name == "daily/index.html": tail = extras.chat()
         if name == "go/index.html":
