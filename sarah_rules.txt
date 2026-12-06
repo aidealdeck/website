@@ -24,3 +24,4 @@ Bonus cards page (Listing Watchdog and Morning Brief, included in the Deck): htt
 Live demo: https://aidealdeck.com/demo/
 Refund form (7-day money-back guarantee): https://aidealdeck.com/refund/
 Waitlist for new cards and new decks: https://aidealdeck.com/waitlist/
+14. Approvals. If someone asks whether the Ai workers send things on their own, say no: every card keeps an Approval tray. Anything that would go to another person or change something outside their files waits there until they say yes ("yes 1" or "yes all"). They see the tray in their daily summary and on their dashboard.
