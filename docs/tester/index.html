@@ -116,62 +116,133 @@ window.addEventListener('pagehide',flush);
 .tf .scale input{display:none}
 .tf .scale input:checked+span{color:#fff}
 .tf .scale label:has(input:checked){background:#13203F;color:#fff}
+.tf .q{margin:0 0 4px}
+.tf .ck{display:flex!important;gap:8px;align-items:flex-start;font-weight:600!important}
+.tf .card{border-top:1px dashed rgba(19,32,63,.2);padding-top:6px;margin-top:14px}
+.tf .card h3{margin:10px 0 0;font-size:17px;color:#13203F}
+#tprog{position:sticky;top:0;z-index:5;background:#fff;padding:8px 0;text-align:center;font-weight:700;color:#13203F;font-size:14px}
+#tprog .bar{height:6px;background:rgba(19,32,63,.12);border-radius:6px;margin-top:4px;overflow:hidden}#tprog .bar i{display:block;height:100%;width:0;background:#13203F}
 .tf .hint{font-weight:500;color:#5a6478;font-size:14px;margin-top:-2px}
 </style>
 <section class="hero" style="padding-top:48px;padding-bottom:30px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
 <span class="pill">Tester feedback</span>
 <h1>Tell us how it <em>really</em> went.</h1>
-<p class="sub" style="margin-left:auto;margin-right:auto"><span class="nw">Thank you for testing The Ai Agent Deck.</span> <span class="nw">Be honest, the good and the bad.</span> <span class="nw">Answer what you can; skip what you can't.</span></p>
+<p class="sub" style="margin-left:auto;margin-right:auto"><span class="nw">Thank you for testing The Ai Agent Deck.</span> <span class="nw">Be honest, the good and the bad.</span> <span class="nw">It is long on purpose.</span> <span class="nw">Answer what you can; skip what you can't.</span> <span class="nw">Your answers save on this device, so you can come back and finish later.</span></p>
 </div></div></section>
 <section style="padding-top:20px"><div class="narrow">
+<div id="tprog"><span id="tpct">0 of 0 answered</span><div class="bar"><i id="tbar"></i></div></div>
 <form id="tf" class="tf" novalidate>
-<fieldset><legend>About you</legend>
-<label for="t_name">First and last name</label><input type="text" id="t_name" autocomplete="name">
-<label for="t_email">Email (the one you used for the Deck)</label><input type="email" id="t_email" autocomplete="email" required>
-<label for="t_market">Your market (city or area)</label><input type="text" id="t_market">
-<label for="t_years">How long have you been in real estate?</label><select id="t_years"><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 3 years</option><option>4 to 10 years</option><option>More than 10 years</option></select>
-<label for="t_team">Do you work solo or on a team?</label><select id="t_team"><option value="">Choose one</option><option>Solo</option><option>Solo with an assistant</option><option>Small team (2 to 5)</option><option>Bigger team (6+)</option><option>Broker or team lead</option></select>
-<label for="t_crm">Which CRM do you use, if any?</label><input type="text" id="t_crm">
-<label>How comfortable are you with tech? (1 = not at all, 5 = very)</label><div class="scale" data-q="Comfort with tech (1-5)">1 2 3 4 5</div>
-<label for="t_claude">Had you used Claude before this?</label><select id="t_claude"><option value="">Choose one</option><option>Never</option><option>A few times</option><option>I use it often</option></select>
+<fieldset><legend>1. About you</legend>
+<div class="q"><label class="ql" for="t_name">First and last name</label><input type="text" id="t_name" autocomplete="name"></div>
+<div class="q"><label class="ql" for="t_email">Email (the one you used for the Deck)</label><input type="email" id="t_email" autocomplete="email" required></div>
+<div class="q"><label class="ql" for="q1">Your market (city or area)</label><input type="text" id="q1"></div>
+<div class="q"><label class="ql" for="q2">How long have you been in real estate?</label><select id="q2"><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 3 years</option><option>4 to 10 years</option><option>More than 10 years</option></select></div>
+<div class="q"><label class="ql" for="q3">About how many deals did you close in the last 12 months?</label><select id="q3"><option value="">Choose one</option><option>0 to 5</option><option>6 to 12</option><option>13 to 24</option><option>25 to 50</option><option>More than 50</option></select></div>
+<div class="q"><label class="ql" for="q4">Do you work solo or on a team?</label><select id="q4"><option value="">Choose one</option><option>Solo</option><option>Solo with an assistant</option><option>Small team (2 to 5)</option><option>Bigger team (6+)</option><option>Broker or team lead</option></select></div>
+<div class="q"><label class="ql">What kind of business do you do? (pick all that fit)</label><div class="row"><label><input type="checkbox" value="Buyers"> Buyers</label><label><input type="checkbox" value="Sellers"> Sellers</label><label><input type="checkbox" value="Rentals"> Rentals</label><label><input type="checkbox" value="Investors"> Investors</label><label><input type="checkbox" value="New construction"> New construction</label><label><input type="checkbox" value="Commercial"> Commercial</label><label><input type="checkbox" value="Land"> Land</label></div></div>
+<div class="q"><label class="ql" for="q5">Which CRM do you use, if any?</label><input type="text" id="q5"></div>
+<div class="q"><label class="ql">Which tools do you use every week? (pick all that fit)</label><div class="row"><label><input type="checkbox" value="Gmail"> Gmail</label><label><input type="checkbox" value="Outlook"> Outlook</label><label><input type="checkbox" value="Google Calendar"> Google Calendar</label><label><input type="checkbox" value="Google Sheets"> Google Sheets</label><label><input type="checkbox" value="Excel"> Excel</label><label><input type="checkbox" value="Canva"> Canva</label><label><input type="checkbox" value="Facebook"> Facebook</label><label><input type="checkbox" value="Instagram"> Instagram</label><label><input type="checkbox" value="A transaction system"> A transaction system</label><label><input type="checkbox" value="Zillow or Realtor.com leads"> Zillow or Realtor.com leads</label></div></div>
+<div class="q"><label class="ql">How comfortable are you with tech?</label><p class="hint">1 = not at all, 5 = very</p><div class="scale">1 2 3 4 5</div></div>
+<div class="q"><label class="ql" for="q6">Had you used Claude before this?</label><select id="q6"><option value="">Choose one</option><option>Never</option><option>A few times</option><option>Every week</option><option>Every day</option></select></div>
+<div class="q"><label class="ql">Which other Ai tools have you tried? (pick all that fit)</label><div class="row"><label><input type="checkbox" value="ChatGPT"> ChatGPT</label><label><input type="checkbox" value="Gemini"> Gemini</label><label><input type="checkbox" value="Copilot"> Copilot</label><label><input type="checkbox" value="Ai inside my CRM"> Ai inside my CRM</label><label><input type="checkbox" value="None"> None</label></div></div>
+<div class="q"><label class="ql" for="q7">What part of your week do you dislike the most, or wish someone else did?</label><textarea id="q7"></textarea></div>
+<div class="q"><label class="ql" for="q8">What computer did you use for setup?</label><select id="q8"><option value="">Choose one</option><option>Windows</option><option>Mac</option><option>Chromebook</option><option>Other</option></select></div>
 </fieldset>
-
-<fieldset><legend>Setup</legend>
-<label for="t_plan">Did you already have the Claude desktop app and a paid Claude plan?</label><select id="t_plan"><option value="">Choose one</option><option>Yes, both</option><option>I had to download the app</option><option>I had to upgrade my plan</option><option>I had to do both</option></select>
-<label>Which cards did you set up?</label><div class="row" id="t_cards">
-<label><input type="checkbox" value="KPI Tracker"> KPI Tracker</label><label><input type="checkbox" value="Listing Exposure Playbook"> Listing Playbook</label><label><input type="checkbox" value="Lead-for-Life"> Lead-for-Life</label><label><input type="checkbox" value="Commission & GCI Ledger"> GCI Ledger</label><label><input type="checkbox" value="VA Playbook"> VA Playbook</label><label><input type="checkbox" value="Listing Watchdog"> Listing Watchdog</label><label><input type="checkbox" value="Morning Brief"> Morning Brief</label></div>
-<label for="t_time">Roughly how long did setup take you, in total?</label><input type="text" id="t_time">
-<label>How easy was setup? (1 = very hard, 10 = very easy)</label><div class="scale" data-q="Setup ease (1-10)">1 2 3 4 5 6 7 8 9 10</div>
-<label for="t_stuck">Where did you get stuck or confused? Tell us the exact step if you can.</label><textarea id="t_stuck"></textarea>
-<label for="t_claudeq">Did Claude ask anything that was confusing or felt unnecessary?</label><textarea id="t_claudeq"></textarea>
-<label for="t_help">Did you need help? From whom (Claude, Sarah, email, a friend)?</label><textarea id="t_help"></textarea>
-<label for="t_start">Was the START HERE file clear? What would you change?</label><textarea id="t_start"></textarea>
+<fieldset><legend>2. Before you started</legend><p class="hint">Think back to your first look at AiDealDeck.</p>
+<div class="q"><label class="ql" for="q9">Before you set it up, what did you think AiDealDeck was? Say it in your own words.</label><textarea id="q9"></textarea></div>
+<div class="q"><label class="ql">How clear was the website about what you get?</label><p class="hint">1 = very unclear, 10 = very clear</p><div class="scale">1 2 3 4 5 6 7 8 9 10</div></div>
+<div class="q"><label class="ql" for="q10">What on the website made you want to try it?</label><textarea id="q10"></textarea></div>
+<div class="q"><label class="ql" for="q11">What on the website was confusing, missing, or made you doubt it?</label><textarea id="q11"></textarea></div>
+<div class="q"><label class="ql" for="q12">What question did you have that the website did not answer?</label><textarea id="q12"></textarea></div>
 </fieldset>
-
-<fieldset><legend>Using it</legend>
-<label for="t_best">Which Ai worker was most useful, and why?</label><textarea id="t_best"></textarea>
-<label for="t_worst">Which was least useful, and why?</label><textarea id="t_worst"></textarea>
-<label for="t_dash">Did your live dashboard work? Was it useful? What would you add?</label><textarea id="t_dash"></textarea>
-<label for="t_summary">Did the daily summary email arrive? Did you read it? Was it useful?</label><textarea id="t_summary"></textarea>
-<label for="t_tray">Did the Approval tray make sense (Claude waits for your "yes" before anything goes out)?</label><textarea id="t_tray"></textarea>
-<label for="t_wrong">Did anything come out wrong (a number, a date, a draft)? What was it?</label><textarea id="t_wrong"></textarea>
-<label for="t_week">After a week, are you still using it? What changed in how you work?</label><textarea id="t_week"></textarea>
+<fieldset><legend>3. Download and files</legend>
+<div class="q"><label class="ql" for="q13">Did the download work the first time?</label><select id="q13"><option value="">Choose one</option><option>Yes</option><option>I had to try again</option><option>No, I needed help</option></select></div>
+<div class="q"><label class="ql">How clear was the START HERE file?</label><p class="hint">1 = very unclear, 10 = very clear</p><div class="scale">1 2 3 4 5 6 7 8 9 10</div></div>
+<div class="q"><label class="ql" for="q14">What would you change about the START HERE file or the file names?</label><textarea id="q14"></textarea></div>
+<div class="q"><label class="ql" for="q15">Was there any file you did not understand what to do with?</label><textarea id="q15"></textarea></div>
 </fieldset>
-
-<fieldset><legend>Value</legend>
-<label for="t_worth">What would you honestly pay for the full Deck (all 7 cards), one time?</label><input type="text" id="t_worth">
-<label for="t_buy49">Would you have bought it at $49?</label><select id="t_buy49"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select>
-<label for="t_buy199">Would you buy it at $199 (the price after Jan 31)?</label><select id="t_buy199"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select>
-<label>How likely are you to recommend it to another agent? (0 = not at all, 10 = for sure)</label><div class="scale" data-q="Likely to recommend (0-10)">0 1 2 3 4 5 6 7 8 9 10</div>
-<label for="t_must">What would make it a must-have for you?</label><textarea id="t_must"></textarea>
-<label for="t_next">What Ai worker card should we build next?</label><textarea id="t_next"></textarea>
-<label for="t_worry">Anything that would stop another agent from buying it?</label><textarea id="t_worry"></textarea>
+<fieldset><legend>4. Setup</legend><p class="hint">Be as exact as you can. Step numbers or the words on screen help a lot.</p>
+<div class="q"><label class="ql" for="q16">Did you already have the Claude desktop app and a paid Claude plan?</label><select id="q16"><option value="">Choose one</option><option>Yes, both</option><option>I had to download the app</option><option>I had to upgrade my plan</option><option>I had to do both</option></select></div>
+<div class="q"><label class="ql" for="q17">If you had to upgrade or download anything, how did that feel? Did it surprise you?</label><textarea id="q17"></textarea></div>
+<div class="q"><label class="ql" for="q18">Roughly how long did setup take you, in total?</label><p class="hint">This is just for us. We never quote a setup time.</p><input type="text" id="q18"></div>
+<div class="q"><label class="ql" for="q19">Did you set up all the cards in one sitting?</label><select id="q19"><option value="">Choose one</option><option>Yes, one sitting</option><option>Two or three sittings</option><option>More than three</option><option>I did not finish</option></select></div>
+<div class="q"><label class="ql">How easy was setup overall?</label><p class="hint">1 = very hard, 10 = very easy</p><div class="scale">1 2 3 4 5 6 7 8 9 10</div></div>
+<div class="q"><label class="ql" for="q20">Which step took the longest?</label><textarea id="q20"></textarea></div>
+<div class="q"><label class="ql" for="q21">Where did you get stuck or confused? Tell us the exact step if you can.</label><textarea id="q21"></textarea></div>
+<div class="q"><label class="ql" for="q22">Was there a moment you almost quit? What happened?</label><textarea id="q22"></textarea></div>
+<div class="q"><label class="ql" for="q23">Did what you saw on your screen ever not match the instructions? Where?</label><textarea id="q23"></textarea></div>
+<div class="q"><label class="ql" for="q24">Were there any words you did not understand?</label><textarea id="q24"></textarea></div>
+<div class="q"><label class="ql" for="q25">Did Claude ask anything that was confusing or felt unnecessary?</label><textarea id="q25"></textarea></div>
+<div class="q"><label class="ql" for="q26">How many times did you have to ask Claude to fix or redo something?</label><select id="q26"><option value="">Choose one</option><option>Never</option><option>1 or 2 times</option><option>3 to 5 times</option><option>More than 5</option></select></div>
+<div class="q"><label class="ql" for="q27">Did you need help? From whom (Claude, Sarah, email, a friend)? Did it work?</label><textarea id="q27"></textarea></div>
+<div class="q"><label class="ql" for="q28">Would a short how-to video for each step have helped?</label><select id="q28"><option value="">Choose one</option><option>Yes, a lot</option><option>A little</option><option>No</option></select></div>
+<div class="q"><label class="ql" for="q29">Did the FINAL CHECK at the end pass?</label><select id="q29"><option value="">Choose one</option><option>Yes, all of it</option><option>Some of it</option><option>No</option><option>I did not get there</option></select></div>
+<div class="q"><label class="ql" for="q30">If you could change one thing about setup, what would it be?</label><textarea id="q30"></textarea></div>
 </fieldset>
-
-<fieldset><legend>In your words</legend>
-<label for="t_quote">In two or three sentences, what would you tell another agent about it?</label><textarea id="t_quote"></textarea>
-<label><input type="checkbox" id="t_ok"> You may share my words above on aidealdeck.com and in ads, with my first name, last initial and market.</label>
-<label for="t_else">Anything else we should know?</label><textarea id="t_else"></textarea>
+<fieldset><legend>5. Card by card</legend><p class="hint">One box per card. Skip any card you did not set up.</p>
+<div id="cardq"></div>
+</fieldset>
+<fieldset><legend>6. Using it day to day</legend>
+<div class="q"><label class="ql" for="q31">In your first week, how often did you open or use it?</label><select id="q31"><option value="">Choose one</option><option>Every day</option><option>Most days</option><option>A few times</option><option>Once</option><option>Not at all</option></select></div>
+<div class="q"><label class="ql" for="q32">What did you actually do with it? Walk us through a normal day.</label><textarea id="q32"></textarea></div>
+<div class="q"><label class="ql" for="q33">Did your live dashboard work? Was it useful? What would you add or remove?</label><textarea id="q33"></textarea></div>
+<div class="q"><label class="ql" for="q34">Did the daily summary email arrive? Did you read it? What was most and least useful in it?</label><textarea id="q34"></textarea></div>
+<div class="q"><label class="ql">How much did you trust what the Ai workers made?</label><p class="hint">1 = not at all, 10 = completely</p><div class="scale">1 2 3 4 5 6 7 8 9 10</div></div>
+<div class="q"><label class="ql" for="q35">Did anything come out wrong (a number, a date, a name, a draft)? What was it?</label><textarea id="q35"></textarea></div>
+<div class="q"><label class="ql" for="q36">Did anything feel slow, clunky, or like extra work?</label><textarea id="q36"></textarea></div>
+<div class="q"><label class="ql" for="q37">Did the Ai workers do the busywork for you? Which busywork?</label><textarea id="q37"></textarea></div>
+<div class="q"><label class="ql" for="q38">After a week, are you still using it? What changed in how you work?</label><textarea id="q38"></textarea></div>
+<div class="q"><label class="ql" for="q39">Did you have any worries about privacy or your client data? What would make you feel better?</label><textarea id="q39"></textarea></div>
+</fieldset>
+<fieldset><legend>7. The Approval tray</legend><p class="hint">Claude drafts emails and texts, and waits for your yes before anything goes out.</p>
+<div class="q"><label class="ql">How clear was the Approval tray?</label><p class="hint">1 = very unclear, 10 = very clear</p><div class="scale">1 2 3 4 5 6 7 8 9 10</div></div>
+<div class="q"><label class="ql" for="q40">Did the SAMPLE item show up during setup?</label><select id="q40"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+<div class="q"><label class="ql" for="q41">Did approving or clearing things feel easy? What would make it easier?</label><textarea id="q41"></textarea></div>
+<div class="q"><label class="ql" for="q42">Would you ever want some things to go out without your yes?</label><select id="q42"><option value="">Choose one</option><option>No, I always want to approve</option><option>Maybe, for simple things</option><option>Yes</option></select></div>
+<div class="q"><label class="ql" for="q43">Which things, if any?</label><textarea id="q43"></textarea></div>
+</fieldset>
+<fieldset><legend>8. Help and emails</legend>
+<div class="q"><label class="ql">Which did you use? (pick all that fit)</label><div class="row"><label><input type="checkbox" value="Sarah on the phone"> Sarah on the phone</label><label><input type="checkbox" value="Sarah chat on the website"> Sarah chat on the website</label><label><input type="checkbox" value="Support email"> Support email</label><label><input type="checkbox" value="The FAQ"> The FAQ</label><label><input type="checkbox" value="The setup page"> The setup page</label><label><input type="checkbox" value="The how-to pages"> The how-to pages</label><label><input type="checkbox" value="None"> None</label></div></div>
+<div class="q"><label class="ql" for="q44">How did that go? Did you get the answer you needed?</label><textarea id="q44"></textarea></div>
+<div class="q"><label class="ql" for="q45">Which of our emails did you read? Were any too long, too many, or not useful?</label><textarea id="q45"></textarea></div>
+</fieldset>
+<fieldset><legend>9. Value and price</legend>
+<div class="q"><label class="ql">Overall, how useful is the Deck for your business?</label><p class="hint">1 = not useful, 10 = very useful</p><div class="scale">1 2 3 4 5 6 7 8 9 10</div></div>
+<div class="q"><label class="ql" for="q46">What is the single most valuable thing it does for you?</label><textarea id="q46"></textarea></div>
+<div class="q"><label class="ql" for="q47">At what price would the full Deck feel like a great deal?</label><input type="text" id="q47"></div>
+<div class="q"><label class="ql" for="q48">At what price would it start to feel expensive, but you might still buy?</label><input type="text" id="q48"></div>
+<div class="q"><label class="ql" for="q49">At what price would it be too expensive to buy?</label><input type="text" id="q49"></div>
+<div class="q"><label class="ql" for="q50">At what price would it be so cheap you would doubt it works?</label><input type="text" id="q50"></div>
+<div class="q"><label class="ql" for="q51">Would you have bought it at $49?</label><select id="q51"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+<div class="q"><label class="ql" for="q52">Would you buy it at $199 (the price from Feb 1)?</label><select id="q52"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+<div class="q"><label class="ql" for="q53">Do you prefer a one-time payment or a monthly plan with new cards added?</label><select id="q53"><option value="">Choose one</option><option>One-time</option><option>Monthly with new cards</option><option>Either is fine</option></select></div>
+<div class="q"><label class="ql" for="q54">Would you pay for someone to do the setup for you?</label><select id="q54"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+<div class="q"><label class="ql" for="q55">If yes, what would that be worth to you?</label><input type="text" id="q55"></div>
+<div class="q"><label class="ql" for="q56">What would make it a must-have for you?</label><textarea id="q56"></textarea></div>
+<div class="q"><label class="ql" for="q57">Anything that would stop another agent from buying it?</label><textarea id="q57"></textarea></div>
+</fieldset>
+<fieldset><legend>10. Ideas</legend>
+<div class="q"><label class="ql" for="q58">What Ai worker card should we build next? Why?</label><textarea id="q58"></textarea></div>
+<div class="q"><label class="ql" for="q59">What do you wish one of the cards did that it does not?</label><textarea id="q59"></textarea></div>
+<div class="q"><label class="ql" for="q60">Is there anything we should remove or make simpler?</label><textarea id="q60"></textarea></div>
+<div class="q"><label class="ql" for="q61">Which other tools should it connect to?</label><textarea id="q61"></textarea></div>
+<div class="q"><label class="ql" for="q62">Would you join a free Facebook group for Deck users?</label><select id="q62"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+<div class="q"><label class="ql" for="q63">Would you join a weekly live class on putting Ai to work in your business?</label><select id="q63"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+</fieldset>
+<fieldset><legend>11. Help us explain it</legend>
+<div class="q"><label class="ql" for="q64">How would you describe AiDealDeck to another agent in one sentence?</label><textarea id="q64"></textarea></div>
+<div class="q"><label class="ql" for="q65">What headline or ad would have made you stop scrolling?</label><textarea id="q65"></textarea></div>
+<div class="q"><label class="ql" for="q66">Where do agents like you spend time online (groups, sites, podcasts)?</label><textarea id="q66"></textarea></div>
+<div class="q"><label class="ql" for="q67">Who is this NOT for?</label><textarea id="q67"></textarea></div>
+</fieldset>
+<fieldset><legend>12. Overall</legend>
+<div class="q"><label class="ql">Overall, how happy are you with the Deck?</label><p class="hint">1 = not happy, 10 = very happy</p><div class="scale">1 2 3 4 5 6 7 8 9 10</div></div>
+<div class="q"><label class="ql">How likely are you to recommend it to another agent?</label><p class="hint">0 = not at all, 10 = for sure</p><div class="scale">0 1 2 3 4 5 6 7 8 9 10</div></div>
+<div class="q"><label class="ql" for="q68">Why did you give that score?</label><textarea id="q68"></textarea></div>
+<div class="q"><label class="ql" for="q69">In two or three sentences, what would you tell another agent about it?</label><textarea id="q69"></textarea></div>
+<div class="q"><label class="ck"><input type="checkbox" id="t_ok"> You may share my words above on aidealdeck.com and in ads, with my first name, last initial and market.</label></div>
+<div class="q"><label class="ql" for="q70">Would you do a short video call or record a quick video about your experience?</label><select id="q70"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+<div class="q"><label class="ql" for="q71">Anything else we should know?</label><textarea id="q71"></textarea></div>
 </fieldset>
 <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <p style="text-align:center;margin-top:10px"><button type="submit" class="btn">Send my feedback</button></p>
@@ -181,20 +252,33 @@ window.addEventListener('pagehide',flush);
 </div></section>
 <script>
 (function(){
+var CARDS=["Real Estate KPI Tracker", "Listing Exposure Playbook", "Lead-for-Life System", "Commission & GCI Ledger", "Real Estate VA Playbook", "Listing Watchdog", "Morning Brief"];
+var cq=document.getElementById('cardq'),h='';
+CARDS.forEach(function(c,ci){h+='<div class="card"><h3>'+c+'</h3>'+
+'<div class="q"><label class="ql" for="c'+ci+'a">'+c+': did you set it up?</label><select id="c'+ci+'a"><option value="">Choose one</option><option>Yes, it works</option><option>Started, did not finish</option><option>Skipped it</option></select></div>'+
+'<div class="q"><label class="ql">'+c+': how useful is it?</label><p class="hint">1 = not useful, 10 = very useful</p><div class="scale">1 2 3 4 5 6 7 8 9 10</div></div>'+
+'<div class="q"><label class="ql" for="c'+ci+'b">'+c+': what worked well?</label><textarea id="c'+ci+'b"></textarea></div>'+
+'<div class="q"><label class="ql" for="c'+ci+'c">'+c+': what did not work, or what would you change?</label><textarea id="c'+ci+'c"></textarea></div></div>';});
+cq.innerHTML=h;
 var f=document.getElementById('tf');
 document.querySelectorAll('.tf .scale').forEach(function(s,si){var vals=s.textContent.trim().split(/\s+/);s.textContent='';vals.forEach(function(v){var l=document.createElement('label');l.innerHTML='<input type="radio" name="sc'+si+'" value="'+v+'"><span>'+v+'</span>';s.appendChild(l);});});
+var qs=[].slice.call(f.querySelectorAll('.q'));
+function qtext(q){var l=q.querySelector('.ql')||q.querySelector('label');return l?l.textContent.replace(/\u00a0/g,' ').trim():'';}
+function qval(q){var r=q.querySelector('.scale');if(r){var c=r.querySelector('input:checked');return c?c.value:'';}
+var cb=q.querySelectorAll('.row input[type=checkbox]');if(cb.length){return [].filter.call(cb,function(x){return x.checked;}).map(function(x){return x.value;}).join(', ');}
+var ck=q.querySelector('input[type=checkbox]');if(ck)return ck.checked?'YES':'No';
+var e=q.querySelector('input,select,textarea');return e?e.value.trim():'';}
+var KEY='add_tester_v2';
+function save(){try{var d={};qs.forEach(function(q,i){var r=q.querySelector('.scale');if(r){var c=r.querySelector('input:checked');d[i]=c?c.value:'';return;}var cb=q.querySelectorAll('input[type=checkbox]');if(cb.length){d[i]=[].map.call(cb,function(x){return x.checked?1:0;});return;}var e=q.querySelector('input,select,textarea');d[i]=e?e.value:'';});localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');qs.forEach(function(q,i){if(!(i in d))return;var r=q.querySelector('.scale');if(r){var c=r.querySelector('input[value="'+d[i]+'"]');if(c&&d[i]!=='')c.checked=true;return;}var cb=q.querySelectorAll('input[type=checkbox]');if(cb.length){[].forEach.call(cb,function(x,j){x.checked=!!(d[i]&&d[i][j]);});return;}var e=q.querySelector('input,select,textarea');if(e)e.value=d[i];});}catch(e){}}
+function prog(){var n=0;qs.forEach(function(q){if(qval(q)&&qval(q)!=='No'||q.querySelector('.scale input:checked'))n++;});document.getElementById('tpct').textContent=n+' of '+qs.length+' answered';document.getElementById('tbar').style.width=Math.round(100*n/qs.length)+'%';}
+load();prog();
+f.addEventListener('input',function(){save();prog();});f.addEventListener('change',function(){save();prog();});
 function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
-function lab(id){var l=document.querySelector('label[for="'+id+'"]');return l?l.textContent.trim():id;}
-f.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('t_msg');var em=val('t_email');if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){m.textContent='Please add your email so we can match your answers.';return;}
-var qa=[];['t_name','t_market','t_years','t_team','t_crm'].forEach(function(id){qa.push([lab(id),val(id)]);});
-document.querySelectorAll('.tf .scale').forEach(function(s,si){var c=s.querySelector('input:checked');qa.push([s.getAttribute('data-q'),c?c.value:'']);});
-['t_claude','t_plan'].forEach(function(id){qa.push([lab(id),val(id)]);});
-qa.push(['Cards set up',[].map.call(document.querySelectorAll('#t_cards input:checked'),function(c){return c.value;}).join(', ')]);
-['t_time','t_stuck','t_claudeq','t_help','t_start','t_best','t_worst','t_dash','t_summary','t_tray','t_wrong','t_week','t_worth','t_buy49','t_buy199','t_must','t_next','t_worry','t_quote'].forEach(function(id){qa.push([lab(id),val(id)]);});
-qa.push(['OK to share their words',document.getElementById('t_ok').checked?'YES, with first name, last initial and market':'No']);
-qa.push([lab('t_else'),val('t_else')]);
+f.addEventListener('submit',function(ev){ev.preventDefault();var m=document.getElementById('t_msg');var em=val('t_email');if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){m.textContent='Please add your email at the top so we can match your answers.';document.getElementById('t_email').focus();return;}
+var qa=[];[].forEach.call(f.querySelectorAll('fieldset'),function(fs){var lg=fs.querySelector('legend');qa.push(['=== '+(lg?lg.textContent:'')+' ===','']);[].forEach.call(fs.querySelectorAll('.q'),function(q){var t=qtext(q);if(/^You may share/.test(t))t='OK to share their words (first name, last initial, market)';qa.push([t,qval(q)]);});});
 m.textContent='Sending...';
-fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'tester',email:em,name:val('t_name'),website:f.website.value,answers:qa})}).then(function(r){return r.json();}).then(function(j){if(j.ok){f.hidden=true;document.getElementById('t_done').hidden=false;window.scrollTo(0,0);}else{m.textContent='That did not go through. Please try again, or email support@aidealdeck.com.';}}).catch(function(){m.textContent='That did not go through. Please try again, or email support@aidealdeck.com.';});});
+fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'tester',email:em,name:val('t_name'),website:f.website.value,answers:qa})}).then(function(r){return r.json();}).then(function(j){if(j.ok){try{localStorage.removeItem(KEY);}catch(e){}f.hidden=true;document.getElementById('tprog').hidden=true;document.getElementById('t_done').hidden=false;window.scrollTo(0,0);}else{m.textContent='That did not go through. Please try again, or email support@aidealdeck.com.';}}).catch(function(){m.textContent='That did not go through. Please try again, or email support@aidealdeck.com.';});});
 })();
 </script>
 <section class="leadband" id="start-free">
