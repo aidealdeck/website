@@ -122,7 +122,7 @@ AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is indepen
 - Is checkout secure? Payment is handled by Gumroad. We never receive your full card number.
 - Why do I have to accept the Terms? Because the files are delivered instantly and refunds follow the rules of our 7-day guarantee, we ask you to confirm you have read the Terms before you pay.
 - At checkout I was offered the Deck in place of my card. What is that? If you have a single card in your cart, checkout offers the full Deck instead. Saying yes replaces the card in your cart with the Deck at the Deck price. Saying no keeps your single card.
-- Can I buy it as a gift? Yes. Checkout has a "Give as a gift" switch. Enter the other person's email and the download goes to them. You pay, and the license belongs to their business. You cannot pass on a copy you bought for yourself.
+- Can I buy it as a gift? Not at checkout right now. To buy one for someone else, email support@aidealdeck.com and we will help. The license belongs to the business that uses it, and you cannot pass on a copy you bought for yourself.
 - Can I get a receipt or an invoice? Your receipt is emailed right after checkout, and it has a link to generate an invoice.
 - I think I was charged twice or charged the wrong price. What do I do? Email support@aidealdeck.com with the email you used at checkout, what you were charged and when. We will look into it and reply.
 - I typed the wrong email at checkout. How do I get my files? Email support@aidealdeck.com with the name on the order, the date and the email you typed. We look up the order first. Once we find it, Gumroad sends the receipt and download to the right address.
