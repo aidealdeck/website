@@ -1126,3 +1126,8 @@ p.center>a:not(.btn) b,p.fine>a:not(.btn) b,.fine a:not(.btn) b,.lead a:not(.btn
 @media (max-width:380px){.cmpgrid.three .cmp:not(.us) h3{font-size:15.5px!important}}
 @media (max-width:700px){.cmpgrid.three .cmp:not(.us) h3{font-size:15px!important;white-space:nowrap;text-wrap-mode:nowrap}.cmpgrid.three .cmp:not(.us) .cmp-tag{font-size:8.5px!important;letter-spacing:.02em!important;white-space:nowrap;padding:3px 6px!important;min-height:0}}
 @media (max-width:380px){.cmpgrid.three .cmp:not(.us) h3{font-size:14px!important}.cmpgrid.three .cmp:not(.us) .cmp-tag{font-size:7.5px!important}}
+/* Dec 16: chat buy bar on phones: button on its own line, guarantee + daily prompt under it */
+.chatcta{flex-wrap:wrap;justify-content:space-between;row-gap:6px}
+.chatcta .btn{flex:1 1 100%;white-space:nowrap}
+.chatcta .mbg{order:2;flex:1 1 auto;margin:0!important;font-size:12px!important;text-align:left!important}
+.chatcta .chatcta-2{order:3}
