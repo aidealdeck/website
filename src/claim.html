@@ -1,0 +1,38 @@
+<!--META {"out":"claim/index.html","path":"/claim/","title":"Get your free card | AiDealDeck","desc":"Pick your free AiDealDeck card. We email it to you right away.","topnote":"","topbtn":"<a class=\"btn sm\" href=\"/\">The Deck</a>","pixel":""} -->
+
+<section class="hero" style="padding-bottom:60px"><div class="wrap"><div class="copy" style="flex-basis:100%;text-align:center">
+<h1 id="ch">Pick your free card</h1>
+<p class="sub" id="cm" style="margin-left:auto;margin-right:auto;text-wrap:balance;max-width:560px">Tap the card you want. We email it to you right away.</p>
+<form id="cf" style="margin:24px auto 0;max-width:560px" novalidate>
+<div id="cards" style="display:flex;flex-direction:column;gap:10px">
+<button type="button" class="btn" data-k="KPI">Real Estate KPI Tracker</button>
+<button type="button" class="btn" data-k="LISTING">Listing Exposure Playbook</button>
+<button type="button" class="btn" data-k="LEAD">Lead-for-Life System</button>
+<button type="button" class="btn" data-k="GCI">Agent Commission &amp; GCI Ledger</button>
+<button type="button" class="btn" data-k="VA">Real Estate VA Playbook</button>
+</div>
+<div id="ew" hidden style="margin:18px 0 0"><label for="ce" style="color:#fff;font-weight:700;display:block;margin:0 0 8px">Your email (where we send the card)</label>
+<input id="ce" type="email" autocomplete="email" style="width:100%;padding:14px;border-radius:10px;border:1px solid #c9cfe6;font-size:17px"></div>
+<input name="website" id="cw" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<p id="cs" role="status" style="color:#fff;font-weight:700;margin:16px 0 0;min-height:1.4em"></p>
+</form>
+<p style="color:#c9cfe6;font-size:14px;margin:18px auto 0;max-width:460px">Each free card code works once, for one card. Questions? Reply to your email or call (414) 946-6479.</p>
+</div></div></section>
+<script>
+(function(){var U='https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec';
+var q=new URLSearchParams(location.search),c=(q.get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,''),pre=(q.get('card')||'').toUpperCase(),s=document.getElementById('cs'),ew=document.getElementById('ew'),e=document.getElementById('ce'),busy=false;
+var H=document.getElementById('ch'),M=document.getElementById('cm'),box=document.getElementById('cards');
+if(!c){H.textContent='This link is missing its code';M.textContent='Open the link in your AiDealDeck email again, or reply to that email and we will help.';box.hidden=true;return;}
+box.querySelectorAll('[data-k]').forEach(function(b){if(b.getAttribute('data-k')===pre)b.style.outline='3px solid #D4AF5A';});
+function go(k){if(busy)return;busy=true;s.textContent='Sending your card...';
+fetch(U,{method:'POST',credentials:'omit',body:JSON.stringify({action:'claim',c:c,card:k,email:e.value.trim(),website:document.getElementById('cw').value})}).then(function(r){return r.json();}).then(function(j){busy=false;
+if(j&&j.ok){H.textContent='Sent!';M.textContent='We emailed your '+j.card+' to '+j.to+'. Look for it in a few minutes, and check spam if you do not see it.';box.hidden=true;ew.hidden=true;s.textContent='';if(window.gtag)gtag('event','free_card_claimed',{card:k});return;}
+var er=j&&j.error;
+if(er==='used'){H.textContent='This code was already used';M.textContent=j.card?'It was used for the '+j.card+'. Check your email for it, or reply to your AiDealDeck email and we will help.':'Check your email for your card, or reply to your AiDealDeck email and we will help.';box.hidden=true;s.textContent='';}
+else if(er==='email'){ew.hidden=false;s.textContent=e.value?'That email does not look right. Please check it, then tap your card again.':'Type your email, then tap your card again.';e.focus();}
+else if(er==='code'){H.textContent='We could not find this code';M.textContent='Reply to your AiDealDeck email and we will send your card by hand.';box.hidden=true;s.textContent='';}
+else{s.textContent='We could not send it just now. Please try again in a minute.';}
+}).catch(function(){busy=false;s.textContent='We could not send it just now. Please try again in a minute.';});}
+box.addEventListener('click',function(ev){var b=ev.target.closest('[data-k]');if(b)go(b.getAttribute('data-k'));});
+})();
+</script>

@@ -9,7 +9,6 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "docs")
 import datetime
 BUILD_DATE = datetime.date.today().isoformat()
-SHOP = "https://shop.aidealdeck.com/l/"
 STRIPE_DECK = "https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00"  # Dec 19: the Deck sells on Stripe
 # Dec 19: single cards move to Stripe one by one, as soon as their zip is in the email script (STRIPE_CARDS in Stripe.gs).
 STRIPE_CARD = {
@@ -19,18 +18,11 @@ STRIPE_CARD = {
     "GCI": "https://buy.stripe.com/dRm3cvb4LaXK7yvfIZdQQ08",
     "VA": "https://buy.stripe.com/cNi3cv6OvaXKg51cwNdQQ0a",
 }
-STRIPE_READY = {"KPI", "LISTING", "LEAD", "GCI", "VA"}
-GUM = {
-    "KPI": SHOP + "real-estate-kpi-tracker?wanted=true",
-    "LISTING": SHOP + "listing-exposure-playbook?wanted=true",
-    "LEAD": SHOP + "lead-for-life-system?wanted=true",
-    "GCI": SHOP + "agent-commission-gci-ledger?wanted=true",
-    "VA": SHOP + "real-estate-va-playbook?wanted=true",
-}
 URLS = {
     "DECK": STRIPE_DECK,
-    **{k: (STRIPE_CARD[k] if k in STRIPE_READY else GUM[k]) for k in GUM},
-    "FREE": SHOP + "free-ai-agent-deck-bonuses?wanted=true",
+    **STRIPE_CARD,
+    # Dec 19: no more Gumroad. If the free-card form cannot send, the button downloads the free zip from this site.
+    "FREE": "https://aidealdeck.com/assets/dl/4eff786ee3c2b25c/Ai-Deal-Deck-free-cards.zip",
 }
 
 DECK_SVG = '<svg width="{s}" height="{s}" viewBox="0 0 64 64" aria-hidden="true" data-w="{w}"><g transform="translate(0.0 0.0) scale(1.0)"><defs><mask id="k0" maskUnits="userSpaceOnUse" x="-20" y="-20" width="104" height="104"><rect x="-20" y="-20" width="104" height="104" fill="#fff"/><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(30 32 52)" fill="#000" stroke="#000" stroke-width="2.6"/><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(-15 32 52)" fill="#000" stroke="#000" stroke-width="2.6"/><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(15 32 52)" fill="#000" stroke="#000" stroke-width="2.6"/><rect x="24" y="23" width="16" height="27" rx="2.5" fill="#000" stroke="#000" stroke-width="5.2"/></mask><mask id="k1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="104" height="104"><rect x="-20" y="-20" width="104" height="104" fill="#fff"/><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(-15 32 52)" fill="#000" stroke="#000" stroke-width="2.6"/><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(15 32 52)" fill="#000" stroke="#000" stroke-width="2.6"/><rect x="24" y="23" width="16" height="27" rx="2.5" fill="#000" stroke="#000" stroke-width="5.2"/></mask><mask id="k2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="104" height="104"><rect x="-20" y="-20" width="104" height="104" fill="#fff"/><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(15 32 52)" fill="#000" stroke="#000" stroke-width="2.6"/><rect x="24" y="23" width="16" height="27" rx="2.5" fill="#000" stroke="#000" stroke-width="5.2"/></mask><mask id="k3" maskUnits="userSpaceOnUse" x="-20" y="-20" width="104" height="104"><rect x="-20" y="-20" width="104" height="104" fill="#fff"/><rect x="24" y="23" width="16" height="27" rx="2.5" fill="#000" stroke="#000" stroke-width="5.2"/></mask></defs><g transform="translate(0 0.5)"><g fill="none" stroke="#D4AE5C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 28 L32 6 L59 28"/><g mask="url(#k0)"><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(-30 32 52)"/></g><g mask="url(#k1)"><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(30 32 52)"/></g><g mask="url(#k2)"><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(-15 32 52)"/></g><g mask="url(#k3)"><rect x="24" y="25" width="16" height="25" rx="2.5" transform="rotate(15 32 52)"/></g><path d="M10 57 H54"/></g><path fill="#D4AE5C" fill-rule="evenodd" d="M26.5 21.7 H37.5 A3.8 3.8 0 0 1 41.3 25.5 V47.5 A3.8 3.8 0 0 1 37.5 51.3 H26.5 A3.8 3.8 0 0 1 22.7 47.5 V25.5 A3.8 3.8 0 0 1 26.5 21.7 Z M26.605 41.141 28.997 32.041H31.987L34.379 41.141H32.611L32.117 39.139H28.867L28.373 41.141ZM29.27 37.553H31.714L30.609 33.12H30.375Z M35.523 41.141V34.693H37.161V41.141Z M36.34 29.299999999999997 Q36.34 31.9 38.940000000000005 31.9 Q36.34 31.9 36.34 34.5 Q36.34 31.9 33.74 31.9 Q36.34 31.9 36.34 29.299999999999997 Z"/></g></g></svg>'
@@ -312,7 +304,7 @@ def main():
         "tips/index.html": [extras.video_ld("How does AiDealDeck work?", "A 40-second look at how the AiDealDeck cards become Ai workers that run on a schedule in a real estate business.", "start-to-finish", 39),
                             extras.video_ld("See the KPI Tracker work", "A 53-second look at the Real Estate KPI Tracker: Claude sets it up, then shows where deals leak and the one number to hit each week.", "dashboard-demo", 53)],
     }
-    SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "my-deck/index.html", "thanks/index.html")
+    SALES = lambda out: out not in ("terms/index.html", "privacy/index.html", "feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "claim/index.html", "my-deck/index.html", "thanks/index.html")
     sitemap = []
     for meta, body in pages:
         name = meta["out"]
@@ -332,7 +324,7 @@ def main():
             if _kpi:
                 _nudge = re.sub(r'<a href="[^"]*" data-buy="Free bonus cards" data-value="0" class="mfree">2 free cards</a>', '<a href="' + URLS["KPI"] + '" data-buy="Real Estate KPI Tracker" data-value="19" class="mfree">KPI Tracker: $19</a>', _nudge)
             tail = (extras.reviews() if name == "index.html" else "") + _band + _nudge + extras.pick().replace("__FREE__", URLS["FREE"]) + extras.chat()
-        if name not in ("go/index.html", "daily/index.html", "feedback/index.html", "unsubscribe/index.html", "my-deck/index.html", "start/index.html", "thanks/index.html"): tail += extras.offer_after()
+        if name not in ("go/index.html", "daily/index.html", "feedback/index.html", "unsubscribe/index.html", "claim/index.html", "my-deck/index.html", "start/index.html", "thanks/index.html"): tail += extras.offer_after()
         f = foot.replace("{{PHONE_TEL}}", extras.PHONE_TEL).replace("{{PHONE}}", extras.PHONE_DISPLAY)
         page = render(h + body + tail + f)
         def _lazy(m):
@@ -349,9 +341,9 @@ def main():
         assert not leftover, f"{name}: unreplaced {leftover[:3]}"
         dest = os.path.join(OUT, name)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
-        if name in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html", "daily/index.html", "tester/index.html", "thanks/index.html"): page = page.replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"', 'content="noindex,follow"')
+        if name in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "claim/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html", "daily/index.html", "tester/index.html", "thanks/index.html"): page = page.replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"', 'content="noindex,follow"')
         open(dest, "w").write(ai_case(page))
-        if name not in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html", "daily/index.html", "tester/index.html", "thanks/index.html"): sitemap.append(meta["path"])
+        if name not in ("feedback/index.html", "start/index.html", "go/index.html", "unsubscribe/index.html", "claim/index.html", "numbers/index.html", "my-deck/index.html", "prompt/index.html", "daily/index.html", "tester/index.html", "thanks/index.html"): sitemap.append(meta["path"])
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     open(os.path.join(OUT, "CNAME"), "w").write("aidealdeck.com\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")

@@ -118,7 +118,7 @@ AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is indepen
 - Does my free future card expire? No. If you bought the Deck with a creator code or a referral and chose the free future card, it stays on your account until you use it.
 - Can I combine codes or get more than one free card from one order? No. One code or one referral per order, and one free card per qualifying order.
 - I am a creator. How do I get a code? Email support@aidealdeck.com. Creators get their own link and code and earn 30% of each sale made through their link. Creators must tell their audience that they are paid.
-- What will my card statement say? AIDEALDECK, through Stripe. If you used a free-card or prize code, that order went through Gumroad and shows Gumroad.
+- What will my card statement say? AIDEALDECK, through Stripe. Orders placed before December 19, 2026 show Gumroad.
 - Is checkout secure? Yes. Payment is handled by Stripe. We never see or keep your full card number.
 - Why do I have to accept the Terms? Because the files are delivered instantly and refunds follow the rules of our 7-day guarantee, we ask you to confirm you have read the Terms before you pay.
 - At checkout I was offered the Deck in place of my card. What is that? If you have a single card in your cart, checkout offers the full Deck instead. Saying yes replaces the card in your cart with the Deck at the Deck price. Saying no keeps your single card.
@@ -135,7 +135,7 @@ AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is indepen
 - Can a card take over my computer, hack me or leak my private information? No. A card is a set of files: guides, spreadsheets and words you paste into Claude. Nothing from us installs on your computer, and nothing runs by itself. Claude only sees the folders and accounts you choose to add, and you can stop it at any time. We never get access to your computer, your accounts or your files. Claude is made by Anthropic, a separate company. Ai can make mistakes, so check what it sets up, and do not add a folder you would not want it to read.
 - Can you see my leads, clients or numbers? No. The cards run in your own accounts: your Claude account, your Google or Excel files and your CRM. We have no access to them and never see what you put in.
 - Where is my data stored? In your own accounts. Your workbook lives in your Google Drive or on your computer, and your dashboard lives in your Claude account.
-- What do you collect about me? Your name, email and order details from our checkout (Stripe or Gumroad) when you buy or download, anything you email or tell us on a call, and visit statistics from this site. The Privacy page has the details and your choices.
+- What do you collect about me? Your name, email and order details from our Stripe checkout when you buy or download, anything you email or tell us on a call, and visit statistics from this site. The Privacy page has the details and your choices.
 - Will you email me? You get your receipt and download link. If you bought or subscribed, we may send product help and news about new cards. Every such email has an unsubscribe link.
 
 ## Contact
