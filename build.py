@@ -19,7 +19,7 @@ STRIPE_CARD = {
     "GCI": "https://buy.stripe.com/dRm3cvb4LaXK7yvfIZdQQ08",
     "VA": "https://buy.stripe.com/cNi3cv6OvaXKg51cwNdQQ0a",
 }
-STRIPE_READY = {"LEAD"}
+STRIPE_READY = {"KPI", "LISTING", "LEAD", "GCI", "VA"}
 GUM = {
     "KPI": SHOP + "real-estate-kpi-tracker?wanted=true",
     "LISTING": SHOP + "listing-exposure-playbook?wanted=true",

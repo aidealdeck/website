@@ -58,10 +58,10 @@ AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is indepen
 - Is it a subscription? No. You pay once and keep the files. The only ongoing cost is your own Claude plan, paid to Anthropic.
 - Should I buy one card or the Deck? Five single cards cost more than the Deck, and the Deck adds both bonus cards. If you want more than two cards, the Deck costs less.
 - I bought a single card. Can I upgrade to the Deck? The Deck is a separate purchase. At checkout, anyone with a single card in the cart is offered the full Deck in its place. If you already bought and want to move up, email support@aidealdeck.com.
-- How do I buy? Use any buy button on this site. The Deck checks out through Stripe, with card, Apple Pay or Google Pay. Single cards check out through Gumroad. We never take payment by phone.
-- How do I get my files? Deck buyers get an email right after checkout with the 7 cards attached as a zip file and the setup steps. Single cards come with a download link in your Gumroad receipt email.
+- How do I buy? Use any buy button on this site. Everything checks out through Stripe, with card, Apple Pay or Google Pay. We never take payment by phone.
+- How do I get my files? Right after checkout you get an email with your cards attached as a zip file and the setup steps. The Deck has all 7 cards; a single card has just that card.
 - My download link or file is not working. What do I do? We are sorry about that. Email support@aidealdeck.com with the email address you used at checkout and what happened, or call (414) 946-6479. We will fix it or send a working copy.
-- I did not get my download email. What do I do? Sorry about that. Check your spam folder for an email from AiDealDeck (or from Gumroad for a single card). If it is not there, email support@aidealdeck.com with the email address you used at checkout and we will send it again.
+- I did not get my download email. What do I do? Sorry about that. Check your spam folder for an email from AiDealDeck. If it is not there, email support@aidealdeck.com with the email address you used at checkout and we will send it again.
 - Is sales tax added? Any sales tax that applies is shown at checkout before you pay.
 - Can my whole team use one purchase? Yes. One purchase covers one buyer: you and the people on your own team. No separate team license is needed. It does not cover a whole company, brokerage or office; each other team needs its own purchase.
 - Can I share, copy or resell the files? No. One purchase is for one buyer and that buyer's own team. You may not sell, share, post or pass the files or prompts to anyone outside your team, even for free. Every file carries a license line. See the Terms.
@@ -118,8 +118,8 @@ AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is indepen
 - Does my free future card expire? No. If you bought the Deck with a creator code or a referral and chose the free future card, it stays on your account until you use it.
 - Can I combine codes or get more than one free card from one order? No. One code or one referral per order, and one free card per qualifying order.
 - I am a creator. How do I get a code? Email support@aidealdeck.com. Creators get their own link and code and earn 30% of each sale made through their link. Creators must tell their audience that they are paid.
-- What will my card statement say? AIDEALDECK for the Deck, through Stripe. Single cards bought through Gumroad show Gumroad on your statement.
-- Is checkout secure? Yes. Payment is handled by Stripe (Gumroad for single cards). We never see or keep your full card number.
+- What will my card statement say? AIDEALDECK, through Stripe. If you used a free-card or prize code, that order went through Gumroad and shows Gumroad.
+- Is checkout secure? Yes. Payment is handled by Stripe. We never see or keep your full card number.
 - Why do I have to accept the Terms? Because the files are delivered instantly and refunds follow the rules of our 7-day guarantee, we ask you to confirm you have read the Terms before you pay.
 - At checkout I was offered the Deck in place of my card. What is that? If you have a single card in your cart, checkout offers the full Deck instead. Saying yes replaces the card in your cart with the Deck at the Deck price. Saying no keeps your single card.
 - Can I buy it as a gift? Not at checkout right now. To buy one for someone else, email support@aidealdeck.com and we will help. The license belongs to the business that uses it, and you cannot pass on a copy you bought for yourself.
