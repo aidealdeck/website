@@ -1,0 +1,38 @@
+<!--META {"out": "thanks/index.html", "path": "/thanks/", "title": "Thank you! Your Deck is ready | AiDealDeck", "desc": "Your Ai Agent Deck download and setup steps.", "topnote": "Thank you for your order", "topbtn": "<a class=\"btn sm\" href=\"/get-ready/\">Get Claude ready</a>", "pixel": "", "noindex": true} -->
+
+<style>#dealbar,#freepill,.mbar,#gonudge{display:none!important}
+.ty{max-width:640px;margin:0 auto;text-align:center}
+.ty h1{margin:8px 0 10px}
+.ty .tick{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:#2e7d4f;color:#fff;margin:0 auto 6px}
+.ty ol{text-align:left;max-width:480px;margin:22px auto 0;padding-left:22px;line-height:1.6;font-size:17px}
+.ty ol li{margin:0 0 10px}
+#tyStatus{margin:18px 0 0;font-size:16px;color:#13203F}
+#tyDl[hidden]{display:none}
+</style>
+<section class="section"><div class="wrap"><div class="ty">
+<div class="tick"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1>You are in!</h1>
+<p class="lead">Thank you for getting The Ai Agent Deck. <span class="nw">Your 7 Ai workers are ready.</span></p>
+<p style="margin:22px 0 0"><a id="tyDl" class="btn" href="#" hidden>Download your 7 cards</a></p>
+<p id="tyStatus">Getting your download ready...</p>
+<ol>
+<li>Download the zip and open it.</li>
+<li>Open <b>2 - COPY THIS PROMPT</b>.</li>
+<li>Paste it into the Claude desktop app. <span class="nw">Claude helps you set it up.</span></li>
+</ol>
+<p style="margin:18px 0 0"><a href="/get-ready/" style="text-decoration:underline">Check your Claude settings first &#8594;</a></p>
+<p class="fine" style="margin:22px 0 0">We also emailed you the download link and your setup steps. <span class="nw">Stuck? Reply to that email</span> <span class="nw">or call Sarah at (414) 946-6479.</span></p>
+</div></div></section>
+<script>(function(){
+var id=(new URLSearchParams(location.search)).get('session_id')||'';
+var st=document.getElementById('tyStatus'),dl=document.getElementById('tyDl');
+function done(j){
+  if(j&&j.ok&&j.dl){dl.href=j.dl;dl.hidden=false;st.textContent='';}
+  else if(j&&j.ok){st.textContent='Your download link is in your email. It arrives in a few minutes. Check spam too.';}
+  else{st.textContent='Your download link is on its way to your email. It can take a few minutes. Check spam too.';}
+  if(j&&j.ok){try{if(!localStorage.getItem('ty_'+id)){localStorage.setItem('ty_'+id,'1');if(window.fbq)fbq('track','Purchase',{value:49,currency:'USD',content_name:'The Ai Agent Deck'},{eventID:id});if(window.gtag)gtag('event','purchase',{transaction_id:id,value:49,currency:'USD',items:[{item_name:'The Ai Agent Deck'}]});}}catch(x){}}
+}
+if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)){done(null);return;}
+var ac=window.AbortController?new AbortController():null,kill=setTimeout(function(){if(ac)ac.abort();},25000);
+fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',credentials:'omit',signal:ac?ac.signal:undefined,body:JSON.stringify({action:'stripe',session_id:id})}).then(function(r){return r.json();}).then(function(j){clearTimeout(kill);done(j);}).catch(function(){done(null);});
+})();</script>
