@@ -325,7 +325,7 @@ def faq_page(groups):
     import re as _re
     blocks = []
     nav = []
-    deck_btn = '<p class="center" style="margin:18px 0 0"><a class="btn sm" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>'
+    deck_btn = '<p class="center" style="margin:18px 0 0"><a class="btn sm" href="https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>'
     for cat, items in groups:
         gid = "q-" + _re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
         nav.append(f'<a href="#{gid}">{esc(cat)}</a>')
@@ -433,7 +433,7 @@ def chat():
 <section class="chatbox" id="chatbox" data-clarity-mask="true" hidden aria-label="Chat with Sarah, the AiDealDeck AI assistant">
 <header><img class="chathead" src="/assets/brand/sarah.jpg" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="this.remove()"><div style="flex:1"><b>Sarah Hill</b><span>AI assistant for AiDealDeck</span></div><button type="button" class="cx" id="chatx" aria-label="Close chat">×</button></header>
 <div class="chatlog" id="chatlog" aria-live="polite"></div>
-<div class="chatcta"><a class="btn sm" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a><a class="chatcta-2" href="/how-to/" data-daily="1">Free daily prompt</a></div>
+<div class="chatcta"><a class="btn sm" href="https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a><a class="chatcta-2" href="/how-to/" data-daily="1">Free daily prompt</a></div>
 <form id="chatform" autocomplete="off"><input id="chatq" type="text" maxlength="300" placeholder="Type your question" aria-label="Type your question"><button type="submit">Send</button></form>
 <p class="chatfine">Sarah is an AI assistant, not a person. Your messages go to our AI provider (xAI) and are stored to answer you and improve our help. Do not share private or payment details. <a href="/privacy/">Privacy</a></p>
 </section>
@@ -524,11 +524,11 @@ PICK_HTML = r"""<dialog id="pick" aria-label="Pick a card">
 function get(k){try{return LS&&LS.getItem(k);}catch(e){return null;}}function set(k,v){try{LS&&LS.setItem(k,v);}catch(e){}}function del(k){try{LS&&LS.removeItem(k);}catch(e){}}
 function step(n){d.querySelectorAll('[data-p]').forEach(function(s){s.hidden=s.getAttribute('data-p')!==n;});}
 function post(b){return fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify(b)}).then(function(r){return r.json();});}
-function apply(j){if(!j||!j.code)return;document.querySelectorAll('a[href*="shop.aidealdeck.com/l/"]').forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('?wanted=true')>0&&h.indexOf('/'+j.code)<0)a.setAttribute('href',h.replace('?wanted=true','/'+j.code+'?wanted=true'));});
+function apply(j){if(!j||!j.code)return;document.querySelectorAll('a[href^="https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00"]').forEach(function(a){a.setAttribute('data-st',a.getAttribute('href'));a.setAttribute('href','https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true');});document.querySelectorAll('a[href*="shop.aidealdeck.com/l/"]').forEach(function(a){var h=a.getAttribute('href');if(h.indexOf('?wanted=true')>0&&h.indexOf('/'+j.code)<0)a.setAttribute('href',h.replace('?wanted=true','/'+j.code+'?wanted=true'));});
 if(!document.getElementById('pk-bar')){var b=document.createElement('div');b.id='pk-bar';b.setAttribute('role','button');b.tabIndex=0;b.textContent='Your prize: '+(j.label||j.pct+'% off')+' with code '+j.code+'. Already added to every buy button. Good until '+j.until+'.';b.onclick=function(){won(j,true);if(!d.open)d.showModal();};document.body.insertBefore(b,document.body.firstChild);}}
-function unapply(){var b=document.getElementById('pk-bar');if(b)b.remove();document.querySelectorAll('a[href*="shop.aidealdeck.com/l/"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/\/WIN[0-9A-Z]+\?wanted=true/,'?wanted=true'));});}
+function unapply(){var b=document.getElementById('pk-bar');if(b)b.remove();document.querySelectorAll('a[data-st]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-st'));a.removeAttribute('data-st');});document.querySelectorAll('a[href*="shop.aidealdeck.com/l/"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace(/\/WIN[0-9A-Z]+\?wanted=true/,'?wanted=true'));});}
 function keep(j){if(j&&j.code)set('pkPrize',JSON.stringify({pct:j.pct,label:j.label,code:j.code,until:j.until,tok:j.tok,exp:j.exp||0}));}
-function deck(){var a=document.querySelector('a[data-buy="The AI Agent Deck"][href*="wanted=true"]');return a?a.getAttribute('href'):'https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true';}
+function deck(){var a=document.querySelector('a[data-buy="The AI Agent Deck"][href*="wanted=true"]');return a?a.getAttribute('href'):'https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00';}
 function won(j,quiet){var w=document.getElementById('pk-won'),u=document.getElementById('pk-until'),g=document.getElementById('pk-go'),f=document.getElementById('pk-fine'),e=document.getElementById('pk-eye');
 e.textContent=quiet?'Your prize':j.again?'You already picked':'You won';
 if(j.pct>0&&j.code){apply(j);w.textContent=(j.label||j.pct+'% off')+' anything';u.textContent='Good until '+j.until+'.';g.textContent='Use it on the Deck';g.href=deck();f.textContent='Your code is '+j.code+'. It is already added to every buy button here, so you do not need to type it.'+(j.again||quiet?'':' Your free daily Ai prompt starts tomorrow.');}

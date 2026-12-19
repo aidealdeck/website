@@ -10,8 +10,9 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "docs")
 import datetime
 BUILD_DATE = datetime.date.today().isoformat()
 SHOP = "https://shop.aidealdeck.com/l/"
+STRIPE_DECK = "https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00"  # Dec 19: the Deck sells on Stripe
 URLS = {
-    "DECK": SHOP + "the-ai-agent-deck?wanted=true",
+    "DECK": STRIPE_DECK,
     "KPI": SHOP + "real-estate-kpi-tracker?wanted=true",
     "LISTING": SHOP + "listing-exposure-playbook?wanted=true",
     "LEAD": SHOP + "lead-for-life-system?wanted=true",
@@ -89,7 +90,7 @@ VIDEO = '''<section id="how" class="sand">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 40 seconds</div><h2 class="h2">How does AiDealDeck work?</h2></div>
 <video controls playsinline preload="none" poster="/assets/video/start-to-finish.jpg?v=23" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/start-to-finish.mp4?v=6" type="video/mp4"></video>
-<p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
+<p class="center" style="margin:28px 0 0"><a class="btn" href="https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 <p class="center" style="margin-top:18px;color:var(--muted)">More cards, more decks and the Jokers are coming. <a href="/waitlist/" data-lead="waitlist"><b>Put me on the waitlist</b></a> and we will tell you first.</p>
 </div>
 </section>'''
@@ -98,7 +99,7 @@ VIDEO2 = '''<section class="dark" id="magic">
 <div class="wrap">
 <div class="center"><div class="eyebrow">Watch &middot; 34 seconds</div><h2 class="h2">Watch your cards come to life</h2></div>
 <video controls playsinline preload="none" poster="/assets/video/cards-go-to-work.jpg?v=22" style="display:block;width:100%;max-width:960px;aspect-ratio:16/9;margin:28px auto 0;border-radius:16px;border:1px solid rgba(212,175,90,.55);background:#0E1730"><source src="/assets/video/cards-go-to-work.mp4?v=2" type="video/mp4"></video>
-<p class="center" style="margin:28px 0 0"><a class="btn" href="https://shop.aidealdeck.com/l/the-ai-agent-deck?wanted=true" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
+<p class="center" style="margin:28px 0 0"><a class="btn" href="https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00" data-buy="The AI Agent Deck" data-value="49">Build your Deck: <s class="strike sm">$199</s> $49</a></p>
 </div>
 </section>'''
 
@@ -113,7 +114,7 @@ def cardgrid_html():
     js = ('<script>(function(){document.querySelectorAll("[data-allin]").forEach(function(cb){var box=cb.closest("section")||document;'
           'cb.addEventListener("change",function(){box.querySelectorAll("a.single").forEach(function(a){'
           'if(!a.dataset.h0){a.dataset.h0=a.getAttribute("href");a.dataset.b0=a.dataset.buy;a.dataset.t0=a.innerHTML;}'
-          'if(cb.checked){a.setAttribute("href",a.dataset.h0.replace(/\\/l\\/[^?]+/,"/l/the-ai-agent-deck"));a.dataset.buy="The AI Agent Deck";a.dataset.value="49";a.innerHTML="Get all 7 cards: $49";a.classList.add("deckd");}'
+          'if(cb.checked){a.setAttribute("href","'+STRIPE_DECK+'");a.dataset.buy="The AI Agent Deck";a.dataset.value="49";a.innerHTML="Get all 7 cards: $49";a.classList.add("deckd");}'
           'else{a.setAttribute("href",a.dataset.h0);a.dataset.buy=a.dataset.b0;a.dataset.value="19";a.innerHTML=a.dataset.t0;a.classList.remove("deckd");}});});});})();</script>')
     return f'<div class="cards" id="cards">{cards}{deck}</div>{fine}'
 

@@ -47,7 +47,7 @@ document.getElementById('mdsub').textContent='Here is your collection.';
 document.getElementById('mdcount').innerHTML='You have <b style="color:var(--gold)">'+n+' of 7</b> cards.'+(n<7?'':' You have them all.');
 var x='';
 
-x+='<p>Your files: open your Gumroad receipt email and tap the download button.</p>';
+x+='<p>Your files: open the AiDealDeck setup email and download the zip file attached at the bottom.</p>';
 if(j.ref)x+='<p>Your referral link. When a friend buys, you each get a free card:<br><b style="color:var(--gold)">aidealdeck.com/?ref='+esc(j.ref)+'</b></p>';
 x+=j.waitlist?'<p>You are on the waitlist. You get first dibs and a small discount.</p>':'<p><a href="/waitlist/" style="color:var(--gold);font-weight:700">Join the waitlist</a> for first dibs and a small discount.</p>';
 document.getElementById('mdextra').innerHTML=x;if(n>=7)document.getElementById('mdbuy').hidden=true;document.getElementById('mddeck').hidden=false;
