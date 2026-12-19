@@ -343,6 +343,7 @@ def main():
         _hd, _sep, _rest = page.partition('</header>')
         page = _hd + _sep + re.sub(r'<img\b[^>]*>', _lazy, _rest) if _sep else page
         page = page.replace(' data-upsell="single"', '').replace(' data-upsell="free"', '')
+        page = page.replace("{{DAILY_PROMPTS_JSON}}", json.dumps(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "daily_prompts.json"))), ensure_ascii=False).replace("</", "<\\/"))
         page = page.replace("{{SETUP_PROMPT_BOX}}", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "setup_prompt_box.html")).read())
         leftover = re.findall(r"\{\{[A-Z_:]+.*?\}\}", page)
         assert not leftover, f"{name}: unreplaced {leftover[:3]}"
@@ -359,6 +360,7 @@ def main():
     open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>https://aidealdeck.com{p}</loc><lastmod>{BUILD_DATE}</lastmod><priority>{prio(p)}</priority></url>\n" for p in sorted(sitemap)) + "</urlset>\n")
     import json as _json
+    shutil.copyfile(os.path.join(ROOT, "daily_prompts.json"), os.path.join(OUT, "daily-prompts.json"))
     open(os.path.join(OUT, "faq.json"), "w").write(_json.dumps([{"q": q, "a": a_, "k": k} for q, a_, k, _c in faq_data.flat()]))
     # One brain for Sarah (phone, email, chat). sarah_rules.txt is the single source of how she sells and talks.
     # The email script and the phone agent both read these two files, so a change here reaches all three.
