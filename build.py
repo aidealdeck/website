@@ -11,13 +11,25 @@ import datetime
 BUILD_DATE = datetime.date.today().isoformat()
 SHOP = "https://shop.aidealdeck.com/l/"
 STRIPE_DECK = "https://buy.stripe.com/28E00j8WD1na6ur54ldQQ00"  # Dec 19: the Deck sells on Stripe
-URLS = {
-    "DECK": STRIPE_DECK,
+# Dec 19: single cards move to Stripe one by one, as soon as their zip is in the email script (STRIPE_CARDS in Stripe.gs).
+STRIPE_CARD = {
+    "KPI": "https://buy.stripe.com/7sYdR9c8P2ref0X40hdQQ02",
+    "LISTING": "https://buy.stripe.com/aFa6oHb4L9TG6ur7ctdQQ04",
+    "LEAD": "https://buy.stripe.com/fZu8wP5Kre9W9GD40hdQQ06",
+    "GCI": "https://buy.stripe.com/dRm3cvb4LaXK7yvfIZdQQ08",
+    "VA": "https://buy.stripe.com/cNi3cv6OvaXKg51cwNdQQ0a",
+}
+STRIPE_READY = {"LEAD"}
+GUM = {
     "KPI": SHOP + "real-estate-kpi-tracker?wanted=true",
     "LISTING": SHOP + "listing-exposure-playbook?wanted=true",
     "LEAD": SHOP + "lead-for-life-system?wanted=true",
     "GCI": SHOP + "agent-commission-gci-ledger?wanted=true",
     "VA": SHOP + "real-estate-va-playbook?wanted=true",
+}
+URLS = {
+    "DECK": STRIPE_DECK,
+    **{k: (STRIPE_CARD[k] if k in STRIPE_READY else GUM[k]) for k in GUM},
     "FREE": SHOP + "free-ai-agent-deck-bonuses?wanted=true",
 }
 

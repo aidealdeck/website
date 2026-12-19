@@ -115,7 +115,7 @@ window.addEventListener('pagehide',flush);
 <section class="section"><div class="wrap"><div class="ty">
 <div class="tick"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h1>You are in!</h1>
-<p class="lead">Thank you for getting The Ai Agent Deck. <span class="nw">Your 7 Ai workers are ready.</span></p>
+<p class="lead" id="tyLead">Thank you for your order. <span class="nw">Your Ai workers are ready.</span></p>
 <p style="margin:22px 0 0"><a id="tyDl" class="btn" href="#" hidden>Download your 7 cards</a></p>
 <p id="tyStatus">Getting your download ready...</p>
 <ol>
@@ -124,16 +124,19 @@ window.addEventListener('pagehide',flush);
 <li>Paste it into the Claude desktop app. <span class="nw">Claude helps you set it up.</span></li>
 </ol>
 <p style="margin:18px 0 0"><a href="/get-ready/" style="text-decoration:underline">Check your Claude settings first &#8594;</a></p>
-<p class="fine" style="margin:22px 0 0">We emailed you your 7 cards (as a zip file) and your setup steps. <span class="nw">Stuck? Reply to that email</span> <span class="nw">or call Sarah at (414) 946-6479.</span></p>
+<p class="fine" style="margin:22px 0 0">We emailed you your files (as a zip file) and your setup steps. <span class="nw">Stuck? Reply to that email</span> <span class="nw">or call Sarah at (414) 946-6479.</span></p>
 </div></div></section>
 <script>(function(){
 var id=(new URLSearchParams(location.search)).get('session_id')||'';
 var st=document.getElementById('tyStatus'),dl=document.getElementById('tyDl');
 function done(j){
   if(j&&j.ok&&j.dl){dl.href=j.dl;dl.hidden=false;st.textContent='';}
-  else if(j&&j.ok){st.textContent='Your 7 cards are in your email as a zip file. It arrives in a few minutes. Check spam too.';}
-  else{st.textContent='Your 7 cards are on their way to your email as a zip file. It can take a few minutes. Check spam too.';}
-  if(j&&j.ok){try{if(!localStorage.getItem('ty_'+id)){localStorage.setItem('ty_'+id,'1');if(window.fbq)fbq('track','Purchase',{value:49,currency:'USD',content_name:'The Ai Agent Deck'},{eventID:id});if(window.gtag)gtag('event','purchase',{transaction_id:id,value:49,currency:'USD',items:[{item_name:'The Ai Agent Deck'}]});}}catch(x){}}
+  var what=(j&&j.card&&j.product)?('Your '+j.product+' card is'):'Your 7 cards are';
+  if(j&&j.card&&j.product){var ld=document.getElementById('tyLead');if(ld)ld.innerHTML='Thank you for getting the '+j.product+'. <span class="nw">Your Ai worker is ready.</span>';}
+  else if(j&&j.ok){var ld2=document.getElementById('tyLead');if(ld2)ld2.innerHTML='Thank you for getting The Ai Agent Deck. <span class="nw">Your 7 Ai workers are ready.</span>';}
+  if(j&&j.ok&&!j.dl){st.textContent=what+' in your email as a zip file. It arrives in a few minutes. Check spam too.';}
+  else if(!(j&&j.ok)){st.textContent='Your order is on its way to your email as a zip file. It can take a few minutes. Check spam too.';}
+  if(j&&j.ok){try{if(!localStorage.getItem('ty_'+id)){localStorage.setItem('ty_'+id,'1');var v=Number(j.amount)||(j.card?19:49),nm=j.product||'The Ai Agent Deck';if(window.fbq)fbq('track','Purchase',{value:v,currency:'USD',content_name:nm},{eventID:id});if(window.gtag)gtag('event','purchase',{transaction_id:id,value:v,currency:'USD',items:[{item_name:nm}]});}}catch(x){}}
 }
 if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)){done(null);return;}
 var ac=window.AbortController?new AbortController():null,kill=setTimeout(function(){if(ac)ac.abort();},25000);
