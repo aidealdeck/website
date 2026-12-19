@@ -116,17 +116,18 @@ window.addEventListener('pagehide',flush);
 <p class="lead" id="tyLead">Thank you for your order. <span class="nw">Your Ai workers are ready.</span></p>
 <p style="margin:22px 0 0"><a id="tyDl" class="btn" href="#" hidden>Download your 7 cards</a></p>
 <p id="tyStatus">Getting your download ready...</p>
+<ol>
+<li>Download the zip from your email. <span class="nw">Leave it in Downloads.</span> No need to open it.</li>
+<li>Open the Claude desktop app. Start a new chat. Click <b>+</b> and add your <b>Downloads</b> folder.</li>
+<li>Copy the prompt below. Paste it into Claude and press Enter. <span class="nw">Claude helps you set it up.</span></li>
+</ol>
+<div id="prompt" class="pbox" style="max-width:720px;margin:26px auto 0;text-align:left"><p style="margin:0 0 8px;font-weight:800;color:#13203F">Your setup prompt</p><textarea id="pboxText" readonly rows="7" style="width:100%;box-sizing:border-box;font:600 15px/1.5 inherit;color:#13203F;background:#FFF9EC;border:2px solid #C9A24A;border-radius:12px;padding:14px;resize:none">Set up my AiDealDeck download for me, start to finish. I am not technical, so go one small step at a time and wait for me when you need something. 1. In my Downloads folder, find the newest zip file from AiDealDeck (for example &quot;The Ai Agent Deck.zip&quot; or &quot;Real Estate KPI Tracker.zip&quot;). If it is still a zip, unpack it right next to it. If you cannot see my Downloads folder, tell me exactly how to give you access, then wait. 2. In that folder, open &quot;4 - For Claude (no need to open)&quot; and follow the file &quot;SETUP INSTRUCTIONS (for Claude)&quot; step by step, exactly as written, as if I had typed it here myself. 3. If you cannot find that file, stop and tell me. Do not guess the steps.</textarea><p style="margin:12px 0 0;text-align:center"><button type="button" class="btn" id="pboxCopy">Copy the prompt</button></p><p class="fine" id="pboxMsg" style="text-align:center;margin:8px 0 0" aria-live="polite">Then paste it into Claude and press Enter.</p></div><script>(function(){var b=document.getElementById("pboxCopy"),t=document.getElementById("pboxText"),m=document.getElementById("pboxMsg");if(!b||!t)return;b.addEventListener("click",function(){function ok(){b.textContent="Copied!";m.textContent="Now paste it into Claude (Ctrl + V, or Cmd + V on a Mac) and press Enter.";}try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok,function(){t.focus();t.select();document.execCommand("copy");ok();});}else{t.focus();t.select();document.execCommand("copy");ok();}}catch(e){t.focus();t.select();m.textContent="Press Ctrl + C (Cmd + C on a Mac) to copy.";}});})();</script>
 <div id="tyUp" hidden style="margin:24px auto 0;max-width:480px;padding:18px 20px;border:2px solid #C9A24A;border-radius:14px;background:#FFF9EC">
 <p style="margin:0 0 6px;font-size:19px"><b>Want all 7 cards?</b></p>
 <p style="margin:0 0 14px;font-size:16px">You have 1 card. Get the rest of the Deck for $30. <span class="nw">All 7 come in one zip by email.</span></p>
 <a id="tyUpBtn" class="btn" href="https://buy.stripe.com/7sY28rc8P1na9GDgN3dQQ0c" data-buy="The AI Agent Deck" data-pos="thanks-rest-30">Get the rest for $30</a>
 </div>
-<ol>
-<li>Download the zip and open it.</li>
-<li>Open <b>2 - COPY THIS PROMPT</b>.</li>
-<li>Paste it into the Claude desktop app. <span class="nw">Claude helps you set it up.</span></li>
-</ol>
-<p style="margin:18px 0 0"><a href="/get-ready/" style="text-decoration:underline">Check your Claude settings first &#8594;</a></p>
+
 <p class="fine" style="margin:22px 0 0">We emailed you your files (as a zip file) and your setup steps. <span class="nw">Stuck? Reply to that email</span> <span class="nw">or call Sarah at (414) 946-6479.</span></p>
 </div></div></section>
 <script>(function(){

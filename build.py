@@ -343,6 +343,7 @@ def main():
         _hd, _sep, _rest = page.partition('</header>')
         page = _hd + _sep + re.sub(r'<img\b[^>]*>', _lazy, _rest) if _sep else page
         page = page.replace(' data-upsell="single"', '').replace(' data-upsell="free"', '')
+        page = page.replace("{{SETUP_PROMPT_BOX}}", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "setup_prompt_box.html")).read())
         leftover = re.findall(r"\{\{[A-Z_:]+.*?\}\}", page)
         assert not leftover, f"{name}: unreplaced {leftover[:3]}"
         dest = os.path.join(OUT, name)
