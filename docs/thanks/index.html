@@ -123,15 +123,15 @@ window.addEventListener('pagehide',flush);
 <li>Paste it into the Claude desktop app. <span class="nw">Claude helps you set it up.</span></li>
 </ol>
 <p style="margin:18px 0 0"><a href="/get-ready/" style="text-decoration:underline">Check your Claude settings first &#8594;</a></p>
-<p class="fine" style="margin:22px 0 0">We also emailed you the download link and your setup steps. <span class="nw">Stuck? Reply to that email</span> <span class="nw">or call Sarah at (414) 946-6479.</span></p>
+<p class="fine" style="margin:22px 0 0">We emailed you your 7 cards (as a zip file) and your setup steps. <span class="nw">Stuck? Reply to that email</span> <span class="nw">or call Sarah at (414) 946-6479.</span></p>
 </div></div></section>
 <script>(function(){
 var id=(new URLSearchParams(location.search)).get('session_id')||'';
 var st=document.getElementById('tyStatus'),dl=document.getElementById('tyDl');
 function done(j){
   if(j&&j.ok&&j.dl){dl.href=j.dl;dl.hidden=false;st.textContent='';}
-  else if(j&&j.ok){st.textContent='Your download link is in your email. It arrives in a few minutes. Check spam too.';}
-  else{st.textContent='Your download link is on its way to your email. It can take a few minutes. Check spam too.';}
+  else if(j&&j.ok){st.textContent='Your 7 cards are in your email as a zip file. It arrives in a few minutes. Check spam too.';}
+  else{st.textContent='Your 7 cards are on their way to your email as a zip file. It can take a few minutes. Check spam too.';}
   if(j&&j.ok){try{if(!localStorage.getItem('ty_'+id)){localStorage.setItem('ty_'+id,'1');if(window.fbq)fbq('track','Purchase',{value:49,currency:'USD',content_name:'The Ai Agent Deck'},{eventID:id});if(window.gtag)gtag('event','purchase',{transaction_id:id,value:49,currency:'USD',items:[{item_name:'The Ai Agent Deck'}]});}}catch(x){}}
 }
 if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)){done(null);return;}
