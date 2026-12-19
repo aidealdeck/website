@@ -15,6 +15,11 @@
 <p class="lead" id="tyLead">Thank you for your order. <span class="nw">Your Ai workers are ready.</span></p>
 <p style="margin:22px 0 0"><a id="tyDl" class="btn" href="#" hidden>Download your 7 cards</a></p>
 <p id="tyStatus">Getting your download ready...</p>
+<div id="tyUp" hidden style="margin:24px auto 0;max-width:480px;padding:18px 20px;border:2px solid #C9A24A;border-radius:14px;background:#FFF9EC">
+<p style="margin:0 0 6px;font-size:19px"><b>Want all 7 cards?</b></p>
+<p style="margin:0 0 14px;font-size:16px">You have 1 card. Get the rest of the Deck for $30. <span class="nw">All 7 come in one zip by email.</span></p>
+<a id="tyUpBtn" class="btn" href="https://buy.stripe.com/7sY28rc8P1na9GDgN3dQQ0c" data-buy="The AI Agent Deck" data-pos="thanks-rest-30">Get the rest for $30</a>
+</div>
 <ol>
 <li>Download the zip and open it.</li>
 <li>Open <b>2 - COPY THIS PROMPT</b>.</li>
@@ -29,6 +34,7 @@ var st=document.getElementById('tyStatus'),dl=document.getElementById('tyDl');
 function done(j){
   if(j&&j.ok&&j.dl){dl.href=j.dl;dl.hidden=false;st.textContent='';}
   var what=(j&&j.card&&j.product)?('Your '+j.product+' card is'):'Your 7 cards are';
+  try{if(j&&j.card&&Date.now()<Date.parse('2027-02-01T06:00:00Z')){var up=document.getElementById('tyUp'),ub=document.getElementById('tyUpBtn');if(j.email&&ub)ub.href+=(ub.href.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(j.email);if(up)up.hidden=false;}}catch(x){}
   if(j&&j.card&&j.product){var ld=document.getElementById('tyLead');if(ld)ld.innerHTML='Thank you for getting the '+j.product+'. <span class="nw">Your Ai worker is ready.</span>';}
   else if(j&&j.ok){var ld2=document.getElementById('tyLead');if(ld2)ld2.innerHTML='Thank you for getting The Ai Agent Deck. <span class="nw">Your 7 Ai workers are ready.</span>';}
   if(j&&j.ok&&!j.dl){st.textContent=what+' in your email as a zip file. It arrives in a few minutes. Check spam too.';}

@@ -116,6 +116,11 @@ window.addEventListener('pagehide',flush);
 <p class="lead" id="tyLead">Thank you for your order. <span class="nw">Your Ai workers are ready.</span></p>
 <p style="margin:22px 0 0"><a id="tyDl" class="btn" href="#" hidden>Download your 7 cards</a></p>
 <p id="tyStatus">Getting your download ready...</p>
+<div id="tyUp" hidden style="margin:24px auto 0;max-width:480px;padding:18px 20px;border:2px solid #C9A24A;border-radius:14px;background:#FFF9EC">
+<p style="margin:0 0 6px;font-size:19px"><b>Want all 7 cards?</b></p>
+<p style="margin:0 0 14px;font-size:16px">You have 1 card. Get the rest of the Deck for $30. <span class="nw">All 7 come in one zip by email.</span></p>
+<a id="tyUpBtn" class="btn" href="https://buy.stripe.com/7sY28rc8P1na9GDgN3dQQ0c" data-buy="The AI Agent Deck" data-pos="thanks-rest-30">Get the rest for $30</a>
+</div>
 <ol>
 <li>Download the zip and open it.</li>
 <li>Open <b>2 - COPY THIS PROMPT</b>.</li>
@@ -130,6 +135,7 @@ var st=document.getElementById('tyStatus'),dl=document.getElementById('tyDl');
 function done(j){
   if(j&&j.ok&&j.dl){dl.href=j.dl;dl.hidden=false;st.textContent='';}
   var what=(j&&j.card&&j.product)?('Your '+j.product+' card is'):'Your 7 cards are';
+  try{if(j&&j.card&&Date.now()<Date.parse('2027-02-01T06:00:00Z')){var up=document.getElementById('tyUp'),ub=document.getElementById('tyUpBtn');if(j.email&&ub)ub.href+=(ub.href.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(j.email);if(up)up.hidden=false;}}catch(x){}
   if(j&&j.card&&j.product){var ld=document.getElementById('tyLead');if(ld)ld.innerHTML='Thank you for getting the '+j.product+'. <span class="nw">Your Ai worker is ready.</span>';}
   else if(j&&j.ok){var ld2=document.getElementById('tyLead');if(ld2)ld2.innerHTML='Thank you for getting The Ai Agent Deck. <span class="nw">Your 7 Ai workers are ready.</span>';}
   if(j&&j.ok&&!j.dl){st.textContent=what+' in your email as a zip file. It arrives in a few minutes. Check spam too.';}
@@ -293,7 +299,7 @@ if(document.readyState!=='loading')fix(document);else document.addEventListener(
 <script>(function(){try{var m=/[?&]ref=(REF[A-Z0-9]{5})\b/i.exec(location.search),c=m?m[1].toUpperCase():null;try{if(c)localStorage.setItem('add_ref',c);else c=localStorage.getItem('add_ref');}catch(e){}if(!c||!/^REF[A-Z0-9]{5}$/.test(c))return;var q=encodeURIComponent('How did you hear about us?')+'='+c+'&'+encodeURIComponent('Referral or creator code (optional)')+'='+c;[].forEach.call(document.querySelectorAll('a[href*="shop.aidealdeck.com/l/"]'),function(a){var h=a.getAttribute('href');if(h.indexOf(q)<0)a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+q);});[].forEach.call(document.querySelectorAll('a[href^="https://buy.stripe.com/"]'),function(a){var h=a.getAttribute('href');if(h.indexOf('client_reference_id')<0)a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'client_reference_id='+c);});}catch(e){}})();</script>
 <script>(function(){var U='https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec';
 document.addEventListener('submit',function(e){try{var i=e.target.querySelector&&e.target.querySelector('input[type=email]');if(i&&/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(i.value.trim()))localStorage.setItem('addEm',i.value.trim().toLowerCase());}catch(x){}},true);
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-buy="The AI Agent Deck"]');if(!a||!/shop\.aidealdeck\.com|buy\.stripe\.com/.test(String(a.href)))return;try{var em=localStorage.getItem('addEm');if(!em||localStorage.getItem('addCart'))return;localStorage.setItem('addCart','1');var b=JSON.stringify({action:'cart',email:em,page:location.pathname});if(navigator.sendBeacon)navigator.sendBeacon(U,b);else fetch(U,{method:'POST',credentials:'omit',body:b,keepalive:true});}catch(x){}},true);})();</script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-buy]');if(!a)return;var dk=a.getAttribute('data-buy')==='The AI Agent Deck';if(dk?!/shop\.aidealdeck\.com|buy\.stripe\.com/.test(String(a.href)):!/^https:\/\/buy\.stripe\.com\//.test(String(a.href)))return;try{var em=localStorage.getItem('addEm');if(!em||localStorage.getItem('addCart'))return;localStorage.setItem('addCart','1');var b=JSON.stringify({action:'cart',email:em,page:location.pathname,item:a.getAttribute('data-buy'),href:String(a.href).split('?')[0]});if(navigator.sendBeacon)navigator.sendBeacon(U,b);else fetch(U,{method:'POST',credentials:'omit',body:b,keepalive:true});}catch(x){}},true);})();</script>
 <script>/* Dec 19: put the email we already know into Stripe checkout, so buyers type less. */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://buy.stripe.com/"]');if(!a)return;try{var em=localStorage.getItem('addEm'),h=a.getAttribute('href');if(em&&h.indexOf('prefilled_email')<0)a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'prefilled_email='+encodeURIComponent(em));}catch(x){}},true);</script>
 <script>/* Dec 2: inside the Facebook or Instagram app, add a help line under the main buy buttons. */
