@@ -109,6 +109,11 @@ window.addEventListener('pagehide',flush);
 .ty ol li{margin:0 0 10px}
 #tyStatus{margin:18px 0 0;font-size:16px;color:#13203F}
 #tyDl[hidden]{display:none}
+#tyHeard{margin:22px auto 0;max-width:560px;padding:16px 18px;border:2px solid #13203F;border-radius:14px;background:#fff}
+#tyHeard p{margin:0 0 10px;font-size:17px}
+#tyHeard .hb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#tyHeard .hb button{font:inherit;font-size:15px;padding:9px 14px;border:2px solid #13203F;border-radius:999px;background:#fff;color:#13203F;cursor:pointer;white-space:nowrap}
+#tyHeard .hb button:hover{background:#13203F;color:#fff}
 </style>
 <section class="section"><div class="wrap"><div class="ty">
 <div class="tick"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -116,6 +121,8 @@ window.addEventListener('pagehide',flush);
 <p class="lead" id="tyLead">Thank you for your order. <span class="nw">Your Ai workers are ready.</span></p>
 <p style="margin:22px 0 0"><a id="tyDl" class="btn" href="#" hidden>Download your 7 cards</a></p>
 <p id="tyStatus">Getting your download ready...</p>
+<div id="tyHeard"><p><b>Quick question:</b> <span class="nw">how did you hear about us?</span></p>
+<div class="hb"><button type="button">Facebook</button><button type="button">Instagram</button><button type="button">Google</button><button type="button">A friend</button><button type="button">Other</button></div></div>
 <ol>
 <li>Download the zip from your email. <span class="nw">Leave it in Downloads.</span> No need to open it.</li>
 <li>Open the Claude desktop app. Start a new chat. Click <b>+</b> and add your <b>Downloads</b> folder.</li>
@@ -130,6 +137,9 @@ window.addEventListener('pagehide',flush);
 
 <p class="fine" style="margin:22px 0 0">We emailed you your files (as a zip file) and your setup steps. <span class="nw">Stuck? Reply to that email</span> <span class="nw">or call Sarah at (414) 946-6479.</span></p>
 </div></div></section>
+<script>(function(){
+var hw=document.getElementById('tyHeard');if(hw){[].forEach.call(hw.querySelectorAll('button'),function(b){b.addEventListener('click',function(){var v=b.textContent,sid=(new URLSearchParams(location.search)).get('session_id')||'';try{if(window.gtag)gtag('event','heard_about',{source:v,transaction_id:sid});}catch(x){}try{localStorage.setItem('add_heard',v);}catch(x){}hw.innerHTML='<p style="margin:0">Thank you!</p>';});});}
+})();</script>
 <script>(function(){
 var id=(new URLSearchParams(location.search)).get('session_id')||'';
 var st=document.getElementById('tyStatus'),dl=document.getElementById('tyDl');
