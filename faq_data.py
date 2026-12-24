@@ -98,6 +98,7 @@ FAQ_LONG = [
     ("What it does not do", [
         ("Will it text, call or email my leads for me?", "No. It drafts messages for you to review and send. It never texts, calls or emails anyone on its own. If you set up your own automation, you are responsible for consent and for TCPA, CAN-SPAM, do-not-call and your state's rules.", "automatic texting calling dialer autopilot tcpa contact leads reach out message send on its own"),
         ("Will it get me more leads, listings or closings?", "We do not promise more leads, listings, closings or income. It shows you your numbers and what needs your attention. Results depend on your own work.", "guarantee results income more deals roi"),
+        ("Does it connect to my MLS?", "No. The cards never sign in to, read or copy from an MLS, and you should not point Claude at yours. Claude only uses public pages anyone can see without signing in, such as county records and public listing pages, plus what you give it.", "mls connect idx login matrix flexmls scrape data feed public"),
         ("Is it legal, tax or brokerage advice?", "No. The cards are tools, not professional advice. You are responsible for your license law, brokerage policies, MLS rules and fair housing laws.", "legal tax advice accountant attorney"),
         ("Can AI make mistakes in my numbers?", "Yes. AI can make mistakes. Check what Claude sets up, fills in or drafts, and check important numbers before you rely on them.", "accurate wrong error hallucinate trust"),
     ]),

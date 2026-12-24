@@ -141,8 +141,8 @@
 ],
 [
 "Make a simple market update",
-"Paste the numbers from your MLS. Ask for plain English.",
-"Here are this month's numbers for [area] from my MLS: [numbers]. Write a 100-word market update a homeowner can understand. Do not add numbers I did not give you.",
+"Paste the numbers from a public market report. Ask for plain English.",
+"Here are this month's numbers for [area] from a public market report: [numbers]. Write a 100-word market update a homeowner can understand. Do not add numbers I did not give you.",
 "Listing Exposure Playbook",
 "listing-exposure-playbook"
 ],
@@ -267,8 +267,8 @@
 ],
 [
 "Prep a pricing conversation",
-"List the recent sales you pulled from your MLS.",
-"Here are recent nearby sales from my MLS: [list]. Help me explain a price range to my seller in plain words. Do not add any sale I did not give you.",
+"List recent nearby sales from public records.",
+"Here are recent nearby sales from public records: [list]. Help me explain a price range to my seller in plain words. Do not add any sale I did not give you.",
 "Listing Exposure Playbook",
 "listing-exposure-playbook"
 ],
@@ -555,7 +555,7 @@
 [
 "Make a market stats post",
 "Paste this month's numbers for your area.",
-"Here are this month's numbers for [area] from my MLS: [numbers]. Write a short social post that explains them in plain words. Do not add numbers I did not give you.",
+"Here are this month's numbers for [area] from a public market report: [numbers]. Write a short social post that explains them in plain words. Do not add numbers I did not give you.",
 "Listing Exposure Playbook",
 "listing-exposure-playbook"
 ],
