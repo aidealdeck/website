@@ -33,8 +33,8 @@ var m=/[?&]prize=([0-9a-f]{20})/.exec(location.search),tok=m?m[1]:get('pkTok');
 var saved=null;try{saved=JSON.parse(get('pkPrize')||'null');}catch(e){}
 if(saved&&saved.code&&(!m||saved.tok===m[1])&&(!saved.exp||saved.exp>Date.now()))apply(saved);else if(saved&&saved.exp&&saved.exp<=Date.now()){del('pkPrize');saved=null;}
 if(tok){if(m)set('pkTok',tok);post({action:'pick',tok:tok}).then(function(j){if(j&&j.ok&&j.code){if(saved&&saved.exp)j.exp=saved.exp;keep(j);apply(j);}else if(j&&(j.none||j.expired)){del('pkTok');del('pkPrize');unapply();}}).catch(function(){});return;}
-var seen=get('pkSeen')||'',sp=seen.split('|'),sn=seen==='1'?1:(+sp[0]||0),st=+sp[1]||0;if((saved&&saved.code)||sn>=3||(sn>0&&Date.now()-st<72e6))return;
-var shown=false,fire=function(){if(window.ADD_quiet||document.querySelector('dialog[open]'))return;set('pkSeen',(sn+1)+'|'+Date.now());try{sessionStorage.setItem('nudge','1');}catch(e){}var nn=document.getElementById('nudge');if(nn)nn.style.display='none';step('play');d.showModal();row.classList.add('idle');if(window.gtag)gtag('event','pick_shown',{content_id:location.pathname});};
+var seen=get('pkSeen2')||'',sp=seen.split('|'),sn=seen==='1'?1:(+sp[0]||0),st=+sp[1]||0;if((saved&&saved.code)||sn>=3||(sn>0&&Date.now()-st<72e6))return;
+var shown=false,fire=function(){if(window.ADD_quiet||document.querySelector('dialog[open]'))return;set('pkSeen2',(sn+1)+'|'+Date.now());try{sessionStorage.setItem('nudge','1');}catch(e){}var nn=document.getElementById('nudge');if(nn)nn.style.display='none';step('play');d.showModal();row.classList.add('idle');if(window.gtag)gtag('event','pick_shown',{content_id:location.pathname});};
 /* shows 5 seconds after the page opens; waits its turn if they are watching the video, chatting, typing or in another box */
 function go(){if(shown)return;var c=document.getElementById('chat'),t=document.activeElement;if(document.querySelector('dialog[open]')||(c&&!c.hidden)||(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))||[].some.call(document.querySelectorAll('video'),function(v){return !v.paused&&!v.ended;})){setTimeout(go,3000);return;}shown=true;fire();}
 setTimeout(go,5000);

@@ -21,7 +21,7 @@ def swap(t, f):
         t = re.sub(r"\$49(?!\d)", "$199", t); t = re.sub(r"\$19(?!\d)", "$49", t); t = re.sub(r'data-value="49"', 'data-value="199"', t); t = re.sub(r'data-value="19"', 'data-value="49"', t)
         t = re.sub(r'"price": ?"49(?:\.00)?"', '"price": "199"', t); t = re.sub(r'"price": ?"19(?:\.00)?"', '"price": "49"', t); t = re.sub(r',? ?"priceValidUntil": ?"2027-01-31"', "", t)
         t = t.replace("c[0],19]", "c[0],49]")
-        t = re.sub(r"\?v=1224a", "?v=0201", t)
+        t = re.sub(r"\?v=1224b", "?v=0201", t)
     return t
 if "--check" not in sys.argv:
     assert "eVq28rfl17Ly6ur7ctdQQ01" not in open(D + "/index.html").read(), "already switched"
