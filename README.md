@@ -1,3 +1,16 @@
+# Ai Deal Deck site: READ THIS FIRST (Dec 24, 2026). This section wins over everything below it and over older task prompts.
+
+Kyle replaced the whole site on Dec 24, 2026. The old site is on the branch `old-site-2026-12-23` and its source is in `_old/` (do not build from it).
+
+1. The pages in `docs/` ARE the source. Edit them directly. Home, `/go/`, `/how-to/` and its 10 posts, legal pages, and buyer pages (thanks, start, get-ready, my-deck, feedback, claim, prompt, tester, unsubscribe). `docs/assets/add.css`, `add.js`, `pick.js`, `live.js` are shared by every page: after changing one, raise its `?v=` on every page.
+2. `python3 build.py` only refreshes Sarah's rules and facts, the question list and the daily prompts from `sarah_rules.txt`, `faq_data.py`, `daily_prompts.json`. It never touches pages.
+3. Old addresses (`/demo/`, `/cards/...`, `/faq/`, `/tips/`, `/free/`, `/team/`, `/setup/` and more) are small forwarding pages. Keep them: emails and ads still use them.
+4. Sarah on the site: quick answers live in `docs/assets/add.js` (FAST, CARDS). Anything else goes to the Apps Script chat, which reads `sarah-rules.json` and `sarah-facts.json`.
+5. Pop-up: "Pick a card", 5 seconds after the page opens (`docs/assets/pick.js`). The headline is "Implement Ai into your real estate business today". The buttons say "Get the Deck: $49". Keep both (Kyle).
+6. FEB 1, 2027 PRICE SWITCH, replaces the old site steps: run `python3 price_switch_feb1.py`; then by hand fix prices and sale lines in `faq_data.py` and `sarah_rules.txt` (the Deck costs less than FIVE single cards at $199 / $49, not three); run `python3 build.py`; run `python3 price_switch_feb1.py --check` until only harmless lines are left (a "February 1" date in a post, for example); commit "Feb 1: prices 199 / 49" and push. No posters need re-rendering: no video or picture on the new site shows a price.
+
+---
+
 # Ai Deal Deck site
 
 Source in `src/`, built pages in `docs/` (served by GitHub Pages at aidealdeck.com). Rebuild with `python3 build.py`.
