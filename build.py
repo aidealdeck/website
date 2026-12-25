@@ -13,4 +13,8 @@ w("sarah-rules.json", {"on_a_call_read_this_first": call, "house_rules": ai(rule
 w("sarah-facts.json", {"facts": [{"q": ai(q), "a": ai(re.sub(r"<[^>]+>", "", a))} for q, a, k, _c in faq_data.flat()]})
 w("faq.json", [{"q": q, "a": a, "k": k} for q, a, k, _c in faq_data.flat()])
 shutil.copyfile(os.path.join(R, "daily_prompts.json"), os.path.join(D, "daily-prompts.json"))
-print("data files refreshed; pages untouched")
+# The copy page (docs/prompt/) carries the same list inside it, so an email's "Copy this prompt" link always opens the right one.
+pp = os.path.join(D, "prompt", "index.html"); h = open(pp).read(); k = h.index("[[", h.rfind("<script", 0, h.index("var t=D[n-1]")))
+_old, e = json.JSONDecoder().raw_decode(h, k)
+open(pp, "w").write(h[:k] + json.dumps(json.load(open(os.path.join(R, "daily_prompts.json"))), ensure_ascii=False).replace("</", "<\\/") + h[e:])
+print("data files refreshed; only the prompt list inside docs/prompt/ was touched")
