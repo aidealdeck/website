@@ -11,13 +11,23 @@ if(TEAM)document.addEventListener('DOMContentLoaded',function(){var d=document.c
 window.ADD_NEEDS_CONSENT=CKV===null&&!navigator.globalPrivacyControl;window.ADD_EU=EUV;window.ADD_TRACK=!TEAM&&!navigator.globalPrivacyControl&&(CKV==='yes'||(CKV===null&&!EUV));
 window.ADD_SCRUB=function(t){return String(t||'').replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g,'[email]').replace(/(\+?\d[\d\s().-]{7,}\d)/g,'[phone]');};
 if(window.ADD_TRACK){
-(function(){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-GG42FBV7Z8';document.head.appendChild(g);})();
+/* Dec 25 (Kyle: make phones quicker): the page comes first. Google, Meta and Clarity load one at a time, on the first touch or scroll, or 2 seconds after the page is done. Events wait in line until then. If someone leaves first, Meta still gets its events by a tiny picture request. */
+var LATER=[];function tagJS(u){LATER.push(u);}
+tagJS('https://www.googletagmanager.com/gtag/js?id=G-GG42FBV7Z8');
 gtag('js',new Date());gtag('config','G-GG42FBV7Z8');
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];tagJS(v)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2646978299095912');
 fbq('track','PageView');
-(function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function go(){var t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}if(l.readyState==='complete')setTimeout(go,800);else c.addEventListener('load',function(){setTimeout(go,800);});})(window,document,'clarity','script','zj9l2a03km');
+(function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};tagJS('https://www.clarity.ms/tag/'+i);})(window,document,'clarity','script','zj9l2a03km');
 fbq('track','ViewContent',{content_name:'The AI Agent Deck',value:49,currency:'USD'});
+(function(){var on=false,EV=['pointerdown','touchstart','keydown','scroll'];
+function next(){var u=LATER.shift();if(!u)return;var t=document.createElement('script');t.async=true;t.src=u;t.onload=t.onerror=function(){setTimeout(next,250);};document.head.appendChild(t);}
+function start(){if(on)return;on=true;EV.forEach(function(k){window.removeEventListener(k,start,true);});next();}
+EV.forEach(function(k){window.addEventListener(k,start,{capture:true,passive:true});});
+function timer(){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(start,{timeout:1500}):start();},2000);}
+if(document.readyState==='complete')timer();else window.addEventListener('load',timer);
+window.addEventListener('pagehide',function(){if(!window.fbq||fbq.callMethod||!fbq.queue)return;[].slice.call(fbq.queue).forEach(function(a){if(a[0]!=='track')return;var d=a[2]||{},q='https://www.facebook.com/tr?id=2646978299095912&noscript=1&ev='+encodeURIComponent(a[1])+'&dl='+encodeURIComponent(location.href.split('#')[0]);['content_name','value','currency'].forEach(function(k){if(d[k]!=null)q+='&cd['+k+']='+encodeURIComponent(d[k]);});try{fetch(q,{mode:'no-cors',keepalive:true,credentials:'include'});}catch(e){new Image().src=q;}});fbq.queue=[];});
+})();
 }
 /* Path tracking: tag every buy link with the page, the button position and the ad campaign that brought the visitor. */
 (function(){
