@@ -36,5 +36,8 @@ var seen=get('pkSeen2')||'',sp=seen.split('|'),sn=seen==='1'?1:(+sp[0]||0),st=+s
 var shown=false,fire=function(){if(window.ADD_quiet||document.querySelector('dialog[open]'))return;set('pkSeen2',(sn+1)+'|'+Date.now());try{sessionStorage.setItem('nudge','1');}catch(e){}var nn=document.getElementById('nudge');if(nn)nn.style.display='none';step('play');d.showModal();row.classList.add('idle');if(window.gtag)gtag('event','pick_shown',{content_id:location.pathname});};
 /* shows 5 seconds after the page opens; waits its turn if they are watching the video, chatting, typing or in another box */
 function go(){if(shown)return;if(document.documentElement.classList.contains('own'))return;var c=document.getElementById('chat'),t=document.activeElement;if(document.querySelector('dialog[open]')||(c&&!c.hidden)||(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))||[].some.call(document.querySelectorAll('video'),function(v){return !v.paused&&!v.ended;})){setTimeout(go,3000);return;}shown=true;fire();}
-/* visitors from the free-prompt ad came for the free prompt: no pop-up over the form */if(!(location.hash==='#daily'&&/[?&]utm_content=free_prompt/.test(location.search)))setTimeout(go,5000);
+/* visitors from the free-prompt ad came for the free prompt: no pop-up over the form */if(!(location.hash==='#daily'&&/[?&]utm_content=free_prompt/.test(location.search))){
+/* Ad page only (Kyle, Dec 25): the phone heatmap showed about 63 of 228 taps closing the pop-up or chat and 7 on a buy button, so /go/ waits until they are halfway down the page or have stayed 25 seconds. Every other page: 5 seconds. */
+if(/^\/go\/?/.test(location.pathname)){var began=false,start=function(){if(began)return;began=true;window.removeEventListener('scroll',half);go();},half=function(){var e=document.documentElement;if(e.scrollTop+window.innerHeight>=e.scrollHeight/2)start();};window.addEventListener('scroll',half,{passive:true});setTimeout(start,25000);}
+else setTimeout(go,5000);}
 })();
