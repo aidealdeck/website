@@ -50,3 +50,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:861px) and (max-width:1080px){.steps{grid-template-columns:minmax(0,1fr);gap:40px}}
 /* Question topics line up in two even columns on phones (Kyle, Dec 27) */@media(max-width:700px){#faq .jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}#faq .jump button{width:100%;margin:0;padding:0 6px;min-height:50px;font-size:15px;text-align:center;white-space:nowrap}#faq .jump button:last-child{grid-column:1/-1}#faq .head{margin-bottom:18px}#faq .head .lead{margin:8px 0 0}}
 @media(max-width:360px){#faq .jump button{font-size:13px;padding:0 2px}}
+
+/* Dec 27, Kyle: room between the price line and the buy button on /go/, and the 3 steps sit centered on phones */
+.gop .buy1{margin-top:24px}
+@media (max-width:640px){.gos .go3{width:max-content;max-width:100%}}
