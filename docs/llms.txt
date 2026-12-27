@@ -50,7 +50,7 @@ AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is not mad
 - How do I pay? By card, Apple Pay or Google Pay through Stripe. We never see your full card number.
 - How do I get my files? By email, right after checkout, with the setup steps. Check your spam folder if you do not see it.
 - What will my card statement say? AIDEALDECK, through Stripe. Your receipt comes by email.
-- What if I don't like it? You have 7 days. Fill out a short form about what you tried and our team reviews it. How refunds work
+- What if I don't like it? You have 7 days. Ask by email or with a short form, and you get your money back. How refunds work
 - A file is missing or will not open. What do I do? Email support@aidealdeck.com and we fix it. You do not need a refund for that.
 - How do I reach a person? Email support@aidealdeck.com. Sarah, our Ai assistant, answers the phone day and night and passes messages to our team.
 - Do you reward referrals? Yes. When someone buys with your code, you each get a free card. Your code comes by email after you buy.
