@@ -53,7 +53,7 @@ AiDealDeck is a brand of The Showing Partner LLC (Wisconsin, USA). It is not mad
 - What if I don't like it? You have 7 days. Ask by email or with a short form, and you get your money back. How refunds work
 - A file is missing or will not open. What do I do? Email support@aidealdeck.com and we fix it. You do not need a refund for that.
 - How do I reach a person? Email support@aidealdeck.com. Sarah, our Ai assistant, answers the phone day and night and passes messages to our team.
-- Do you reward referrals? Yes. Share your link. When a real estate friend buys with it, you get $10 and they get a free card. Your link comes by email after you buy.
+- Do you reward referrals? Yes. Share your link. When a real estate friend buys with it, you get $10. If they buy one card, they get a second one free. Your link comes by email after you buy.
 - Can you see my leads, clients or numbers? No. Everything runs in your own accounts: your Claude, your Google or Excel files and your CRM. We have no access.
 - Where is my data stored? In your own accounts. Your workbook lives in your Google Drive or on your computer. Your dashboard lives in your Claude account.
 - Can Ai make mistakes? Yes. Check important numbers and drafts before you use them. It is not legal, tax or brokerage advice.
