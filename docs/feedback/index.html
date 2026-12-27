@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aidealdeck.com/#org", "name": "AiDealDeck", "url": "https://aidealdeck.com/", "logo": "https://aidealdeck.com/assets/brand/og.png", "email": "support@aidealdeck.com", "telephone": "+14149466479", "legalName": "The Showing Partner LLC", "description": "Do-it-yourself AI toolkits (cards) for real estate pros, set up with Claude.", "contactPoint": {"@type": "ContactPoint", "telephone": "+14149466479", "email": "support@aidealdeck.com", "contactType": "sales and customer support", "areaServed": "US", "availableLanguage": "English"}}, {"@type": "WebSite", "@id": "https://aidealdeck.com/#site", "url": "https://aidealdeck.com/", "name": "AiDealDeck", "publisher": {"@id": "https://aidealdeck.com/#org"}}]}</script>
 <meta name="msvalidate.01" content="1FE13AA7A957234A3748420950DF30F2">
 <!-- Google Analytics + Meta Pixel + Microsoft Clarity (all skipped when the browser sends a Global Privacy Control signal or the visitor clicked Decline; in Europe and the UK they load only after Accept) -->
-<link rel="icon" href="/assets/brand/favicon.svg?v=2" type="image/svg+xml"><link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/add.css?v=1227e"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"></head><body data-up="/">
+<link rel="icon" href="/assets/brand/favicon.svg?v=2" type="image/svg+xml"><link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/add.css?v=1227f"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"></head><body data-up="/">
 
 <header class="hd">
 <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:14px;padding-bottom:14px">
@@ -38,8 +38,8 @@
 
 <section class="hero"><div class="wrap"><div class="copy">
 <span class="pill">For buyers</span>
-<h1 class="fbh1"><span>Answer a few quick questions.</span> <em>Get 10% off your next order.</em></h1>
-<p class="sub">Your 10% code shows up right here when you send it.</p>
+<h1 class="fbh1"><span>Answer a few quick questions.</span> <em id="fbwin">Get a thank-you.</em></h1>
+<p class="sub" id="fbsub">Deck buyers get $10 back. One-card buyers get the rest of the cards for $25.</p>
 </div></div></section>
 <section><div class="narrow">
 <form id="fb" class="fbform">
@@ -79,9 +79,21 @@
 <p>Send a friend your own link. When they buy, <b>you each get a free card</b>.</p>
 <label>Your email <span class="fine">The one you bought with. Your link shows up when you send this.</span><input type="email" name="myemail" maxlength="120" autocomplete="email"></label>
 </div>
-<button class="btn" type="submit">Send and show my 10% code</button>
+<label id="fbone" class="fbcard">Your email <span class="fine">The one you bought with, so we can find your order.</span><input type="email" name="oneemail" maxlength="120" autocomplete="email"></label>
+<button class="btn" type="submit" id="fbsend">Send it</button>
 <p class="fine" id="fbmsg" aria-live="polite"></p>
 </form>
+<div id="fbrest" hidden>
+<p class="fine">Thank you for telling us.</p>
+<p><b>Get the rest of the cards for $25.</b></p>
+<p>All 7 cards come in one zip by email.</p>
+<p><a class="btn" id="fbrestbtn" href="/" data-full target="_top">Get the rest for $25</a></p>
+<p class="fine">This price is only for people who own one card. We emailed you this link too. By buying, you agree to our <a href="/terms/">Terms</a>.</p>
+</div>
+<div id="fbten" hidden>
+<p><b id="fbtenh">Thank you! Your $10 is on the way.</b></p>
+<p id="fbtenp">We send it back to the card you paid with. It can take up to 10 business days.</p>
+</div>
 <div id="fbcode" hidden>
 <p class="fine">Thank you. Here is your code:</p>
 <p>THANKSB7Q4</p>
@@ -97,16 +109,16 @@
 </div>
 </div></section>
 
-</div><script>(function(){var f=document.getElementById('fb'),sc=document.getElementById('fbscale'),score=null,msg=document.getElementById('fbmsg'),ow=document.getElementById('otherwrap');
+</div><script>(function(){/* One-card buyers come here with ?for=one: they get the rest of the cards for $25 (Kyle, Dec 27). The price is only shown after our script finds their one-card order. */var ONE=/[?&]for=one(&|$)/.test(location.search);if(ONE){document.getElementById('fbwin').textContent='Get the rest of the cards for only $25.';document.getElementById('fbsub').textContent='Your $25 link shows up right here when you send it.';document.getElementById('fbsend').textContent='Send and show my $25 price';document.getElementById('fbone').hidden=false;}/* Deck buyers get $10 back (Kyle, Dec 27) */var DECKB=/[?&]for=deck(&|$)/.test(location.search);if(DECKB){document.getElementById('fbwin').textContent='Get $10 back.';document.getElementById('fbsub').textContent='Good or bad, tell us the truth. We send $10 back to the card you paid with.';document.getElementById('fbsend').textContent='Send and get my $10';document.getElementById('fbone').hidden=false;ONE=true;}var f=document.getElementById('fb'),sc=document.getElementById('fbscale'),score=null,msg=document.getElementById('fbmsg'),ow=document.getElementById('otherwrap');
 for(var i=0;i<=10;i++){(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.addEventListener('click',function(){score=n;[].forEach.call(sc.children,function(c){c.classList.toggle('on',c===b);});});sc.appendChild(b);})(i);}
 var st=document.getElementById('fbstars'),stars=0;for(var j=1;j<=5;j++){(function(n){var b=document.createElement('button');b.type='button';b.textContent='\u2605';b.setAttribute('aria-label',n+' of 5 stars');b.addEventListener('click',function(){stars=n;[].forEach.call(st.children,function(c,i){c.classList.toggle('on',i<n);});});st.appendChild(b);})(j);}
 var qs=new URLSearchParams(location.search),act=qs.get('approve')?'approve':qs.get('hide')?'hide':'';if(act&&qs.get('k')){var o={action:'feedback',k:qs.get('k')};o[act]=qs.get(act);f.hidden=true;msg=document.createElement('p');msg.className='lead center';msg.textContent='Working...';f.parentNode.insertBefore(msg,f);history.replaceState(null,'',location.pathname);fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).then(function(r){return r.json();}).then(function(j){msg.textContent=j.ok?(j.status==='ok'?'Done. The review now shows on the home page.':'Done. The review is hidden.'):'That link did not work. Tell Claude: approve the review.';}).catch(function(){msg.textContent='That did not go through. Try the link again.';});return;}
 f.heardsel.addEventListener('change',function(){var o=/Other|friend|broker|coach|creator|podcast/.test(f.heardsel.value);ow.hidden=!o;if(!o)f.heardother.value='';});
 try{var hv={'Facebook':'Facebook','Instagram':'Instagram','Google':'Google search','A friend':'A friend or another real estate pro','Other':'Other'}[localStorage.getItem('add_heard')||''];if(hv&&!f.heardsel.value){f.heardsel.value=hv;f.heardsel.dispatchEvent(new Event('change'));}}catch(x){}
-f.addEventListener('submit',function(e){e.preventDefault();if(!f.heardsel.value){msg.textContent='Please pick how you heard about us.';return;}if(score===null){msg.textContent='Please tap a number from 0 to 10.';return;}
+f.addEventListener('submit',function(e){e.preventDefault();if(!f.heardsel.value){msg.textContent='Please pick how you heard about us.';return;}if(score===null){msg.textContent='Please tap a number from 0 to 10.';return;}if(ONE&&!f.oneemail.value.trim()){msg.textContent='Please type the email you bought with.';f.oneemail.focus();return;}if(ONE&&!f.myemail.value.trim())f.myemail.value=f.oneemail.value.trim();
 var heard=f.heardsel.value+(f.heardother.value?': '+f.heardother.value:'');
 var d={action:'feedback',score:score,site:('Saved money: '+(f.saved.value||'no answer')+(f.savedhow.value?' ('+f.savedhow.value+')':'')+'. Made more money: '+(f.made.value||'no answer')+(f.madehow.value?' ('+f.madehow.value+')':'')),stopped:f.stopped.value,setup:(f.hours.value?'Hours saved a week: '+f.hours.value:''),hours:f.hours.value,saved:f.saved.value,savedhow:f.savedhow.value,made:f.made.value,madehow:f.madehow.value,heard:heard,email:f.myemail.value.trim(),stars:stars||0,review:f.review.value,name:f.rname.value,who:f.rwho.value,show:f.rshow.checked?'yes':'no'};
-function done(j){f.hidden=true;document.getElementById('fbcode').hidden=false;var rb=document.getElementById('fbref');if(rb&&j&&j.ref&&/^REF[A-Z0-9]{5}$/.test(j.ref)){var u='https://aidealdeck.com/?ref='+j.ref;document.getElementById('fbreflink').textContent=u;document.getElementById('fbrefcode').textContent=j.ref;document.getElementById('fbrefcopy').onclick=function(){var t=this;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){t.textContent='Copied';},function(){t.textContent='Press and hold the link to copy';});};rb.hidden=false;}else if(rb&&f.myemail.value.trim()){document.getElementById('fbrefnone').hidden=false;}if(window.gtag)gtag('event','feedback_sent',{content_type:'feedback',content_id:f.heardsel.value,value:score});}
+function done(j){f.hidden=true;if(j&&j.rest&&/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(j.rest)){document.getElementById('fbrestbtn').href=j.rest+'?prefilled_email='+encodeURIComponent(f.myemail.value.trim());document.getElementById('fbrest').hidden=false;window.scrollTo(0,0);if(window.gtag)gtag('event','feedback_sent',{content_type:'feedback',content_id:'rest25',value:score});return;}if(j&&(j.ten==='new'||j.ten==='again')){if(j.ten==='again'){document.getElementById('fbtenh').textContent='Thank you for telling us more.';document.getElementById('fbtenp').textContent='You already got your $10. It is one per buyer.';}document.getElementById('fbten').hidden=false;window.scrollTo(0,0);if(window.gtag)gtag('event','feedback_sent',{content_type:'feedback',content_id:'ten',value:score});return;}if(DECKB){msg.textContent='';f.hidden=false;msg.textContent='We could not find a Deck order under that email. Try the one you bought with, or email support@aidealdeck.com.';return;}document.getElementById('fbcode').hidden=false;var rb=document.getElementById('fbref');if(rb&&j&&j.ref&&/^REF[A-Z0-9]{5}$/.test(j.ref)){var u='https://aidealdeck.com/?ref='+j.ref;document.getElementById('fbreflink').textContent=u;document.getElementById('fbrefcode').textContent=j.ref;document.getElementById('fbrefcopy').onclick=function(){var t=this;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){t.textContent='Copied';},function(){t.textContent='Press and hold the link to copy';});};rb.hidden=false;}else if(rb&&f.myemail.value.trim()){document.getElementById('fbrefnone').hidden=false;}if(window.gtag)gtag('event','feedback_sent',{content_type:'feedback',content_id:f.heardsel.value,value:score});}
 fetch('https://script.google.com/macros/s/AKfycbxgjN_RQJlPgyL2hd6ZNf9QPRy020qsZmSF9f0kVub5vX9DwiadjtiLUhGkQRXyIXw/exec',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return {};});}).then(done).catch(function(){msg.textContent='That did not send. Please try again, or email support@aidealdeck.com.';});});
 })();</script></main>
 <a class="pillb pr" href="/#daily"><span class="pav">FREE</span><span><b>Free daily prompt</b><small>One Ai prompt by email each day</small></span></a>
