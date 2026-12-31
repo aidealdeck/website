@@ -54,3 +54,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 /* Dec 27, Kyle: room between the price line and the buy button on /go/, and the 3 steps sit centered on phones */
 .gop .buy1{margin-top:24px}
 @media (max-width:640px){.gos .go3{width:max-content;max-width:100%}}
+
+/* Jan 1, Kyle: "Start here for $49" stays on one line, clear of the video */@media(min-width:901px){h1.hnew{font-size:clamp(36px,3.9vw,50px)}}
